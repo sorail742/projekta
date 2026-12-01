@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Contactez Notre Équipe",
-  description:
-    "Prenez contact avec PROJEKTA par téléphone au +224 624 28 48 74 ou par email à keithsorail@gmail.com. Discutons de vos projets digitaux.",
-  openGraph: {
-    title: "Contactez PROJEKTA | Innovation • Technology • Projects",
-    description:
-      "Une idée ou un projet ? Notre équipe d'experts est à votre écoute pour échanger.",
-  },
-};
+export const metadata = getPageMetadata(
+  "Contacter PROJEKTA",
+  "Contactez PROJEKTA par téléphone, e-mail ou WhatsApp pour parler de votre besoin numérique.",
+  "/contact",
+);
 
 export default function ContactLayout({
   children,

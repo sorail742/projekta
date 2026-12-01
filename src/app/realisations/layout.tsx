@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Nos Réalisations & Projets",
-  description:
-    "Explorez notre portfolio de projets numériques : plateformes e-commerce, applications mobiles, identités de marque et sites vitrines conçus avec rigueur et élégance.",
-  openGraph: {
-    title: "Nos Réalisations & Projets | PROJEKTA",
-    description:
-      "Portfolio de solutions digitales d'exception développées pour nos clients partenaires.",
-  },
-};
+export const metadata = getPageMetadata(
+  "Réalisations PROJEKTA",
+  "Consultez les réalisations numériques de PROJEKTA publiées avec autorisation.",
+  "/realisations",
+);
 
 export default function RealisationsLayout({
   children,

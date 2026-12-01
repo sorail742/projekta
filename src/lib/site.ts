@@ -1,10 +1,7 @@
-/**
- * Configuration du domaine officiel et de l'URL canonique de PROJEKTA.
- * Règle de production : utilise la variable d'environnement NEXT_PUBLIC_SITE_URL en priorité.
- */
+const OFFICIAL_SITE_URL = "https://projekta-neon.vercel.app";
+
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://projekta-tech.com")
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || OFFICIAL_SITE_URL
 ).replace(/\/$/, "");
 
 export function getAbsoluteUrl(path: string = ""): string {

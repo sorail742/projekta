@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Nos Services Numériques & Digitaux",
-  description:
-    "Découvrez les expertises PROJEKTA : développement web & mobile sur-mesure, identité visuelle & branding, communication digitale, portfolios professionnels et formations certifiantes.",
-  openGraph: {
-    title: "Nos Services Numériques & Digitaux | PROJEKTA",
-    description:
-      "Développement web & mobile, graphisme, communication et formations par des experts passionnés.",
-  },
-};
+export const metadata = getPageMetadata(
+  "Services numériques",
+  "Découvrez les services de PROJEKTA : développement web et mobile, identité visuelle, présence numérique, communication digitale et formations pratiques.",
+  "/services",
+);
 
 export default function ServicesLayout({
   children,

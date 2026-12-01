@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Demande de Devis Personnalisé",
-  description:
-    "Estimez le coût de votre projet numérique en quelques étapes simples. Recevez une proposition détaillée et chiffrée rapidement.",
-  openGraph: {
-    title: "Demande de Devis en Ligne | PROJEKTA",
-    description:
-      "Formulaire interactif d'estimation de projet : développement, graphisme, formations.",
-  },
-};
+export const metadata = getPageMetadata(
+  "Demande de devis",
+  "Décrivez votre projet à PROJEKTA afin de recevoir une proposition adaptée à vos besoins.",
+  "/devis",
+);
 
 export default function DevisLayout({
   children,

@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "À Propos de PROJEKTA",
-  description:
-    "Découvrez la vision, les valeurs et l'équipe de PROJEKTA, dédiée à l'accélération technologique et à la réussite numérique de vos projets.",
-  openGraph: {
-    title: "À Propos de PROJEKTA | Innovation • Technology • Projects",
-    description:
-      "Notre mission : concevoir des solutions technologiques robustes, durables et élégantes.",
-  },
-};
+export const metadata = getPageMetadata(
+  "À propos de PROJEKTA",
+  "Découvrez la mission, la vision, les valeurs et l'approche de PROJEKTA en Guinée.",
+  "/a-propos",
+);
 
 export default function AProposLayout({
   children,
