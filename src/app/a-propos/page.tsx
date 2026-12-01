@@ -28,7 +28,7 @@ export default function AProposPage() {
               <span className="font-semibold text-ink">rigueur et créativité.</span>
             </h1>
             <p className="mt-5 text-lg text-ink-muted leading-relaxed font-normal">
-              PROJEKTA est née de la volonté d&apos;offrir aux entrepreneurs, aux entreprises et aux organisations d&apos;Afrique et d&apos;ailleurs des solutions digitales de calibre mondial, accessibles et orientées résultats.
+              PROJEKTA est née de la volonté d&apos;offrir aux entrepreneurs, aux entreprises et aux organisations des solutions numériques accessibles et adaptées à leurs besoins.
             </p>
           </div>
         </ScrollReveal>

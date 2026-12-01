@@ -194,7 +194,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Téléchargement du CV professionnel au format PDF",
       "Timeline chronologique interactive des missions",
       "Catalogue des conférences et tribunes",
-      "Bouton WhatsApp pour échanges directs avec l'assistant",
+      "Bouton WhatsApp pour échanges directs",
     ],
     image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
     demoUrl: "https://projekta-tech.com/demo/portfolio-diallo",

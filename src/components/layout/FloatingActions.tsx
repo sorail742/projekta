@@ -51,7 +51,7 @@ export function FloatingActions() {
             <button
               onClick={() => setShowTooltip(false)}
               className="text-ink-light hover:text-ink p-3 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl hover:bg-ink/5 transition-colors shrink-0"
-              aria-label="Fermer l'infobulle d'assistance"
+              aria-label="Fermer le message WhatsApp"
             >
               <X className="h-4 w-4" />
             </button>

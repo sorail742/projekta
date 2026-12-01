@@ -15,7 +15,7 @@ Le site intègre et met en valeur les logos officiels de PROJEKTA :
   - `/public/logoo.jpg` : Export source haute résolution (1600×1600).
 - **Déclinaisons optimisées haute fidélité** :
   - **`/public/logo-full.png`** : Version horizontale transparente haute résolution (1254×464) pour la barre de navigation et les en-têtes sans artefact de fond.
-  - **`/public/logo-icon.png`** : Emblème géométrique carré (484×484) parfaitement centré pour les favicons, l'avatar de l'assistant virtuel et les badges applicatifs.
+  - **`/public/logo-icon.png`** : Emblème géométrique carré (484×484) parfaitement centré pour les favicons et badges applicatifs.
   - **`/public/logo-white.png`** : Déclinaison contrastée pour fonds sombres (footer), avec typographie blanche et préservation des teintes officielles (vert et bleu).
   - **`/public/logo-full-whitebg.png`** : Déclinaison sur fond blanc pur pour les partages sociaux (OpenGraph, Twitter Cards).
 
@@ -40,14 +40,13 @@ Le site intègre et met en valeur les logos officiels de PROJEKTA :
   - **Accueil (`/`)** : Hero section avec logos officiels, présentation entreprise, services illustrés, arguments de valeur, projets phares, processus de collaboration en 5 étapes, CTA.
   - **À propos (`/a-propos`)** : Histoire, mission, vision, valeurs et engagement client.
   - **Services (`/services`)** : Description exhaustive des 5 pôles avec toutes les prestations et livrables.
-  - **Réalisations (`/realisations`)** : Galerie interactive avec filtres dynamiques par catégorie et modale d'étude de cas détaillée.
+  - **Réalisations (`/realisations`)** : Galerie filtrable affichant uniquement les projets marqués comme réels.
   - **Formations (`/formations`)** : Catalogue de formations pratiques pour débutants et professionnels avec objectifs, durées et projets de fin de cursus.
   - **Contact (`/contact`)** : Formulaire de contact fonctionnel avec validation serveur, coordonnées et FAQ.
   - **Demande de Devis (`/devis`)** : Formulaire multi-critères conforme à la section 5.2.
   - **Pages Légales** : Mentions légales (`/mentions-legales`) & Politique de confidentialité (`/politique-de-confidentialite`).
 - **Canaux d'Interaction Directe** :
   - **Bouton WhatsApp Flottant** avec message contextuel pré-rempli et numéro configurable.
-  - **Assistant Virtuel Intelligent** avec avatar de marque pour guider les visiteurs.
 - **APIs Serveur** :
   - `POST /api/contact` : Validation et réception des messages.
   - `POST /api/devis` : Traitement structuré des demandes d'estimation.
