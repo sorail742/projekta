@@ -46,7 +46,7 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:mt-20 lg:px-8">
+      <section data-hide-floating-actions className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:mt-20 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-panel bg-ink p-7 text-white shadow-card sm:p-10 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <span className="tagline-label text-xs text-primary">

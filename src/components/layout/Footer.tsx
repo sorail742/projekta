@@ -15,7 +15,7 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#1A1A1A] text-white/80 border-t border-white/[0.08] pt-20 lg:pt-24 pb-12 relative overflow-hidden">
+    <footer data-hide-floating-actions className="bg-[#1A1A1A] text-white/80 border-t border-white/[0.08] pt-20 lg:pt-24 pb-12 relative overflow-hidden">
       {/* Halo très subtil en arrière-plan */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 

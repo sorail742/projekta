@@ -85,7 +85,7 @@ export default function FormationsPage() {
         ))}
       </section>
 
-      <section className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:mt-20 lg:px-8">
+      <section data-hide-floating-actions className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:mt-20 lg:px-8">
         <div className="rounded-panel border border-ink/[0.08] bg-white p-6 text-center shadow-soft sm:p-10">
           <h2 className="text-2xl font-light text-ink">
             Modalités d&apos;inscription et{" "}

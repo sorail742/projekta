@@ -8,7 +8,7 @@ import { ScrollReveal } from "@/components/common/ScrollReveal";
 
 export function CtaSection() {
   return (
-    <section className="py-24 lg:py-32 bg-[#1A1A1A] text-white relative overflow-hidden border-t border-white/[0.08]">
+    <section data-hide-floating-actions className="py-24 lg:py-32 bg-[#1A1A1A] text-white relative overflow-hidden border-t border-white/[0.08]">
       {/* =========================================================================
           FORMES GÉOMÉTRIQUES DU LOGO EN FILIGRANE VERT ET BLEU (WATERMARK)
           Grand chevron et arc de cercle inspirés du logo officiel à 10-14% d'opacité

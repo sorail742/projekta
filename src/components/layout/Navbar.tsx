@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -23,6 +23,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const mobileMenuRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,6 +41,17 @@ export function Navbar() {
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const dialog = mobileMenuRef.current;
+    if (!dialog) return;
+
+    if (mobileMenuOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!mobileMenuOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [mobileMenuOpen]);
 
   const isHomePage = pathname === "/";
   const isDarkHero = isHomePage && !isScrolled;
@@ -61,7 +73,7 @@ export function Navbar() {
           <Logo variant={isDarkHero ? "white" : "default"} size="md" priority />
 
           {/* Navigation Desktop épurée avec trait animé sous le lien actif */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <nav className="hidden xl:flex items-center space-x-0">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -73,7 +85,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "relative px-3.5 py-2 text-[13px] tracking-wide transition-colors duration-250",
+                    "relative px-2.5 py-2 text-xs tracking-wide transition-colors duration-250",
                     isDarkHero
                       ? isActive
                         ? "text-white font-semibold"
@@ -104,13 +116,13 @@ export function Navbar() {
           </nav>
 
           {/* Actions : WhatsApp discret & Bouton Devis avec micro-interactions */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-3">
             <a
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors duration-250 border rounded-full active:scale-[0.98]",
+                "hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors duration-250 border rounded-full active:scale-[0.98]",
                 isDarkHero
                   ? "text-white/90 bg-white/10 border-white/20 hover:bg-white/20 hover:border-white/40"
                   : "text-ink-muted hover:text-primary border-ink/10 hover:border-primary/40 bg-surface-muted"
@@ -136,11 +148,11 @@ export function Navbar() {
           </div>
 
           {/* Bouton Menu Mobile */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <Link
               href="/devis"
               className={cn(
-                "inline-flex items-center justify-center min-h-[48px] min-w-[64px] px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full active:scale-[0.98] transition-transform duration-250 sm:hidden",
+                "inline-flex items-center justify-center min-h-[48px] min-w-[64px] px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full active:scale-[0.98] transition-transform duration-250",
                 isDarkHero
                   ? "text-[#143E2C] bg-white font-bold"
                   : "text-white bg-ink"
@@ -149,30 +161,68 @@ export function Navbar() {
               Devis
             </Link>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={cn(
-                "p-3 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-lg focus:outline-none transition-colors duration-250 active:scale-[0.95]",
+                "p-3 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-lg transition-colors duration-250 active:scale-[0.95]",
                 isDarkHero
                   ? "text-white hover:bg-white/10"
                   : "text-ink hover:bg-surface-muted"
               )}
               aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-sheet"
             >
               {mobileMenuOpen ? (
-                <X className={cn("h-5 w-5", isDarkHero ? "text-white" : "text-ink")} />
+                <X aria-hidden="true" className={cn("h-5 w-5", isDarkHero ? "text-white" : "text-ink")} />
               ) : (
-                <Menu className={cn("h-5 w-5", isDarkHero ? "text-white" : "text-ink")} />
+                <Menu aria-hidden="true" className={cn("h-5 w-5", isDarkHero ? "text-white" : "text-ink")} />
               )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Menu Mobile Coulissant */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[60px] bg-white border-b border-ink/10 shadow-card px-5 pt-4 pb-8 max-h-[calc(100vh-60px)] overflow-y-auto animate-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col space-y-1">
+      <dialog
+        id="mobile-nav-sheet"
+        ref={mobileMenuRef}
+        aria-labelledby="mobile-navigation-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          setMobileMenuOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setMobileMenuOpen(false);
+          }
+        }}
+        onClose={() => setMobileMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === mobileMenuRef.current) {
+            setMobileMenuOpen(false);
+          }
+        }}
+        className="mobile-nav-sheet xl:hidden"
+      >
+        <div className="flex h-full flex-col overflow-y-auto bg-white px-5 pb-8 pt-4">
+          <div className="mb-5 flex items-center justify-between border-b border-ink/10 pb-4">
+            <Logo variant="default" size="sm" />
+            <h2 id="mobile-navigation-title" className="sr-only">
+              Menu de navigation
+            </h2>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-12 min-w-12 items-center justify-center rounded-xl text-ink transition-colors hover:bg-surface-muted"
+              aria-label="Fermer le menu de navigation"
+              autoFocus
+            >
+              <X aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
+
+          <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -184,7 +234,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "px-4 py-3 min-h-[48px] text-sm font-medium rounded-xl flex items-center justify-between transition-colors duration-250 active:scale-[0.99]",
+                    "flex min-h-12 items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors",
                     isActive
                       ? "text-primary bg-primary-50 font-semibold"
                       : "text-ink hover:bg-surface-muted"
@@ -199,27 +249,27 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="mt-6 pt-5 border-t border-ink/10 flex flex-col gap-3">
+          <div className="mt-auto flex flex-col gap-3 border-t border-ink/10 pt-5">
             <a
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-2.5 text-xs font-medium text-ink bg-surface-muted border border-ink/10 rounded-xl active:scale-[0.98] transition-transform duration-250"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink/10 bg-surface-muted py-2.5 text-xs font-medium text-ink transition-colors hover:border-primary/40"
             >
-              <MessageCircle className="h-4 w-4 text-primary" />
+              <MessageCircle aria-hidden="true" className="h-4 w-4 text-primary" />
               <span>Contacter sur WhatsApp</span>
             </a>
 
             <Link
               href="/devis"
-              className="flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-wider uppercase text-white bg-ink rounded-xl shadow-soft active:scale-[0.98] transition-transform duration-250 group"
+              className="group flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ink py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-soft transition-colors hover:bg-primary"
             >
               <span>Demander un devis personnalisé</span>
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-250" />
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
-      )}
+      </dialog>
     </header>
   );
 }

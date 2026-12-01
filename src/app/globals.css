@@ -93,6 +93,37 @@
   }
 }
 
+.mobile-nav-sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #FFFFFF;
+  box-shadow: -16px 0 48px rgba(24, 24, 24, 0.16);
+}
+
+.mobile-nav-sheet[open] {
+  animation: mobile-sheet-in 180ms ease-out both;
+}
+
+.mobile-nav-sheet::backdrop {
+  background: rgba(24, 24, 24, 0.42);
+}
+
+@keyframes mobile-sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 /* Custom scrollbar minimaliste */
 ::-webkit-scrollbar {
   width: 6px;

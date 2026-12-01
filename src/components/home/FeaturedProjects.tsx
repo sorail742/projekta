@@ -26,7 +26,7 @@ export function FeaturedProjects() {
         </div>
 
         {publicProjects.length === 0 ? (
-          <div className="mx-auto flex max-w-3xl flex-col items-center rounded-panel border border-ink/[0.08] bg-white px-6 py-8 text-center shadow-soft sm:px-10 sm:py-10">
+          <div data-hide-floating-actions className="mx-auto flex max-w-3xl flex-col items-center rounded-panel border border-ink/[0.08] bg-white px-6 py-8 text-center shadow-soft sm:px-10 sm:py-10">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-primary">
               <Sparkles aria-hidden="true" className="h-5 w-5" />
             </span>
