@@ -97,9 +97,9 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl p-7 sm:p-10 shadow-card border border-ink/[0.08]">
+    <div className="rounded-panel border border-ink/[0.08] bg-white p-6 shadow-card sm:p-9">
       {status === "success" ? (
-        <div className="py-12 text-center space-y-4 animate-in fade-in">
+        <div role="status" aria-live="polite" className="space-y-4 py-12 text-center">
           <div className="h-14 w-14 rounded-full bg-primary-50 text-primary mx-auto flex items-center justify-center border border-primary/20">
             <CheckCircle2 className="h-7 w-7" />
           </div>
@@ -112,14 +112,19 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           <div className="pt-4">
             <button
               onClick={() => setStatus("idle")}
-              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink bg-surface-muted hover:bg-primary hover:text-white rounded-full transition-colors border border-ink/[0.08]"
+              className="min-h-12 rounded-full border border-ink/[0.08] bg-surface-muted px-6 text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-primary hover:text-white"
             >
               Envoyer un autre message
             </button>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form
+          onSubmit={handleSubmit}
+          aria-busy={status === "loading"}
+          aria-describedby={status === "error" ? "form-error" : undefined}
+          className="space-y-6"
+        >
           {/* Protection anti-spam honeypot */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="_gotcha">Champ anti-robot</label>
@@ -135,7 +140,12 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           </div>
 
           {status === "error" && (
-            <div className="p-4 rounded-2xl bg-ink/5 border border-ink/20 text-ink text-xs sm:text-sm flex items-start gap-2.5">
+            <div
+              id="form-error"
+              role="alert"
+              aria-live="assertive"
+              className="flex items-start gap-2.5 rounded-2xl border border-ink/20 bg-ink/5 p-4 text-xs text-ink sm:text-sm"
+            >
               <AlertCircle className="h-5 w-5 shrink-0 text-secondary" />
               <span>{errorMessage}</span>
             </div>
@@ -158,7 +168,8 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Ex. Mamadou Diallo"
-                className="w-full px-4 py-3 text-sm bg-surface-muted border border-ink/[0.08] rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary focus:bg-white text-ink transition-all font-normal"
+                autoComplete="name"
+                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
 
@@ -178,7 +189,8 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="nom@exemple.com"
-                className="w-full px-4 py-3 text-sm bg-surface-muted border border-ink/[0.08] rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary focus:bg-white text-ink transition-all font-normal"
+                autoComplete="email"
+                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
           </div>
@@ -199,7 +211,8 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+224 6XX XX XX XX"
-                className="w-full px-4 py-3 text-sm bg-surface-muted border border-ink/[0.08] rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary focus:bg-white text-ink transition-all font-normal"
+                autoComplete="tel"
+                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
 
@@ -216,7 +229,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                className="w-full px-4 py-3 text-sm bg-surface-muted border border-ink/[0.08] rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary focus:bg-white text-ink transition-all font-normal"
+                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               >
                 {SERVICES_OPTIONS.map((srv, idx) => (
                   <option key={idx} value={srv}>
@@ -242,7 +255,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
               value={formData.subject}
               onChange={handleChange}
               placeholder="Ex. Création de site web pour notre nouveau restaurant"
-              className="w-full px-4 py-3 text-sm bg-surface-muted border border-ink/[0.08] rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary focus:bg-white text-ink transition-all font-normal"
+              className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
@@ -262,14 +275,14 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
               value={formData.message}
               onChange={handleChange}
               placeholder="Décrivez vos besoins, vos idées, vos délais souhaités ou posez vos questions..."
-              className="w-full px-4 py-3 text-sm bg-surface-muted border border-ink/[0.08] rounded-2xl focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary focus:bg-white text-ink transition-all font-normal"
+              className="min-h-[140px] w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-ink hover:bg-primary rounded-full shadow-soft hover:shadow-card disabled:opacity-50 transition-all duration-200"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-8 text-xs font-semibold uppercase tracking-wider text-white shadow-soft transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50"
           >
             {status === "loading" ? (
               <>
