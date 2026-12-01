@@ -8,6 +8,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { SERVICES_DATA } from "@/data/services";
+import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 const PROJECT_NATURES = [
   "Création d'un nouveau projet (de zéro)",
@@ -145,7 +146,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
             Demande de devis enregistrée avec <span className="font-semibold text-primary">succès !</span>
           </h3>
           <p className="text-ink-muted text-base max-w-lg mx-auto leading-relaxed font-normal">
-            Merci de faire confiance à PROJEKTA. Notre équipe analyse vos spécifications et reviendra vers vous rapidement avec une estimation personnalisée.
+            Merci de faire confiance à PROJEKTA. Notre équipe analyse vos spécifications et vous transmettra une estimation personnalisée. {RESPONSE_TIME_TEXT}
           </p>
           <div className="pt-6 flex justify-center gap-4">
             <button

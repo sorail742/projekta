@@ -1,6 +1,3 @@
-"use client";
-
-import React, { Suspense } from "react";
 import {
   Mail,
   Phone,
@@ -10,7 +7,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { COMPANY_INFO } from "@/data/company";
+import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 import { FAQS_DATA } from "@/data/faqs";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
@@ -52,7 +49,7 @@ export default function ContactPage() {
                     <span className="font-semibold text-primary">WhatsApp</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-normal">
-                    Posez vos questions en direct à notre équipe technique et commerciale pour une réponse quasi-instantanée.
+                    Échangez directement avec notre équipe. {RESPONSE_TIME_TEXT}
                   </p>
                   <div className="pt-2">
                     <a
@@ -85,7 +82,7 @@ export default function ContactPage() {
                       {COMPANY_INFO.email}
                     </a>
                     <p className="text-xs text-ink-muted font-normal">
-                      Nous répondons rapidement à vos messages.
+                      {RESPONSE_TIME_TEXT}
                     </p>
                   </div>
                 </div>
@@ -105,7 +102,7 @@ export default function ContactPage() {
                       href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
                       className="text-sm font-semibold text-ink hover:text-primary transition-colors duration-250"
                     >
-                      {COMPANY_INFO.phoneFormatted}
+                      {COMPANY_INFO.phone}
                     </a>
                     <p className="text-xs text-ink-muted font-normal">
                       Échanges directs et prise en charge rapide.
@@ -169,9 +166,7 @@ export default function ContactPage() {
           {/* Colonne Droite : Formulaire */}
           <div className="lg:col-span-7">
             <ScrollReveal delay={0.1}>
-              <Suspense fallback={<div className="p-8 text-center text-ink-muted">Chargement du formulaire...</div>}>
-                <ContactForm />
-              </Suspense>
+              <ContactForm />
             </ScrollReveal>
           </div>
         </div>

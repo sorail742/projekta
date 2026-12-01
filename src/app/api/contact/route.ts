@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 import { sendNotificationEmail, DESTINATION_EMAIL } from "@/lib/mailer";
+import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 export async function POST(request: Request) {
   try {
@@ -79,7 +80,7 @@ export async function POST(request: Request) {
       {
         success: true,
         message:
-          "Merci ! Votre message a bien été transmis à l'équipe PROJEKTA. Nous vous répondrons rapidement.",
+          `Merci ! Votre message a bien été transmis à l'équipe PROJEKTA. ${RESPONSE_TIME_TEXT}`,
       },
       { status: 200 }
     );

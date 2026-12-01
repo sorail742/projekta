@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 import { sendNotificationEmail, DESTINATION_EMAIL } from "@/lib/mailer";
+import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 export async function POST(request: Request) {
   try {
@@ -125,7 +126,7 @@ ${String(projectDescription).trim()}
       {
         success: true,
         message:
-          "Votre demande de devis a été transmise avec succès à PROJEKTA ! Notre équipe analysera votre projet et vous fera parvenir une proposition personnalisée rapidement.",
+          `Votre demande de devis a été transmise avec succès à PROJEKTA ! Notre équipe analysera votre projet et vous fera parvenir une proposition personnalisée. ${RESPONSE_TIME_TEXT}`,
       },
       { status: 200 }
     );

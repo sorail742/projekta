@@ -146,7 +146,7 @@ export function Footer() {
                   href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
                   className="py-2 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200"
                 >
-                  {COMPANY_INFO.phoneFormatted}
+                  {COMPANY_INFO.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

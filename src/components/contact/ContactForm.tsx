@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 
 const SERVICES_OPTIONS = [
   "Développement web et mobile",
@@ -106,7 +107,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             Votre message a bien été <span className="font-semibold text-primary">envoyé !</span>
           </h3>
           <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed font-normal">
-            Merci de contacter PROJEKTA. Notre équipe a bien reçu votre message et vous répondra rapidement.
+            Merci de contacter PROJEKTA. Notre équipe a bien reçu votre message. {RESPONSE_TIME_TEXT}
           </p>
           <div className="pt-4">
             <button
@@ -282,6 +283,22 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
               </>
             )}
           </button>
+          <div className="pt-4 border-t border-ink/[0.06] text-center text-xs text-ink-muted space-y-2">
+            <p>En cas de difficulté avec le formulaire, contactez-nous directement :</p>
+            <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-5">
+              <a className="text-primary hover:underline" href={`mailto:${COMPANY_INFO.email}`}>
+                {COMPANY_INFO.email}
+              </a>
+              <a
+                className="text-primary hover:underline"
+                href={COMPANY_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
         </form>
       )}
     </div>

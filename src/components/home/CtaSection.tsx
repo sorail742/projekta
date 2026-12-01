@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, Mail } from "lucide-react";
-import { COMPANY_INFO } from "@/data/company";
+import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 
 export function CtaSection() {
@@ -129,7 +129,7 @@ export function CtaSection() {
           </div>
 
           <p className="mt-8 text-xs text-white/40 font-normal">
-            Nous répondons rapidement • Étude confidentielle sans engagement
+            {RESPONSE_TIME_TEXT} • Étude confidentielle sans engagement
           </p>
         </ScrollReveal>
       </div>

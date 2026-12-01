@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
+import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 export function WhyUsSection() {
   return (
@@ -182,14 +183,14 @@ export function WhyUsSection() {
                     Écoute active & Réactivité
                   </h3>
                   <p className="mt-2.5 text-xs sm:text-sm text-ink-muted leading-relaxed font-normal">
-                    Nous prenons le temps de comprendre vos contraintes sectorielles et répondons rapidement à vos sollicitations par WhatsApp ou e-mail.
+                    Nous prenons le temps de comprendre vos contraintes sectorielles. {RESPONSE_TIME_TEXT}
                   </p>
                 </div>
               </div>
 
               <div className="mt-6 pt-5 border-t border-ink/[0.08] flex items-center gap-2 text-xs text-primary font-medium">
                 <CheckCircle2 strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0" />
-                <span>Nous répondons rapidement</span>
+                <span>{RESPONSE_TIME_TEXT}</span>
               </div>
             </div>
           </StaggerCard>

@@ -7,7 +7,6 @@ export interface CompanyInfo {
   fullBio: string;
   email: string;
   phone: string;
-  phoneFormatted: string;
   whatsappNumber: string;
   whatsappLink: string;
   address: {
@@ -31,6 +30,8 @@ export interface CompanyInfo {
   }[];
 }
 
+export const RESPONSE_TIME_TEXT = "Réponse sous 24h à 48h ouvrées.";
+
 export const COMPANY_INFO: CompanyInfo = {
   name: "PROJEKTA",
   tagline: "Solutions numériques & Innovation digitale",
@@ -42,7 +43,6 @@ export const COMPANY_INFO: CompanyInfo = {
     "PROJEKTA est une initiative spécialisée dans les services numériques, le développement informatique, la création graphique et l'accompagnement des particuliers, entrepreneurs, organisations et entreprises en Guinée et à l'international dans leur transformation numérique.",
   email: "keithsorail@gmail.com",
   phone: "+224 624 28 48 74",
-  phoneFormatted: "+224 624 28 48 74",
   whatsappNumber: "224624284874",
   whatsappLink: "https://wa.me/224624284874?text=Bonjour%20PROJEKTA%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20services%20num%C3%A9riques.",
   address: {

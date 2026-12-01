@@ -5,6 +5,7 @@ import { DevisForm } from "@/components/devis/DevisForm";
 import { Badge } from "@/components/common/Badge";
 import { Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
+import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 export default function DevisPage() {
   return (
@@ -21,7 +22,7 @@ export default function DevisPage() {
               <span className="font-semibold text-ink">devis sur mesure.</span>
             </h1>
             <p className="mt-5 text-lg text-ink-muted leading-relaxed font-normal">
-              Prenez 2 minutes pour nous décrire vos besoins. Notre équipe analysera vos exigences et vous transmettra une proposition claire, chiffrée et adaptée dans les meilleurs délais.
+              Prenez 2 minutes pour nous décrire vos besoins. Notre équipe analysera vos exigences et vous transmettra une proposition adaptée. {RESPONSE_TIME_TEXT}
             </p>
           </div>
         </ScrollReveal>
@@ -32,8 +33,8 @@ export default function DevisPage() {
             <div className="flex items-center gap-3.5 p-5 rounded-3xl bg-surface-muted border border-ink/[0.06] shadow-soft hover:shadow-card hover:-translate-y-[2px] transition-all duration-300">
               <Clock className="h-5 w-5 text-primary shrink-0" />
               <div>
-                <p className="text-xs font-semibold text-ink">Réponse rapide</p>
-                <p className="text-[11px] text-ink-muted font-normal">Nous répondons rapidement</p>
+                <p className="text-xs font-semibold text-ink">Délai de réponse</p>
+                <p className="text-[11px] text-ink-muted font-normal">{RESPONSE_TIME_TEXT}</p>
               </div>
             </div>
           </StaggerCard>

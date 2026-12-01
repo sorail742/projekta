@@ -1,10 +1,6 @@
-/**
- * Service d'envoi et de vérification d'e-mails pour les formulaires PROJEKTA.
- * L'adresse e-mail de réception est entièrement configurable par la variable d'environnement CONTACT_EMAIL.
- */
+import { COMPANY_INFO } from "@/data/company";
 
-export const DESTINATION_EMAIL =
-  process.env.CONTACT_EMAIL?.trim() || "keithsorail@gmail.com";
+export const DESTINATION_EMAIL = COMPANY_INFO.email;
 
 export interface SendEmailPayload {
   subject: string;

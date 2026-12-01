@@ -95,7 +95,7 @@ export function AssistantModal({ isOpen, onClose }: AssistantModalProps) {
 
     if (q.includes("contact") || q.includes("joindre") || q.includes("telephone") || q.includes("adresse") || q.includes("whatsapp")) {
       return {
-        text: `Vous pouvez joindre notre équipe directement par WhatsApp au ${COMPANY_INFO.phoneFormatted}, par email à ${COMPANY_INFO.email} ou via notre formulaire de contact officiel.`,
+        text: `Vous pouvez joindre notre équipe directement par WhatsApp au ${COMPANY_INFO.phone}, par email à ${COMPANY_INFO.email} ou via notre formulaire de contact officiel.`,
         link: { href: "/contact", label: "Accéder à la page Contact" },
       };
     }

@@ -72,7 +72,7 @@ export default function MentionsLegalesPage() {
               <li>
                 <strong className="text-ink">Téléphone / WhatsApp professionnel :</strong>{" "}
                 <a href={`tel:${COMPANY_INFO.phone}`} className="text-primary hover:underline font-medium">
-                  {COMPANY_INFO.phoneFormatted}
+                  {COMPANY_INFO.phone}
                 </a>
               </li>
             </ul>
