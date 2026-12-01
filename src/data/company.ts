@@ -18,11 +18,6 @@ export interface CompanyInfo {
   socialLinks: {
     facebook?: string;
   };
-  metrics: {
-    label: string;
-    value: string;
-    description: string;
-  }[];
   values: {
     title: string;
     description: string;
@@ -55,28 +50,6 @@ export const COMPANY_INFO: CompanyInfo = {
     facebook: "https://www.facebook.com/profile.php?id=61592034988843",
     // TODO: Ajouter LinkedIn, Instagram et X uniquement après confirmation des URL officielles.
   },
-  metrics: [
-    {
-      value: "5",
-      label: "Pôles d'expertise",
-      description: "Du code au design en passant par la communication",
-    },
-    {
-      value: "Sur-mesure",
-      label: "Accompagnement dédié",
-      description: "Une méthodologie collaborative étape par étape",
-    },
-    {
-      value: "Réactive",
-      label: "Réactivité",
-      description: "Étude attentive de chaque besoin exprimé",
-    },
-    {
-      value: "International",
-      label: "Rayonnement",
-      description: "Clients en Guinée, dans la diaspora et à l'international",
-    },
-  ],
   values: [
     {
       title: "Excellence & Rigueur",
