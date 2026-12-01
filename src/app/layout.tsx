@@ -7,7 +7,7 @@ import { FloatingActions } from "@/components/layout/FloatingActions";
 import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { COMPANY_INFO } from "@/data/company";
-import { getAbsoluteUrl, SITE_URL } from "@/lib/site";
+import { getAbsoluteUrl, SITE_URL, SOCIAL_IMAGE_PATH } from "@/lib/site";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     siteName: "PROJEKTA",
     images: [
       {
-        url: getAbsoluteUrl("/opengraph-image"),
+        url: getAbsoluteUrl(SOCIAL_IMAGE_PATH),
         width: 1200,
         height: 630,
         alt: "PROJEKTA | Innovation • Technology • Projects",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     title: "PROJEKTA | Innovation • Technology • Projects",
     description:
       "Solutions numériques, développement web/mobile, graphisme et accompagnement en Guinée et à l'international.",
-    images: [getAbsoluteUrl("/opengraph-image")],
+    images: [getAbsoluteUrl(SOCIAL_IMAGE_PATH)],
   },
   robots: {
     index: true,

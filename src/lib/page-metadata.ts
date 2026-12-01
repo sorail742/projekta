@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAbsoluteUrl } from "@/lib/site";
+import { getAbsoluteUrl, SOCIAL_IMAGE_PATH } from "@/lib/site";
 
 export function getPageMetadata(
   title: string,
@@ -7,7 +7,7 @@ export function getPageMetadata(
   path: string,
 ): Metadata {
   const canonicalUrl = getAbsoluteUrl(path);
-  const imageUrl = getAbsoluteUrl("/opengraph-image");
+  const imageUrl = getAbsoluteUrl(SOCIAL_IMAGE_PATH);
 
   return {
     title,
