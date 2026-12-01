@@ -11,7 +11,7 @@ import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/Scro
 export function FeaturedProjects() {
   // Règle absolue de crédibilité : uniquement les projets avec autorisation expresse et image réelle
   const publicProjects = PROJECTS_DATA.filter(
-    (p) => p.autorisationPublication === true && Boolean(p.imageReelle)
+    (project) => project.isReal
   );
 
   return (
@@ -59,7 +59,7 @@ export function FeaturedProjects() {
                 </h3>
 
                 <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl mb-8 font-normal">
-                  PROJEKTA conçoit actuellement des solutions sur mesure pour ses partenaires. Les études de cas et plateformes validées avec autorisation formelle de publication seront dévoilées ici très prochainement.
+                  Seules les réalisations réelles validées pour publication seront présentées ici.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -90,8 +90,8 @@ export function FeaturedProjects() {
                   <div>
                     <div className="relative h-60 w-full overflow-hidden bg-[#F7F8FA]">
                       <Image
-                        src={project.imageReelle}
-                        alt={project.titre}
+                        src={project.image}
+                        alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 384px"
                         loading="lazy"
@@ -99,20 +99,20 @@ export function FeaturedProjects() {
                       />
                       <div className="absolute top-4 left-4">
                         <span className="tagline-label text-[10px] px-3.5 py-1.5 rounded-full bg-white/95 text-ink shadow-soft border border-ink/10 tracking-[0.2em] uppercase">
-                          {project.categorie}
+                          {project.categoryLabel}
                         </span>
                       </div>
                       <div className="absolute bottom-4 left-4">
                         <span className="text-xs font-medium text-white/95 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
                           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                          {project.statut}
+                          {project.status}
                         </span>
                       </div>
                     </div>
 
                     <div className="p-7">
                       <h3 className="text-lg font-medium text-ink leading-snug">
-                        {project.titre}
+                        {project.title}
                       </h3>
                       <p className="mt-2.5 text-xs sm:text-sm text-ink-muted leading-relaxed font-normal">
                         {project.description}
@@ -120,10 +120,10 @@ export function FeaturedProjects() {
                     </div>
                   </div>
 
-                  {project.lien && (
+                  {project.demoUrl && (
                     <div className="px-7 pb-6 pt-3 border-t border-ink/[0.06] flex items-center justify-between text-xs">
                       <a
-                        href={project.lien}
+                        href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"

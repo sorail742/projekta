@@ -18,14 +18,12 @@ export default function RealisationsPage() {
   const shouldReduceMotion = useReducedMotion();
 
   // Règle de crédibilité absolue : uniquement les projets avec autorisation expresse et capture réelle
-  const authorizedProjects = PROJECTS_DATA.filter(
-    (p) => p.autorisationPublication === true && Boolean(p.imageReelle)
-  );
+  const authorizedProjects = PROJECTS_DATA.filter((project) => project.isReal);
 
   const filteredProjects =
     activeCategory === "all"
       ? authorizedProjects
-      : authorizedProjects.filter((p) => p.categorie.toLowerCase().includes(activeCategory));
+      : authorizedProjects.filter((project) => project.category === activeCategory);
 
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
@@ -40,7 +38,7 @@ export default function RealisationsPage() {
               Nos projets et <span className="font-semibold text-ink">réalisations numériques.</span>
             </h1>
             <p className="mt-5 text-lg text-ink-muted leading-relaxed font-normal">
-              Découvrez les solutions web, applications et identités graphiques conçues avec rigueur et sens du détail pour nos partenaires.
+              Découvrez les réalisations de PROJEKTA publiées et présentées avec autorisation.
             </p>
           </div>
         </ScrollReveal>
@@ -93,7 +91,7 @@ export default function RealisationsPage() {
                 </h2>
 
                 <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl mb-8 font-normal">
-                  Nous finalisons actuellement plusieurs projets sur mesure pour nos premiers clients. Conformément à notre charte de confidentialité et de rigueur, seules les réalisations disposant d&apos;une autorisation formelle de diffusion seront publiées dans cette galerie.
+                  Seules les réalisations réelles validées pour publication seront présentées ici.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -138,8 +136,8 @@ export default function RealisationsPage() {
                   <div>
                     <div className="relative h-60 w-full overflow-hidden bg-surface-muted">
                       <Image
-                        src={project.imageReelle}
-                        alt={project.titre}
+                              src={project.image}
+                              alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 384px"
                         loading="lazy"
@@ -147,20 +145,20 @@ export default function RealisationsPage() {
                       />
                       <div className="absolute top-3.5 left-3.5">
                         <span className="tagline-label text-[10px] px-3 py-1 rounded-full bg-white/95 text-ink shadow-soft border border-ink/10">
-                          {project.categorie}
+                          {project.categoryLabel}
                         </span>
                       </div>
                       <div className="absolute bottom-3.5 left-3.5 text-white">
                         <span className="text-xs font-medium text-white/95 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
                           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                          {project.statut}
+                          {project.status}
                         </span>
                       </div>
                     </div>
 
                     <div className="p-7">
                       <h2 className="text-lg font-medium text-ink leading-snug">
-                        {project.titre}
+                        {project.title}
                       </h2>
                       <p className="mt-2.5 text-sm text-ink-muted leading-relaxed font-normal">
                         {project.description}
@@ -168,10 +166,10 @@ export default function RealisationsPage() {
                     </div>
                   </div>
 
-                  {project.lien && (
+                  {project.demoUrl && (
                     <div className="p-7 pt-0 border-t border-ink/[0.06] flex items-center justify-between mt-4">
                       <a
-                        href={project.lien}
+                        href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
