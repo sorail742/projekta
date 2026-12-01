@@ -1,19 +1,21 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Target,
   Compass,
   ArrowRight,
   Globe,
+  Code2,
+  Palette,
+  GraduationCap,
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { COMPANY_INFO } from "@/data/company";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
 export default function AProposPage() {
+  // TODO: Remplacer cette illustration par une photo authentique de PROJEKTA lorsqu'elle sera disponible.
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
       {/* En-tête de page aéré */}
@@ -39,29 +41,26 @@ export default function AProposPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <ScrollReveal className="lg:col-span-6 space-y-6">
-              <div className="relative">
-                <div className="absolute inset-4 translate-x-3 translate-y-3 rounded-[28px] bg-primary/10" />
-                <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] border border-ink/[0.08] shadow-card bg-white">
-                  <Image
-                    src="/atelier-numerique-image.jpg"
-                    alt="Accompagnement numérique et innovation"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-                  <div className="absolute left-6 bottom-5 rounded-xl bg-white/95 px-4 py-3 shadow-soft">
-                    <div className="relative h-8 w-36">
-                      <Image
-                        src="/logo-full.webp"
-                        alt="PROJEKTA"
-                        fill
-                        sizes="144px"
-                        className="object-contain"
-                      />
-                    </div>
-                  </div>
+              <div
+                role="group"
+                aria-label="Pôles de services PROJEKTA"
+                className="relative grid aspect-[4/3] grid-cols-1 gap-3 overflow-hidden rounded-panel border border-ink/[0.08] bg-ink p-5 shadow-card sm:aspect-[16/9] sm:grid-cols-2 sm:p-7"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-primary/15 blur-3xl"
+                />
+                <div className="relative flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-4 text-white">
+                  <Code2 aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
+                  <span className="text-sm font-medium">Web & mobile</span>
+                </div>
+                <div className="relative flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-4 text-white">
+                  <Palette aria-hidden="true" className="h-6 w-6 shrink-0 text-secondary-300" />
+                  <span className="text-sm font-medium">Identité visuelle</span>
+                </div>
+                <div className="relative flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-4 text-white sm:col-span-2">
+                  <GraduationCap aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
+                  <span className="text-sm font-medium">Formations pratiques</span>
                 </div>
               </div>
 
