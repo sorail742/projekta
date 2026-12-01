@@ -60,8 +60,8 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-montserrat)",
-          "Montserrat",
+          "var(--font-inter)",
+          "Inter",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -69,13 +69,21 @@ const config: Config = {
           "sans-serif",
         ],
         heading: [
-          "var(--font-montserrat)",
-          "Montserrat",
+          "var(--font-manrope)",
+          "Manrope",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "sans-serif",
         ],
+      },
+      spacing: {
+        section: "clamp(4rem, 8vw, 7rem)",
+        gutter: "clamp(1rem, 4vw, 2rem)",
+      },
+      borderRadius: {
+        card: "1.5rem",
+        panel: "1.75rem",
       },
       letterSpacing: {
         tightest: "-0.03em",

@@ -85,7 +85,7 @@ export function CtaSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
           </div>
 
-          {/* Titre blanc en Montserrat 300 */}
+          {/* Titre blanc avec la police de titres du site */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-white max-w-3xl mx-auto leading-[1.12]">
             Vous avez un projet en tête ?{" "}
             <span className="font-semibold text-accent-gradient">Parlons-en !</span>
