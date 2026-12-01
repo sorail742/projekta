@@ -97,7 +97,7 @@ ${String(projectDescription).trim()}
     `.trim();
 
     // 4. Envoi effectif vers l'e-mail professionnel
-    await sendNotificationEmail({
+    const delivery = await sendNotificationEmail({
       subject: `Demande de Devis - ${serviceType}`,
       senderName: String(clientName).trim(),
       senderEmail: String(clientEmail).trim().toLowerCase(),
@@ -113,6 +113,13 @@ ${String(projectDescription).trim()}
         date: new Date().toISOString(),
       },
     });
+
+    if (!delivery.success) {
+      return NextResponse.json(
+        { error: "Le service d'e-mail est momentanément indisponible. Veuillez réessayer plus tard." },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json(
       {

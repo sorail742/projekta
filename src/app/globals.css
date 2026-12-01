@@ -16,6 +16,7 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   body {
@@ -24,6 +25,12 @@
     font-family: var(--font-montserrat), 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -126,12 +133,39 @@
   }
 }
 
+@keyframes hero-background-cinematic {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-card-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+}
+
 .animate-pulse-ring {
   animation: pulse-ring 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .animate-float-subtle {
   animation: float-subtle 4s ease-in-out infinite;
+}
+
+.hero-background-image {
+  animation: hero-background-cinematic 18s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: 68% center;
 }
 
 /* Prise en charge stricte et respect de prefers-reduced-motion */

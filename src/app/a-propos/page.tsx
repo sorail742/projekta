@@ -39,17 +39,29 @@ export default function AProposPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <ScrollReveal className="lg:col-span-6 space-y-6">
-              {/* Vitrine officielle du logo horizontal PROJEKTA */}
-              <div className="rounded-2xl bg-white p-4 shadow-soft border border-ink/[0.08] inline-block">
-                <div className="relative h-12 w-48 sm:h-14 sm:w-56 flex items-center justify-center">
+              <div className="relative">
+                <div className="absolute inset-4 translate-x-3 translate-y-3 rounded-[28px] bg-primary/10" />
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] border border-ink/[0.08] shadow-card bg-white">
                   <Image
-                    src="/logo-full.webp"
-                    alt="PROJEKTA Logo Officiel"
-                    width={270}
-                    height={100}
-                    className="max-h-full w-auto object-contain"
+                    src="/atelier-numerique-image.jpg"
+                    alt="Accompagnement numérique et innovation"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-cover"
                     priority
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+                  <div className="absolute left-6 bottom-5 rounded-xl bg-white/95 px-4 py-3 shadow-soft">
+                    <div className="relative h-8 w-36">
+                      <Image
+                        src="/logo-full.webp"
+                        alt="PROJEKTA"
+                        fill
+                        sizes="144px"
+                        className="object-contain"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
 

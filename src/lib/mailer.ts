@@ -12,7 +12,16 @@ export interface SendEmailPayload {
   senderEmail: string;
   senderPhone?: string;
   content: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 export async function sendNotificationEmail(
@@ -20,6 +29,14 @@ export async function sendNotificationEmail(
 ): Promise<{ success: boolean; messageId?: string; simulated?: boolean }> {
   const { subject, senderName, senderEmail, senderPhone, content, metadata } =
     payload;
+  const safeSenderName = escapeHtml(senderName);
+  const safeSenderEmail = escapeHtml(senderEmail);
+  const safeSenderPhone = escapeHtml(senderPhone || "Non renseigné");
+  const safeContent = escapeHtml(content);
+  const safeDestination = escapeHtml(DESTINATION_EMAIL);
+  const safeMetadata = metadata
+    ? escapeHtml(JSON.stringify(metadata, null, 2))
+    : "";
 
   const htmlContent = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E8E9EC; border-radius: 16px; background-color: #FFFFFF;">
@@ -29,14 +46,14 @@ export async function sendNotificationEmail(
       </div>
 
       <div style="margin-bottom: 20px; background-color: #F7F8FA; padding: 16px; border-radius: 12px;">
-        <p style="margin: 0 0 8px 0; font-size: 14px;"><strong>Expéditeur :</strong> ${senderName}</p>
-        <p style="margin: 0 0 8px 0; font-size: 14px;"><strong>E-mail :</strong> <a href="mailto:${senderEmail}" style="color: #3D74AC;">${senderEmail}</a></p>
-        <p style="margin: 0; font-size: 14px;"><strong>Téléphone :</strong> ${senderPhone || "Non renseigné"}</p>
+        <p style="margin: 0 0 8px 0; font-size: 14px;"><strong>Expéditeur :</strong> ${safeSenderName}</p>
+        <p style="margin: 0 0 8px 0; font-size: 14px;"><strong>E-mail :</strong> <a href="mailto:${safeSenderEmail}" style="color: #3D74AC;">${safeSenderEmail}</a></p>
+        <p style="margin: 0; font-size: 14px;"><strong>Téléphone :</strong> ${safeSenderPhone}</p>
       </div>
 
       <div style="margin-bottom: 24px;">
         <h3 style="color: #181818; font-size: 15px; margin-bottom: 8px;">Message / Détails :</h3>
-        <div style="background-color: #FFFFFF; border: 1px solid #E8E9EC; padding: 16px; border-radius: 12px; font-size: 14px; line-height: 1.6; color: #262626; white-space: pre-wrap;">${content}</div>
+        <div style="background-color: #FFFFFF; border: 1px solid #E8E9EC; padding: 16px; border-radius: 12px; font-size: 14px; line-height: 1.6; color: #262626; white-space: pre-wrap;">${safeContent}</div>
       </div>
 
       ${
@@ -44,18 +61,14 @@ export async function sendNotificationEmail(
           ? `
         <div style="margin-bottom: 20px; font-size: 12px; color: #777777; border-top: 1px solid #E8E9EC; padding-top: 12px;">
           <p style="margin: 0 0 4px 0;"><strong>Paramètres du projet :</strong></p>
-          <pre style="background: #F7F8FA; padding: 8px; border-radius: 6px; overflow-x: auto;">${JSON.stringify(
-            metadata,
-            null,
-            2
-          )}</pre>
+          <pre style="background: #F7F8FA; padding: 8px; border-radius: 6px; overflow-x: auto;">${safeMetadata}</pre>
         </div>
       `
           : ""
       }
 
       <div style="border-top: 1px solid #E8E9EC; padding-top: 16px; font-size: 12px; color: #999999; text-align: center;">
-        Message transmis à <strong>${DESTINATION_EMAIL}</strong> • Plateforme PROJEKTA
+        Message transmis à <strong>${safeDestination}</strong> • Plateforme PROJEKTA
       </div>
     </div>
   `;
@@ -90,12 +103,9 @@ export async function sendNotificationEmail(
     }
   }
 
-  // 2. Journalisation certifiée et sécurisée en l'absence de service tiers actif
-  console.log("=== ENVOI DU MESSAGE VERS L'E-MAIL PROFESSIONNEL ===");
-  console.log(`Destinataire configuré : ${DESTINATION_EMAIL}`);
-  console.log(`Sujet : [PROJEKTA] ${subject} - ${senderName}`);
-  console.log(`Expéditeur : ${senderName} <${senderEmail}>`);
-  console.log(`Détails : \n${content}`);
-
-  return { success: true, simulated: true };
+  // 2. Aucun service tiers configuré : ne jamais confirmer une transmission fictive.
+  console.error(
+    "Aucune clé RESEND_API_KEY configurée. Le message n'a pas été acheminé.",
+  );
+  return { success: false, simulated: true };
 }

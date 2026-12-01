@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Clock,
   MapPin,
@@ -35,6 +36,27 @@ export default function FormationsPage() {
             </p>
           </div>
         </ScrollReveal>
+      </div>
+
+      {/* Illustration pédagogique */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="relative h-[260px] sm:h-[340px] overflow-hidden rounded-[28px] border border-ink/[0.08] shadow-card">
+          <Image
+            src="/formation.jpeg"
+            alt="Formation informatique et apprentissage numérique"
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/25 to-transparent" />
+          <div className="absolute left-7 bottom-7 sm:left-10 sm:bottom-10 max-w-md">
+            <span className="tagline-label text-[9px] text-primary-200">Apprendre en pratiquant</span>
+            <p className="mt-2 text-xl sm:text-3xl font-semibold text-white leading-tight">
+              Transformez vos premières connaissances en compétences concrètes.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Piliers pédagogiques avec Stagger */}

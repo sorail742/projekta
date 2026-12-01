@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Code2,
   Palette,
@@ -55,6 +56,13 @@ export function ServicesOverview() {
             // Disposition équilibrée : 3 cartes en haut (2 cols chacune), 2 cartes en bas (3 cols chacune)
             const colSpanClass =
               index < 3 ? "lg:col-span-2" : "lg:col-span-3";
+            const serviceImages = [
+              "/dev_web_et_mobile.webp",
+              "/developpement-digital-defis.jpg",
+              "/images.jpg",
+              "/atelier-numerique-image.jpg",
+              "/formation.jpeg",
+            ];
 
             return (
               <StaggerCard
@@ -78,6 +86,16 @@ export function ServicesOverview() {
                   </div>
 
                   <div className="relative z-10">
+                    <div className="relative h-36 sm:h-40 mb-6 -mx-2 -mt-2 overflow-hidden rounded-2xl bg-surface-muted">
+                      <Image
+                        src={serviceImages[index]}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />
+                    </div>
                     {/* En-tête : Icône à trait fin (1.5) + Grand numéro très léger */}
                     <div className="flex items-center justify-between mb-6">
                       <div className="h-12 w-12 rounded-2xl bg-[#F7F8FA] border border-ink/[0.06] flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-soft">

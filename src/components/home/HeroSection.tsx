@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
-import { IsometricBrandEmblem } from "@/components/home/IsometricBrandEmblem";
 
 export function HeroSection() {
-  const [isHoveringCta, setIsHoveringCta] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -26,63 +25,32 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden pt-36 pb-20 lg:pt-44 lg:pb-32 bg-[#143B29] text-white select-none border-b border-[#0D291D]">
-      {/* =========================================================================
-          FOND : FEUILLE DE PAPIER MILLIMÉTRÉ ISOMÉTRIQUE OPTIMISÉE
-          - Utilisation d'un dégradé CSS matériellement accéléré (0ms de latence)
-          - Zéro filtre lourd, zéro blocage CPU sur mobile
-          - Rendu instantané dès le premier paquet HTML
-      ========================================================================= */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-        {/* Dégradé riche de fond */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#184632] via-[#143D2B] to-[#103324]" />
-
-        {/* Facette droite ombrée (pliure 3D de la feuille en perspective) */}
-        <div
-          className="absolute inset-y-0 right-0 w-1/2 opacity-35 bg-gradient-to-l from-[#0A2217] to-transparent"
-          style={{
-            clipPath: "polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)",
-          }}
+    <section className="relative isolate overflow-hidden min-h-[720px] sm:min-h-[760px] lg:min-h-[820px] pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 bg-[#081A24] text-white border-b border-white/10">
+      <div className="absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
+        <Image
+          src="/image_fond.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hero-background-image object-cover object-[68%_center] sm:object-[70%_center] lg:object-[72%_center]"
         />
-
-        {/* Ligne de pliure centrale subtile */}
-        <div className="absolute top-0 bottom-0 left-[48%] w-[1px] bg-gradient-to-b from-transparent via-[#4FA764]/20 to-transparent opacity-60" />
-
-        {/* Grille isométrique pure CSS (ultra-rapide, 0 KB de SVG, rendu GPU instantané) */}
-        <div
-          className="absolute inset-0 opacity-80"
-          style={{
-            backgroundImage: `
-              linear-gradient(30deg, rgba(8, 33, 21, 0.75) 1px, transparent 1px),
-              linear-gradient(-30deg, rgba(8, 33, 21, 0.75) 1px, transparent 1px)
-            `,
-            backgroundSize: "80px 46.188px",
-          }}
-        />
-
-        {/* Halo interactif (actif uniquement sur desktop avec souris) */}
-        {isDesktop && (
-          <div
-            className="absolute inset-0 transition-opacity duration-300 pointer-events-none"
-            style={{
-              background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(79, 167, 100, 0.16), transparent 75%)`,
-            }}
-          />
-        )}
-
-        {/* Repères techniques d'imprimerie & d'architecte sur les coins de la feuille */}
-        <div className="absolute top-28 left-6 sm:left-12 flex items-center gap-2 text-[#4FA764]/40 font-mono text-[9px] uppercase tracking-widest">
-          <span>+ PROJEKTA DRAFT SHEET · ISO-GRID · 100% SCALE</span>
-        </div>
-        <div className="absolute top-28 right-6 sm:right-12 hidden md:flex items-center gap-2 text-[#3D74AC]/40 font-mono text-[9px] uppercase tracking-widest">
-          <span>SPEC · BRAND CHARTER VERIFIED +</span>
-        </div>
-
-        {/* Vignettage pour focaliser l'attention */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2016]/90 via-transparent to-[#0E2C1E]/60 pointer-events-none" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,20,27,0.97)_0%,rgba(5,20,27,0.86)_42%,rgba(5,20,27,0.28)_78%,rgba(5,20,27,0.12)_100%)] max-sm:bg-[linear-gradient(180deg,rgba(5,20,27,0.92)_0%,rgba(5,20,27,0.82)_58%,rgba(5,20,27,0.62)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_72%_48%,rgba(61,116,172,0.18),transparent_35%),radial-gradient(circle_at_58%_28%,rgba(79,167,100,0.12),transparent_28%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07151C]/80 via-transparent to-[#07151C]/20" />
+
+      {isDesktop && (
+        <div
+          className="absolute inset-0 -z-10 pointer-events-none transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(580px circle at ${mousePos.x}px ${mousePos.y}px, rgba(94,224,137,0.16), transparent 72%)`,
+          }}
+        />
+      )}
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* =========================================================================
               COLONNE GAUCHE : LCP INSTANTANÉ (TEXTE 100% PEINT DÈS LE PREMIER FRAME SSR)
@@ -122,8 +90,6 @@ export function HeroSection() {
             <div className="pt-1">
               <Link
                 href="/devis"
-                onMouseEnter={() => setIsHoveringCta(true)}
-                onMouseLeave={() => setIsHoveringCta(false)}
                 className="group inline-flex items-center gap-2.5 py-3 min-h-[48px] text-base sm:text-lg font-medium text-white hover:text-[#5EE089] transition-colors duration-250 w-fit"
               >
                 <span className="text-[#5EE089] font-bold group-hover:translate-x-1.5 transition-transform duration-250 text-xl">
@@ -140,8 +106,6 @@ export function HeroSection() {
               {/* Bouton Principal : vert émeraude vif (#5EE089) avec texte sombre (#0E281C) -> Contraste 10.0:1 (AAA) */}
               <Link
                 href="/devis"
-                onMouseEnter={() => setIsHoveringCta(true)}
-                onMouseLeave={() => setIsHoveringCta(false)}
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-xs font-bold uppercase tracking-wider text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full shadow-[0_4px_20px_rgba(94,224,137,0.4)] hover:shadow-[0_0_28px_rgba(94,224,137,0.6)] transition-all duration-300 active:scale-[0.98] group min-h-[48px]"
               >
                 <span>Demander un devis</span>
@@ -175,13 +139,38 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* =========================================================================
-              COLONNE DROITE : EMBLÈME 3D ISOMÉTRIQUE OFFICIEL PROJEKTA
-              - Actif sur grand écran (desktop / tablette paysage)
-              - Sur mobile, n'alourdit pas le premier chargement sous le pli
-          ========================================================================= */}
+          {/* Visuel professionnel PROJEKTA */}
           <div className="lg:col-span-5 relative hidden lg:flex items-center justify-center mt-6 lg:mt-0">
-            <IsometricBrandEmblem isHoveringCta={isHoveringCta} />
+            <div className="relative w-full max-w-[470px]">
+              <div className="absolute -inset-5 rounded-[36px] bg-white/[0.05] border border-white/10 rotate-3" />
+              <div className="relative aspect-[4/5] rounded-[32px] overflow-hidden border border-white/15 shadow-[0_30px_80px_rgba(5,20,12,0.45)] bg-[#0D2B1D]">
+                <Image
+                  src="/dev_web_et_mobile.webp"
+                  alt="Ingénieur informatique développant une solution numérique"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 0px, 470px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#092116]/95 via-[#092116]/10 to-transparent" />
+                <div className="absolute left-6 right-6 bottom-6">
+                  <div className="rounded-2xl bg-white/[0.12] backdrop-blur-md border border-white/15 p-5">
+                    <p className="tagline-label text-[9px] text-[#5EE089] mb-2">Expertise numérique</p>
+                    <p className="text-lg font-semibold leading-snug text-white">
+                      Des solutions pensées pour durer.
+                    </p>
+                    <div className="mt-4 flex items-center gap-2 text-xs text-white/70">
+                      <span className="h-2 w-2 rounded-full bg-[#5EE089]" />
+                      Web · Mobile · Identité · Formation
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute -left-8 top-10 rounded-2xl bg-white px-4 py-3 shadow-[0_16px_40px_rgba(5,20,12,0.28)]">
+                <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-ink/50">Approche</p>
+                <p className="mt-1 text-sm font-semibold text-ink">Sur mesure</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

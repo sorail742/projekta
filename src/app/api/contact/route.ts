@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     }
 
     // 4. Envoi effectif vers l'e-mail professionnel
-    await sendNotificationEmail({
+    const delivery = await sendNotificationEmail({
       subject: subject ? String(subject).trim() : `Demande Contact - ${service || "Général"}`,
       senderName: String(name).trim(),
       senderEmail: String(email).trim().toLowerCase(),
@@ -67,6 +67,13 @@ export async function POST(request: Request) {
         date: new Date().toISOString(),
       },
     });
+
+    if (!delivery.success) {
+      return NextResponse.json(
+        { error: "Le service d'e-mail est momentanément indisponible. Veuillez réessayer plus tard." },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json(
       {

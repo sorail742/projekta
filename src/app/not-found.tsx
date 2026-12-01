@@ -1,6 +1,5 @@
-import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Home, Sparkles } from "lucide-react";
+import { ArrowRight, Home } from "lucide-react";
 
 export default function NotFound() {
   return (

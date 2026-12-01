@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
@@ -73,27 +74,51 @@ export function IntroSection() {
             </div>
           </ScrollReveal>
 
-          {/* Colonne droite : Grille des indicateurs & valeurs avec Stagger */}
+          {/* Colonne droite : Visuel et indicateurs */}
           <div className="lg:col-span-6">
-            <StaggerGrid className="grid grid-cols-2 gap-4 sm:gap-6">
-              {COMPANY_INFO.metrics.map((metric, idx) => (
-                <StaggerCard key={idx} className="h-full">
-                  <div className="h-full p-7 sm:p-8 rounded-3xl bg-[#F7F8FA] border border-ink/[0.08] hover:border-primary/40 hover:shadow-card hover:-translate-y-[4px] transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                      <span className="text-3xl sm:text-4xl font-light text-ink tracking-tight font-sans">
-                        {metric.value}
-                      </span>
-                      <h3 className="mt-2 text-sm sm:text-base font-semibold text-ink">
-                        {metric.label}
-                      </h3>
-                    </div>
-                    <p className="mt-3 text-xs text-ink-muted leading-relaxed font-normal">
-                      {metric.description}
+            <ScrollReveal>
+              <div className="relative mb-5 sm:mb-6">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-ink/[0.08] shadow-card bg-surface-muted">
+                  <Image
+                    src="/developpement-digital-defis.jpg"
+                    alt="Solutions digitales et commerce connecté"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/10 to-transparent" />
+                  <div className="absolute left-5 bottom-5 sm:left-7 sm:bottom-7 max-w-[270px]">
+                    <span className="tagline-label text-[9px] text-primary-200">Conception & accompagnement</span>
+                    <p className="mt-2 text-lg sm:text-xl font-semibold text-white leading-snug">
+                      Du besoin à la solution, avec méthode.
                     </p>
                   </div>
-                </StaggerCard>
-              ))}
-            </StaggerGrid>
+                </div>
+                <div className="absolute -right-3 -top-3 h-20 w-20 rounded-full border border-primary/30 bg-white/90 backdrop-blur-sm hidden sm:flex items-center justify-center text-center shadow-soft">
+                  <span className="tagline-label text-[8px] text-primary leading-relaxed">Projets<br />sur mesure</span>
+                </div>
+              </div>
+
+              <StaggerGrid className="grid grid-cols-2 gap-3 sm:gap-4">
+                {COMPANY_INFO.metrics.map((metric, idx) => (
+                  <StaggerCard key={idx} className="h-full">
+                    <div className="h-full p-5 sm:p-6 rounded-2xl bg-[#F7F8FA] border border-ink/[0.08] hover:border-primary/40 hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                      <div>
+                        <span className="text-2xl sm:text-3xl font-light text-ink tracking-tight">
+                          {metric.value}
+                        </span>
+                        <h3 className="mt-1.5 text-xs sm:text-sm font-semibold text-ink">
+                          {metric.label}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-[11px] sm:text-xs text-ink-muted leading-relaxed">
+                        {metric.description}
+                      </p>
+                    </div>
+                  </StaggerCard>
+                ))}
+              </StaggerGrid>
+            </ScrollReveal>
           </div>
         </div>
       </div>

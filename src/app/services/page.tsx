@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Code2,
   Palette,
@@ -107,6 +108,26 @@ export default function ServicesPage() {
                       <p className="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed font-normal">
                         {service.fullDescription}
                       </p>
+                      <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl border border-ink/[0.06] bg-surface-muted">
+                        <Image
+                          src={
+                            service.id === "dev-web-mobile"
+                              ? "/dev_web_et_mobile.webp"
+                              : service.id === "graphisme-identite"
+                              ? "/developpement-digital-defis.jpg"
+                              : service.id === "portfolio-presence"
+                              ? "/images.jpg"
+                              : service.id === "reseaux-sociaux-comm"
+                              ? "/atelier-numerique-image.jpg"
+                              : "/formation.jpeg"
+                          }
+                          alt=""
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 430px"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-ink/25 to-transparent" />
+                      </div>
                     </div>
 
                     {/* Public ciblé & CTA */}
