@@ -121,7 +121,7 @@ export default function ServicesPage() {
                               ? "/atelier-numerique-image.jpg"
                               : "/formation.jpeg"
                           }
-                          alt=""
+                          alt={`Illustration du service ${service.title}`}
                           fill
                           sizes="(max-width: 1024px) 100vw, 430px"
                           className="object-cover"

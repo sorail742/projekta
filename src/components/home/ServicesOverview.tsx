@@ -89,7 +89,7 @@ export function ServicesOverview() {
                     <div className="relative h-36 sm:h-40 mb-6 -mx-2 -mt-2 overflow-hidden rounded-2xl bg-surface-muted">
                       <Image
                         src={serviceImages[index]}
-                        alt=""
+                        alt={`Illustration du service ${service.title}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
