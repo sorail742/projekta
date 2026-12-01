@@ -14,7 +14,7 @@ import {
   Target,
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
-import { FORMATIONS_DATA } from "@/data/formations";
+import { FORMATIONS_DATA, NEXT_FORMATION_SESSION } from "@/data/formations";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
 export default function FormationsPage() {
@@ -233,6 +233,33 @@ export default function FormationsPage() {
             <p className="text-sm text-ink-muted max-w-xl mx-auto leading-relaxed font-normal">
               Les sessions de formation sont organisées par cohortes régulières en présentiel à Conakry et en sessions interactives en ligne. Contactez notre équipe pour connaître les dates de la prochaine rentrée et réserver votre place.
             </p>
+            {(NEXT_FORMATION_SESSION.date ||
+              NEXT_FORMATION_SESSION.place ||
+              NEXT_FORMATION_SESSION.price) && (
+              <div className="mx-auto max-w-xl rounded-2xl border border-primary/20 bg-primary-50/60 p-5 text-left">
+                <h3 className="text-sm font-semibold text-ink">Prochaine session</h3>
+                <dl className="mt-3 grid gap-2 text-sm text-ink-muted sm:grid-cols-3">
+                  {NEXT_FORMATION_SESSION.date && (
+                    <div>
+                      <dt className="font-semibold text-ink">Date</dt>
+                      <dd>{NEXT_FORMATION_SESSION.date}</dd>
+                    </div>
+                  )}
+                  {NEXT_FORMATION_SESSION.place && (
+                    <div>
+                      <dt className="font-semibold text-ink">Lieu</dt>
+                      <dd>{NEXT_FORMATION_SESSION.place}</dd>
+                    </div>
+                  )}
+                  {NEXT_FORMATION_SESSION.price && (
+                    <div>
+                      <dt className="font-semibold text-ink">Prix</dt>
+                      <dd>{NEXT_FORMATION_SESSION.price}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
             <div className="pt-3">
               <Link
                 href="/contact"

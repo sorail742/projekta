@@ -18,6 +18,15 @@ export interface FormationItem {
   finalProject: string;
 }
 
+export interface NextFormationSession {
+  date?: string;
+  place?: string;
+  price?: string;
+}
+
+// TODO: Renseigner la date, le lieu et le prix après confirmation de la prochaine session.
+export const NEXT_FORMATION_SESSION: NextFormationSession = {};
+
 export const FORMATIONS_DATA: FormationItem[] = [
   {
     id: "initiation-programmation",
