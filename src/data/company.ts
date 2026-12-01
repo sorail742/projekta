@@ -18,11 +18,6 @@ export interface CompanyInfo {
   };
   socialLinks: {
     facebook?: string;
-    linkedin?: string;
-    instagram?: string;
-    tiktok?: string;
-    twitter?: string;
-    github?: string;
   };
   metrics: {
     label: string;
@@ -58,6 +53,7 @@ export const COMPANY_INFO: CompanyInfo = {
   },
   socialLinks: {
     facebook: "https://www.facebook.com/profile.php?id=61592034988843",
+    // TODO: Ajouter LinkedIn, Instagram et X uniquement après confirmation des URL officielles.
   },
   metrics: [
     {
