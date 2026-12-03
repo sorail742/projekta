@@ -1,6 +1,7 @@
 import React from "react";
 import { Badge } from "@/components/common/Badge";
 import { COMPANY_INFO } from "@/data/company";
+import { LEGAL_INFO } from "@/data/legal";
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata(
@@ -9,16 +10,21 @@ export const metadata = getPageMetadata(
   "/politique-de-confidentialite",
 );
 
-function ToComplete({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-800 text-xs font-mono font-medium">
-      <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse" />
-      [À compléter : {label}]
-    </span>
-  );
-}
-
 export default function PolitiqueConfidentialitePage() {
+  const privacyDetails = [
+    {
+      label: "Responsable du traitement",
+      value: LEGAL_INFO.dataController,
+    },
+    {
+      label: "Adresse postale de correspondance",
+      value: LEGAL_INFO.privacyCorrespondenceAddress,
+    },
+  ].flatMap(({ label, value }) => {
+    const normalizedValue = value?.trim();
+    return normalizedValue ? [{ label, value: normalizedValue }] : [];
+  });
+
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -38,14 +44,11 @@ export default function PolitiqueConfidentialitePage() {
               Les données à caractère personnel recueillies sur le site sont traitées sous la responsabilité de l&apos;entité <strong className="text-ink">PROJEKTA</strong>.
             </p>
             <ul className="list-disc pl-5 space-y-2">
-              <li>
-                <strong className="text-ink">Responsable du traitement :</strong>{" "}
-                <ToComplete label="Nom du Responsable de la protection des données ou Direction PROJEKTA" />
-              </li>
-              <li>
-                <strong className="text-ink">Adresse postale de correspondance :</strong>{" "}
-                <ToComplete label="Adresse postale complète pour l'exercice des droits" />
-              </li>
+              {privacyDetails.map(({ label, value }) => (
+                <li key={label}>
+                  <strong className="text-ink">{label} :</strong> {value}
+                </li>
+              ))}
               <li>
                 <strong className="text-ink">Adresse électronique dédiée :</strong>{" "}
                 <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary hover:underline font-medium">
@@ -108,8 +111,13 @@ export default function PolitiqueConfidentialitePage() {
               <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary hover:underline font-semibold">
                 {COMPANY_INFO.email}
               </a>
-              {" "}ou par voie postale à l&apos;adresse du siège mentionnée ci-dessus.
             </p>
+            {LEGAL_INFO.privacyCorrespondenceAddress?.trim() && (
+              <p>
+                Vous pouvez également adresser votre demande à l&apos;adresse de correspondance suivante :{" "}
+                {LEGAL_INFO.privacyCorrespondenceAddress.trim()}
+              </p>
+            )}
           </section>
         </div>
       </div>

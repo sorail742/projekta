@@ -1,6 +1,7 @@
 import React from "react";
 import { Badge } from "@/components/common/Badge";
 import { COMPANY_INFO } from "@/data/company";
+import { LEGAL_INFO } from "@/data/legal";
 import { SITE_URL } from "@/lib/site";
 import { getPageMetadata } from "@/lib/page-metadata";
 
@@ -10,16 +11,24 @@ export const metadata = getPageMetadata(
   "/mentions-legales",
 );
 
-function ToComplete({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-800 text-xs font-mono font-medium">
-      <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse" />
-      [À compléter : {label}]
-    </span>
-  );
-}
-
 export default function MentionsLegalesPage() {
+  const legalDetails = [
+    { label: "Forme juridique", value: LEGAL_INFO.legalForm },
+    { label: "Capital social", value: LEGAL_INFO.shareCapital },
+    {
+      label: "Numéro d'immatriculation / RCCM / NIF",
+      value: LEGAL_INFO.registrationNumber,
+    },
+    { label: "Adresse physique du siège", value: LEGAL_INFO.officeAddress },
+    {
+      label: "Directeur de la publication",
+      value: LEGAL_INFO.publicationDirector,
+    },
+  ].flatMap(({ label, value }) => {
+    const normalizedValue = value?.trim();
+    return normalizedValue ? [{ label, value: normalizedValue }] : [];
+  });
+
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,26 +53,11 @@ export default function MentionsLegalesPage() {
               <li>
                 <strong className="text-ink">Dénomination sociale :</strong> PROJEKTA
               </li>
-              <li>
-                <strong className="text-ink">Forme juridique :</strong>{" "}
-                <ToComplete label="Forme juridique ex. SARL / SAS / Entreprise Individuelle" />
-              </li>
-              <li>
-                <strong className="text-ink">Capital social :</strong>{" "}
-                <ToComplete label="Capital social en GNF ou mention Sans capital minimum" />
-              </li>
-              <li>
-                <strong className="text-ink">Numéro d&apos;immatriculation / RCCM / SIRET / NIF :</strong>{" "}
-                <ToComplete label="Numéro RCCM ou NIF officiel d'enregistrement" />
-              </li>
-              <li>
-                <strong className="text-ink">Adresse physique du siège :</strong>{" "}
-                <ToComplete label="Adresse physique précise (Quartier, Commune, Rue), Conakry, République de Guinée" />
-              </li>
-              <li>
-                <strong className="text-ink">Directeur de la publication :</strong>{" "}
-                <ToComplete label="Nom et prénom du Directeur de publication / Fondateur" />
-              </li>
+              {legalDetails.map(({ label, value }) => (
+                <li key={label}>
+                  <strong className="text-ink">{label} :</strong> {value}
+                </li>
+              ))}
               <li>
                 <strong className="text-ink">Contact électronique :</strong>{" "}
                 <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary hover:underline font-medium">
