@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactFallbackLinks } from "@/components/contact/ContactFallbackLinks";
 import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 import { FAQS_DATA } from "@/data/faqs";
 
@@ -144,6 +145,7 @@ export default function ContactPage() {
 
         <div className="lg:col-span-7">
           <ContactForm />
+          <ContactFallbackLinks />
         </div>
       </section>
 

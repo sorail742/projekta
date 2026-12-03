@@ -1,7 +1,5 @@
-"use client";
-
-import React, { Suspense } from "react";
 import { DevisForm } from "@/components/devis/DevisForm";
+import { ContactFallbackLinks } from "@/components/contact/ContactFallbackLinks";
 import { Badge } from "@/components/common/Badge";
 import { Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
@@ -64,10 +62,9 @@ export default function DevisPage() {
       {/* Conteneur principal du formulaire */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.15}>
-          <Suspense fallback={<div className="p-12 text-center text-ink-muted font-normal">Chargement du configurateur de devis...</div>}>
-            <DevisForm />
-          </Suspense>
+          <DevisForm />
         </ScrollReveal>
+        <ContactFallbackLinks />
       </div>
     </div>
   );
