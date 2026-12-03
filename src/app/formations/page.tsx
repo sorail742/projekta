@@ -125,7 +125,7 @@ export default function FormationsPage() {
             href="/contact"
             className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-7 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary"
           >
-            <span>Contacter le responsable des formations</span>
+            <span>Contacter l&apos;équipe formations</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
