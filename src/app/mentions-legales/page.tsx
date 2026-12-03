@@ -1,13 +1,14 @@
 import React from "react";
-import type { Metadata } from "next";
 import { Badge } from "@/components/common/Badge";
 import { COMPANY_INFO } from "@/data/company";
 import { SITE_URL } from "@/lib/site";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Mentions Légales",
-  description: "Mentions légales, identification réglementaire et hébergement du site officiel PROJEKTA.",
-};
+export const metadata = getPageMetadata(
+  "Mentions légales",
+  "Consultez les informations légales et les coordonnées de contact du site PROJEKTA.",
+  "/mentions-legales",
+);
 
 function ToComplete({ label }: { label: string }) {
   return (

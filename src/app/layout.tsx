@@ -7,7 +7,13 @@ import { FloatingActions } from "@/components/layout/FloatingActions";
 import { ReadingProgressBar } from "@/components/layout/ReadingProgressBar";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { COMPANY_INFO } from "@/data/company";
-import { getAbsoluteUrl, SITE_URL, SOCIAL_IMAGE_PATH } from "@/lib/site";
+import {
+  getAbsoluteUrl,
+  SITE_URL,
+  SOCIAL_IMAGE_HEIGHT,
+  SOCIAL_IMAGE_PATH,
+  SOCIAL_IMAGE_WIDTH,
+} from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -73,8 +79,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: getAbsoluteUrl(SOCIAL_IMAGE_PATH),
-        width: 1200,
-        height: 630,
+        width: SOCIAL_IMAGE_WIDTH,
+        height: SOCIAL_IMAGE_HEIGHT,
         alt: "PROJEKTA | Innovation • Technology • Projects",
       },
     ],

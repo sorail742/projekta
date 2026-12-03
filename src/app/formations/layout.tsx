@@ -2,7 +2,7 @@ import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata(
   "Formations pratiques",
-  "Découvrez les formations informatiques et numériques proposées par PROJEKTA pour différents niveaux.",
+  "Formations PROJEKTA en programmation et logique, frontend HTML/CSS/JavaScript, React et Next.js, et outils numériques et productivité.",
   "/formations",
 );
 

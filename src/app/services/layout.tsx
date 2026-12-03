@@ -2,7 +2,7 @@ import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata(
   "Services numériques",
-  "Découvrez les services de PROJEKTA : développement web et mobile, identité visuelle, présence numérique, communication digitale et formations pratiques.",
+  "Découvrez les services de l'équipe PROJEKTA : développement web et mobile, identité visuelle, présence numérique, communication digitale et formations pratiques.",
   "/services",
 );
 

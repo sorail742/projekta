@@ -1,13 +1,13 @@
 import React from "react";
-import type { Metadata } from "next";
 import { Badge } from "@/components/common/Badge";
 import { COMPANY_INFO } from "@/data/company";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Politique de Confidentialité",
-  description:
-    "Protection des données personnelles, conformité et respect de la vie privée des utilisateurs du site PROJEKTA.",
-};
+export const metadata = getPageMetadata(
+  "Politique de confidentialité",
+  "Découvrez comment PROJEKTA utilise et protège les données transmises par les visiteurs de son site.",
+  "/politique-de-confidentialite",
+);
 
 function ToComplete({ label }: { label: string }) {
   return (
