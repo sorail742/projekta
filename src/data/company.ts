@@ -21,9 +21,15 @@ export interface CompanyInfo {
   values: {
     title: string;
     description: string;
-    icon: string;
+    icon: CompanyValueIcon;
   }[];
 }
+
+export type CompanyValueIcon =
+  | "ShieldCheck"
+  | "HeartHandshake"
+  | "Sparkles"
+  | "TrendingUp";
 
 export const RESPONSE_TIME_TEXT = "Réponse sous 24h à 48h ouvrées.";
 

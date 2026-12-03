@@ -113,7 +113,8 @@ export function Logo({
           width={270}
           height={100}
           className={cn("w-auto object-contain", navHeight)}
-          priority={true}
+          priority={priority}
+          loading={priority ? undefined : "lazy"}
         />
       </div>
     </Link>

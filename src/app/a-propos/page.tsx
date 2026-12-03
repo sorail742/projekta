@@ -9,13 +9,28 @@ import {
   Code2,
   Palette,
   GraduationCap,
+  HeartHandshake,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  UserRound,
+  type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
-import { COMPANY_INFO } from "@/data/company";
+import { COMPANY_INFO, type CompanyValueIcon } from "@/data/company";
+import { Logo } from "@/components/common/Logo";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
+
+const VALUE_ICONS: Record<CompanyValueIcon, LucideIcon> = {
+  ShieldCheck,
+  HeartHandshake,
+  Sparkles,
+  TrendingUp,
+};
 
 export default function AProposPage() {
   // TODO: Remplacer cette illustration par une photo authentique de PROJEKTA lorsqu'elle sera disponible.
+  // TODO: Ajouter une photo et une présentation du fondateur après réception des éléments authentiques.
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
       {/* En-tête de page aéré */}
@@ -149,24 +164,56 @@ export default function AProposPage() {
           </ScrollReveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {COMPANY_INFO.values.map((val, idx) => (
-              <StaggerCard key={idx} className="h-full">
-                <div className="h-full p-7 rounded-3xl bg-surface-muted border border-ink/[0.06] shadow-soft hover:shadow-card hover:border-primary/40 hover:-translate-y-[4px] transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <div className="tagline-label text-xs h-9 w-9 rounded-2xl bg-white border border-ink/[0.06] text-primary flex items-center justify-center mb-5 shadow-soft">
-                      0{idx + 1}
+            {COMPANY_INFO.values.map((val) => {
+              const ValueIcon = VALUE_ICONS[val.icon];
+              return (
+                <StaggerCard key={val.title} className="h-full">
+                  <div className="h-full p-7 rounded-3xl bg-surface-muted border border-ink/[0.06] shadow-soft hover:shadow-card hover:border-primary/40 hover:-translate-y-[4px] transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                      <div className="h-10 w-10 rounded-2xl bg-white border border-ink/[0.06] text-primary flex items-center justify-center mb-5 shadow-soft">
+                        <ValueIcon aria-hidden="true" className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-base font-semibold text-ink">
+                        {val.title}
+                      </h3>
+                      <p className="mt-2.5 text-xs text-ink-muted leading-relaxed font-normal">
+                        {val.description}
+                      </p>
                     </div>
-                    <h3 className="text-base font-semibold text-ink">
-                      {val.title}
-                    </h3>
-                    <p className="mt-2.5 text-xs text-ink-muted leading-relaxed font-normal">
-                      {val.description}
-                    </p>
                   </div>
-                </div>
-              </StaggerCard>
-            ))}
+                </StaggerCard>
+              );
+            })}
           </StaggerGrid>
+        </div>
+      </section>
+
+      <section className="border-b border-ink/5 bg-surface-muted/60 py-section">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="overflow-hidden rounded-panel border border-ink/[0.08] bg-white shadow-card lg:grid lg:grid-cols-12">
+            <div className="flex min-h-64 flex-col items-center justify-center gap-5 bg-ink p-8 text-center lg:col-span-5 lg:min-h-full">
+              <div className="rounded-2xl bg-white p-4 shadow-soft">
+                <Logo size="lg" />
+              </div>
+              <p className="tagline-label text-[10px] text-white/70">
+                Identité de PROJEKTA
+              </p>
+            </div>
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary-50 text-primary">
+                <UserRound aria-hidden="true" className="h-6 w-6" />
+              </span>
+              <span className="tagline-label mt-6 text-[10px] text-primary">
+                Fondateur
+              </span>
+              <h2 className="mt-2 text-2xl font-semibold text-ink">
+                Présentation du fondateur
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
+                La photo et le texte de présentation seront ajoutés lorsque les éléments authentiques auront été fournis.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
