@@ -21,6 +21,7 @@ export interface ProjectItem {
   tags: string[];
   features: string[];
   image: string;
+  // TODO: Add a verified public project URL when a real project is approved for publication.
   demoUrl?: string;
   status: "Terminé" | "Prototype" | "En production";
   isReal: boolean;
@@ -60,7 +61,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Espace commerçant épuré",
     ],
     image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80",
-    demoUrl: "https://projekta-tech.com/demo/market",
     status: "Terminé",
     isReal: false,
   },
@@ -142,7 +142,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Prise de contact confidentielle sécurisée",
     ],
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
-    demoUrl: "https://projekta-tech.com/demo/juris",
     status: "Terminé",
     isReal: false,
   },
@@ -197,7 +196,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Bouton WhatsApp pour échanges directs",
     ],
     image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
-    demoUrl: "https://projekta-tech.com/demo/portfolio-diallo",
     status: "Terminé",
     isReal: false,
   },
