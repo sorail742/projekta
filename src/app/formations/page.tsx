@@ -7,6 +7,11 @@ import {
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
+import {
+  ScrollReveal,
+  StaggerCard,
+  StaggerGrid,
+} from "@/components/common/ScrollReveal";
 import { FormationCard } from "@/components/formations/FormationCard";
 import { FORMATIONS_DATA, NEXT_FORMATION_SESSION } from "@/data/formations";
 
@@ -74,24 +79,25 @@ export default function FormationsPage() {
 
       <section
         aria-label="Piliers pédagogiques"
-        className="mx-auto mb-12 grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-3 lg:px-8"
+        className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        {LEARNING_PILLARS.map(({ title, description, icon: Icon }) => (
-          <article
-            key={title}
-            className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft">
-              <Icon aria-hidden="true" className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 className="text-sm font-semibold text-ink">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                {description}
-              </p>
-            </div>
-          </article>
-        ))}
+        <StaggerGrid className="grid gap-4 md:grid-cols-3">
+          {LEARNING_PILLARS.map(({ title, description, icon: Icon }) => (
+            <StaggerCard key={title} className="h-full">
+              <article className="flex h-full items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="text-sm font-semibold text-ink">{title}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                  {description}
+                </p>
+              </div>
+              </article>
+            </StaggerCard>
+          ))}
+        </StaggerGrid>
       </section>
 
       <section
@@ -99,7 +105,9 @@ export default function FormationsPage() {
         className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:px-8"
       >
         {FORMATIONS_DATA.map((formation) => (
-          <FormationCard key={formation.id} formation={formation} />
+          <ScrollReveal key={formation.id} amount={0.1} yOffset={24}>
+            <FormationCard formation={formation} />
+          </ScrollReveal>
         ))}
       </section>
 
