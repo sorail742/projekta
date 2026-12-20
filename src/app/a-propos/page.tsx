@@ -1,14 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   Target,
   Compass,
   ArrowRight,
   Globe,
-  Code2,
-  Palette,
-  GraduationCap,
   HeartHandshake,
   ShieldCheck,
   Sparkles,
@@ -56,28 +54,23 @@ export default function AProposPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <ScrollReveal className="lg:col-span-6 space-y-6">
-              <div
-                role="group"
-                aria-label="Pôles de services PROJEKTA"
-                className="relative grid aspect-[4/3] grid-cols-1 gap-3 overflow-hidden rounded-panel border border-ink/[0.08] bg-ink p-5 shadow-card sm:aspect-[16/9] sm:grid-cols-2 sm:p-7"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-primary/15 blur-3xl"
+              <figure className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10]">
+                <Image
+                  src="/atelier-numerique-image.jpg"
+                  alt="Une main touche un écran lumineux d'où s'échappent les icônes des services numériques"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
-                <div className="relative flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-4 text-white">
-                  <Code2 aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
-                  <span className="text-sm font-medium">Web & mobile</span>
-                </div>
-                <div className="relative flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-4 text-white">
-                  <Palette aria-hidden="true" className="h-6 w-6 shrink-0 text-secondary-300" />
-                  <span className="text-sm font-medium">Identité visuelle</span>
-                </div>
-                <div className="relative flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-4 text-white sm:col-span-2">
-                  <GraduationCap aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
-                  <span className="text-sm font-medium">Formations pratiques</span>
-                </div>
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
+                  <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
+                  Web &amp; mobile · Identité visuelle · Formations pratiques
+                </figcaption>
+              </figure>
 
               <div>
                 <span className="tagline-label text-primary">

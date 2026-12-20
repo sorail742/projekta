@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
 import { ServicePoleCard } from "@/components/services/ServicePoleCard";
+import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 import { SERVICES_DATA } from "@/data/services";
 
 export default function ServicesPage() {
@@ -39,11 +40,15 @@ export default function ServicesPage() {
 
       <section
         aria-label="Nos pôles de services"
-        className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-2 lg:px-8"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        {SERVICES_DATA.map((service) => (
-          <ServicePoleCard key={service.id} service={service} detailed />
-        ))}
+        <StaggerGrid className="grid gap-5 md:grid-cols-2">
+          {SERVICES_DATA.map((service) => (
+            <StaggerCard key={service.id} className="h-full">
+              <ServicePoleCard service={service} detailed />
+            </StaggerCard>
+          ))}
+        </StaggerGrid>
       </section>
 
       <section data-hide-floating-actions className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:mt-20 lg:px-8">

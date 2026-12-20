@@ -4,8 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ExternalLink, ArrowRight, Sparkles } from "lucide-react";
-import { Badge } from "@/components/common/Badge";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import {
   PROJECTS_DATA,
   CATEGORIES_LIST,
@@ -27,21 +26,81 @@ export default function RealisationsPage() {
 
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
-      {/* En-tête de la galerie */}
+      {/* En-tête éditorial : le titre à gauche, les domaines en grandes images à droite */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
-        <ScrollReveal>
-          <div className="max-w-3xl">
-            <Badge variant="primary" className="mb-4">
-              Portfolio & Réalisations
-            </Badge>
-            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-light text-ink tracking-tight leading-tight">
-              Nos projets et <span className="font-semibold text-ink">réalisations numériques.</span>
-            </h1>
-            <p className="mt-5 text-lg text-ink-muted leading-relaxed font-normal">
-              Découvrez les réalisations de PROJEKTA publiées et présentées avec autorisation.
-            </p>
-          </div>
-        </ScrollReveal>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <ScrollReveal className="lg:col-span-5">
+            <div>
+              <span aria-hidden="true" className="block h-[3px] w-12 rounded-full bg-primary" />
+              <p className="mt-5 text-sm font-semibold text-primary">
+                Portfolio &amp; Réalisations
+              </p>
+              <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+                Nos projets et réalisations numériques.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+                Découvrez les réalisations de PROJEKTA publiées et présentées avec autorisation.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.1} className="lg:col-span-7">
+            <figure>
+              <div className="grid gap-4">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-panel bg-ink shadow-card lg:aspect-[16/9]">
+                  <Image
+                    src="/atelier-numerique-image.jpg"
+                    alt="Une main touche un écran lumineux d'où s'échappent les icônes des services numériques"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                  />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
+                  <p className="absolute bottom-4 left-5 flex items-center gap-3 text-sm font-medium text-white">
+                    <span aria-hidden="true" className="h-px w-8 bg-primary" />
+                    Atelier numérique
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
+                    <Image
+                      src="/dev_web_et_mobile.webp"
+                      alt="Développeur travaillant sur un ordinateur portable et un grand écran, avec une tablette et un téléphone posés sur le bureau"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 29vw"
+                      className="object-cover"
+                    />
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
+                    <p className="absolute bottom-4 left-5 flex items-center gap-3 text-sm font-medium text-white">
+                      <span aria-hidden="true" className="hidden h-px w-8 bg-primary sm:block" />
+                      Développement web et mobile
+                    </p>
+                  </div>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
+                    <Image
+                      src="/formation.jpeg"
+                      alt="Un doigt appuie sur une touche bleue « Formation » au milieu d'un clavier d'ordinateur"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 29vw"
+                      className="object-cover"
+                    />
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
+                    <p className="absolute bottom-4 left-5 flex items-center gap-3 text-sm font-medium text-white">
+                      <span aria-hidden="true" className="hidden h-px w-8 bg-primary sm:block" />
+                      Formation &amp; mentoring
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <figcaption className="mt-4 text-sm leading-relaxed text-ink-muted">
+                Illustrations de nos domaines d&apos;intervention. Seules les
+                réalisations réelles validées pour publication seront
+                présentées ici.
+              </figcaption>
+            </figure>
+          </ScrollReveal>
+        </div>
 
         {/* Filtres par catégorie (uniquement visibles si des projets sont publiés) */}
         {authorizedProjects.length > 0 && (
@@ -73,43 +132,33 @@ export default function RealisationsPage() {
         {authorizedProjects.length === 0 ? (
           /* État d'attente élégant et transparent : aucune fausse réalisation */
           <ScrollReveal delay={0.1}>
-            <div className="relative rounded-3xl bg-white p-10 sm:p-16 lg:p-20 border border-ink/[0.08] shadow-card text-center max-w-3xl mx-auto overflow-hidden">
-              <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/5 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="h-16 w-16 rounded-2xl bg-[#F7F8FA] border border-ink/[0.08] flex items-center justify-center text-primary mb-6 shadow-soft">
-                  <Sparkles strokeWidth={1.5} className="h-7 w-7" />
-                </div>
-
-                <span className="tagline-label text-[10px] text-primary bg-primary/10 border border-primary/20 px-3.5 py-1 rounded-full uppercase tracking-widest mb-4">
-                  Transparence & Rigueur
-                </span>
-
-                <h2 className="text-2xl sm:text-4xl font-light text-ink tracking-tight mb-4">
+            <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-16">
+              <div className="lg:col-span-7">
+                <p className="flex items-center gap-3 text-sm font-semibold text-primary">
+                  <span aria-hidden="true" className="h-px w-8 bg-primary" />
+                  Transparence &amp; Rigueur
+                </p>
+                <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
                   Nos premières réalisations arrivent bientôt
                 </h2>
-
-                <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl mb-8 font-normal">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70">
                   Seules les réalisations réelles validées pour publication seront présentées ici.
                 </p>
-
-                <div className="flex flex-col sm:flex-row items-center gap-4">
-                  <Link
-                    href="/devis"
-                    className="inline-flex items-center gap-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-ink hover:bg-primary rounded-full transition-all duration-250 shadow-soft active:scale-[0.98] group"
-                  >
-                    <span>Démarrer un projet</span>
-                    <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform duration-250" />
-                  </Link>
-
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider text-ink hover:text-primary transition-colors duration-250"
-                  >
-                    <span>Nous contacter directement</span>
-                  </Link>
-                </div>
+              </div>
+              <div className="flex flex-col items-stretch gap-3 lg:col-span-5 lg:items-end">
+                <Link
+                  href="/devis"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98]"
+                >
+                  <span>Démarrer un projet</span>
+                  <ArrowRight aria-hidden="true" strokeWidth={1.5} className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-8 text-sm font-semibold text-white transition-colors duration-200 hover:border-primary hover:text-primary"
+                >
+                  Nous contacter directement
+                </Link>
               </div>
             </div>
           </ScrollReveal>
