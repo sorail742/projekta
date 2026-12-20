@@ -5,6 +5,7 @@ import {
   Rocket,
   Search,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { SectionHeader } from "@/components/common/SectionHeader";
 
 const STEPS = [
@@ -61,11 +62,13 @@ export function ProcessSection() {
             className="absolute left-[10%] right-[10%] top-6 hidden h-px bg-primary/20 lg:block"
           />
           <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-            {STEPS.map(({ step, title, icon: Icon, description }) => (
-              <li
-                key={step}
-                className="flex gap-4 border-l border-primary/20 pl-4 lg:flex-col lg:items-center lg:border-0 lg:pl-0 lg:text-center"
-              >
+            {STEPS.map(({ step, title, icon: Icon, description }, index) => (
+              <li key={step}>
+                <ScrollReveal
+                  delay={index * 0.08}
+                  yOffset={24}
+                  className="flex h-full gap-4 border-l border-primary/20 pl-4 lg:flex-col lg:items-center lg:border-0 lg:pl-0 lg:text-center"
+                >
                 <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-white text-primary shadow-soft">
                   <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
                 </span>
@@ -78,6 +81,7 @@ export function ProcessSection() {
                     {description}
                   </p>
                 </div>
+                </ScrollReveal>
               </li>
             ))}
           </ol>
