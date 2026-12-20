@@ -71,6 +71,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [invalidField, setInvalidField] = useState<string | null>(null);
 
   const toggleFeature = (feature: string) => {
     setFormData((prev) => {
@@ -84,27 +85,47 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
     });
   };
 
+  // Erreur claire : message annonce, champ fautif marque et focus ramene dessus
+  const failValidation = (fieldId: string, message: string) => {
+    setStatus("error");
+    setErrorMessage(message);
+    setInvalidField(fieldId);
+    document.getElementById(fieldId)?.focus();
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
+    setInvalidField(null);
 
-    // Validation stricte côté client
+    // Validation stricte côté client, dans l'ordre des champs du formulaire
     if (!formData.clientName.trim() || formData.clientName.trim().length < 2) {
-      setStatus("error");
-      setErrorMessage("Veuillez renseigner votre nom complet (au moins 2 caractères).");
+      failValidation(
+        "clientName",
+        "Veuillez renseigner votre nom complet (au moins 2 caractères).",
+      );
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (!formData.clientEmail.trim() || !emailRegex.test(formData.clientEmail.trim())) {
-      setStatus("error");
-      setErrorMessage("Veuillez renseigner une adresse email valide.");
+      failValidation("clientEmail", "Veuillez renseigner une adresse email valide.");
+      return;
+    }
+
+    if (!formData.clientPhone.trim()) {
+      failValidation(
+        "clientPhone",
+        "Veuillez renseigner votre numéro de téléphone ou WhatsApp.",
+      );
       return;
     }
 
     if (!formData.projectDescription.trim() || formData.projectDescription.trim().length < 10) {
-      setStatus("error");
-      setErrorMessage("Veuillez décrire votre projet (au moins 10 caractères).");
+      failValidation(
+        "projectDescription",
+        "Veuillez décrire votre projet (au moins 10 caractères).",
+      );
       return;
     }
 
@@ -138,7 +159,11 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
   return (
     <div className="bg-white rounded-3xl p-7 sm:p-11 shadow-card border border-ink/[0.08]">
       {status === "success" ? (
-        <div className="py-16 text-center space-y-4 animate-in fade-in">
+        <div
+          role="status"
+          aria-live="polite"
+          className="py-16 text-center space-y-4 animate-in fade-in"
+        >
           <div className="h-16 w-16 rounded-full bg-primary-50 text-primary mx-auto flex items-center justify-center border border-primary/20">
             <CheckCircle2 className="h-9 w-9" />
           </div>
@@ -173,7 +198,17 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-9">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          aria-busy={status === "loading"}
+          onInput={(e) => {
+            if ((e.target as HTMLElement).id === invalidField) {
+              setInvalidField(null);
+            }
+          }}
+          className="space-y-9"
+        >
           {/* Protection anti-spam honeypot */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="_devis_gotcha">Ne pas renseigner ce champ</label>
@@ -189,8 +224,12 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
           </div>
 
           {status === "error" && (
-            <div className="p-4 rounded-2xl bg-ink/5 border border-ink/20 text-ink text-sm flex items-start gap-2.5">
-              <AlertCircle className="h-5 w-5 shrink-0 text-secondary mt-0.5" />
+            <div
+              id="devis-form-error"
+              role="alert"
+              className="p-4 rounded-2xl bg-ink/5 border border-ink/20 text-ink text-sm flex items-start gap-2.5"
+            >
+              <AlertCircle aria-hidden="true" className="h-5 w-5 shrink-0 text-secondary mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -354,6 +393,14 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 </label>
                 <input
                   id="clientName"
+                  name="clientName"
+                  autoComplete="name"
+                  aria-invalid={invalidField === "clientName"}
+                  aria-describedby={
+                    invalidField === "clientName"
+                      ? "devis-form-error"
+                      : undefined
+                  }
                   type="text"
                   required
                   value={formData.clientName}
@@ -377,6 +424,14 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 </label>
                 <input
                   id="clientEmail"
+                  name="clientEmail"
+                  autoComplete="email"
+                  aria-invalid={invalidField === "clientEmail"}
+                  aria-describedby={
+                    invalidField === "clientEmail"
+                      ? "devis-form-error"
+                      : undefined
+                  }
                   type="email"
                   required
                   value={formData.clientEmail}
@@ -400,6 +455,14 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 </label>
                 <input
                   id="clientPhone"
+                  name="clientPhone"
+                  autoComplete="tel"
+                  aria-invalid={invalidField === "clientPhone"}
+                  aria-describedby={
+                    invalidField === "clientPhone"
+                      ? "devis-form-error"
+                      : undefined
+                  }
                   type="tel"
                   required
                   value={formData.clientPhone}
@@ -423,6 +486,8 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 </label>
                 <input
                   id="clientCompany"
+                  name="clientCompany"
+                  autoComplete="organization"
                   type="text"
                   value={formData.clientCompany}
                   onChange={(e) =>
@@ -449,6 +514,13 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
             </label>
             <textarea
               id="projectDescription"
+              name="projectDescription"
+              aria-invalid={invalidField === "projectDescription"}
+              aria-describedby={
+                invalidField === "projectDescription"
+                  ? "devis-form-error"
+                  : undefined
+              }
               rows={4}
               required
               value={formData.projectDescription}
