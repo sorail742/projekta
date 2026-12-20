@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ServicePoleCard } from "@/components/services/ServicePoleCard";
 import { SERVICES_DATA } from "@/data/services";
+import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 export function ServicesOverview() {
   return (
@@ -34,11 +35,13 @@ export function ServicesOverview() {
           </figure>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES_DATA.slice(0, 5).map((service) => (
-            <ServicePoleCard key={service.id} service={service} />
+            <StaggerCard key={service.id} className="h-full">
+              <ServicePoleCard service={service} />
+            </StaggerCard>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
