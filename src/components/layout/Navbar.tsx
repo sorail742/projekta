@@ -73,7 +73,7 @@ export function Navbar() {
           <Logo variant={isDarkHero ? "white" : "default"} size="md" priority />
 
           {/* Navigation Desktop épurée avec trait animé sous le lien actif */}
-          <nav className="hidden xl:flex items-center space-x-0">
+          <nav aria-label="Navigation principale" className="hidden xl:flex items-center space-x-0">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -84,6 +84,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "relative px-2.5 py-2 text-xs tracking-wide transition-colors duration-250",
                     isDarkHero
@@ -233,6 +234,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "flex min-h-12 items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors",
                     isActive
@@ -242,7 +244,7 @@ export function Navbar() {
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
                   )}
                 </Link>
               );
