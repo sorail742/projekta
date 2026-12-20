@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -39,8 +40,8 @@ export default function FormationsPage() {
 
   return (
     <div className="pb-24 pt-36 md:pb-32 md:pt-44">
-      <header className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:mb-14 lg:px-8">
-        <div className="max-w-3xl">
+      <header className="mx-auto mb-12 grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:mb-14 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="max-w-3xl lg:col-span-6">
           <Badge variant="primary" className="mb-4">
             Pôle Formation & Mentoring
           </Badge>
@@ -52,6 +53,23 @@ export default function FormationsPage() {
             PROJEKTA propose des initiations et formations adaptées aux débutants, étudiants et professionnels souhaitant acquérir des compétences concrètes en informatique et développement web.
           </p>
         </div>
+        <figure className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-6">
+          <Image
+            src="/formation.jpeg"
+            alt="Un doigt appuie sur une touche bleue « Formation » au milieu d'un clavier d'ordinateur"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
+            <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
+            Formation &amp; mentoring
+          </figcaption>
+        </figure>
       </header>
 
       <section
