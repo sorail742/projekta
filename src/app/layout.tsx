@@ -149,9 +149,19 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${manrope.variable} min-h-screen flex flex-col bg-white text-ink font-sans antialiased selection:bg-primary-100 selection:text-ink`}>
+        <a
+          href="#contenu-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
+        >
+          Aller au contenu principal
+        </a>
         <ReadingProgressBar />
         <Navbar />
-        <main className="flex-1 flex flex-col">
+        <main
+          id="contenu-principal"
+          tabIndex={-1}
+          className="flex-1 flex flex-col scroll-mt-24 outline-none"
+        >
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
