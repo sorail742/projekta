@@ -14,13 +14,13 @@ interface ScrollRevealProps {
 }
 
 /**
- * Apparition au scroll : fade + translateY(30px), déclenchée une seule fois à 20% de visibilité.
+ * Apparition au scroll : fade + translateY(24px), déclenchée une seule fois à 20% de visibilité.
  */
 export function ScrollReveal({
   children,
   className,
   delay = 0,
-  yOffset = 30,
+  yOffset = 24,
   amount = 0.2,
 }: ScrollRevealProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -35,7 +35,7 @@ export function ScrollReveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
       transition={{
-        duration: 0.6,
+        duration: 0.45,
         delay,
         ease: EASE_PREMIUM,
       }}
@@ -98,19 +98,19 @@ interface StaggerCardProps {
 }
 
 const staggerCardVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
+      duration: 0.45,
       ease: EASE_PREMIUM,
     },
   },
 };
 
 /**
- * Carte individuelle apparaissant dans une grille avec fade + translateY(30px).
+ * Carte individuelle apparaissant dans une grille avec fade + translateY(24px).
  */
 export function StaggerCard({ children, className }: StaggerCardProps) {
   const shouldReduceMotion = useReducedMotion();
