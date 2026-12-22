@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge } from "@/components/common/Badge";
+import { LegalPageShell } from "@/components/legal/LegalPageShell";
 import { COMPANY_INFO } from "@/data/company";
 import { LEGAL_INFO } from "@/data/legal";
 import { SITE_URL } from "@/lib/site";
@@ -30,51 +30,50 @@ export default function MentionsLegalesPage() {
   });
 
   return (
-    <div className="pt-36 pb-24 md:pt-44 md:pb-32">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Badge variant="primary" className="mb-4">
-          Cadre Réglementaire
-        </Badge>
-        <h1 className="text-3xl sm:text-4xl font-light text-ink tracking-tight mb-8">
-          Mentions <span className="font-semibold text-ink">Légales</span>
-        </h1>
-
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-ink/[0.08] shadow-card space-y-8 text-sm text-ink-muted leading-relaxed font-normal">
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+    <LegalPageShell
+      badge="Cadre Réglementaire"
+      titleLines={["Mentions", "Légales"]}
+      imageSrc="/images/espace-travail-design.svg"
+      imageAlt="Espace de travail de design avec un ordinateur portable et des croquis, vu de dessus"
+      imageCaption="Illustration — espace de travail numérique"
+      otherPageHref="/politique-de-confidentialite"
+      otherPageLabel="Politique de confidentialité"
+    >
+          <section>
+            <h2>
               1. Éditeur de la plateforme
             </h2>
             <p>
               Le site web officiel accessible à l&apos;adresse{" "}
-              <strong className="text-ink">{SITE_URL}</strong> est édité par l&apos;entité{" "}
-              <strong className="text-ink">PROJEKTA</strong>, spécialisée dans les services numériques, le développement web et mobile, la création graphique, l&apos;audiovisuel et la formation.
+              <strong>{SITE_URL}</strong> est édité par l&apos;entité{" "}
+              <strong>PROJEKTA</strong>, spécialisée dans les services numériques, le développement web et mobile, la création graphique, l&apos;audiovisuel et la formation.
             </p>
             <ul className="list-disc pl-5 space-y-2.5">
               <li>
-                <strong className="text-ink">Dénomination sociale :</strong> PROJEKTA
+                <strong>Dénomination sociale :</strong> PROJEKTA
               </li>
               {legalDetails.map(({ label, value }) => (
                 <li key={label}>
-                  <strong className="text-ink">{label} :</strong> {value}
+                  <strong>{label} :</strong> {value}
                 </li>
               ))}
               <li>
-                <strong className="text-ink">Contact électronique :</strong>{" "}
-                <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary hover:underline font-medium">
+                <strong>Contact électronique :</strong>{" "}
+                <a href={`mailto:${COMPANY_INFO.email}`}>
                   {COMPANY_INFO.email}
                 </a>
               </li>
               <li>
-                <strong className="text-ink">Téléphone / WhatsApp professionnel :</strong>{" "}
-                <a href={`tel:${COMPANY_INFO.phone}`} className="text-primary hover:underline font-medium">
+                <strong>Téléphone / WhatsApp professionnel :</strong>{" "}
+                <a href={`tel:${COMPANY_INFO.phone}`}>
                   {COMPANY_INFO.phone}
                 </a>
               </li>
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               2. Hébergement
             </h2>
             <p>
@@ -82,22 +81,22 @@ export default function MentionsLegalesPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong className="text-ink">Hébergeur :</strong> Vercel Inc.
+                <strong>Hébergeur :</strong> Vercel Inc.
               </li>
               <li>
-                <strong className="text-ink">Adresse de l&apos;hébergeur :</strong> 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
+                <strong>Adresse de l&apos;hébergeur :</strong> 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
               </li>
               <li>
-                <strong className="text-ink">Site web de l&apos;hébergeur :</strong>{" "}
-                <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                <strong>Site web de l&apos;hébergeur :</strong>{" "}
+                <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">
                   https://vercel.com
                 </a>
               </li>
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               3. Propriété intellectuelle
             </h2>
             <p>
@@ -108,8 +107,8 @@ export default function MentionsLegalesPage() {
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               4. Responsabilité & Liens hypertextes
             </h2>
             <p>
@@ -120,16 +119,14 @@ export default function MentionsLegalesPage() {
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               5. Droit applicable et juridiction compétente
             </h2>
             <p>
               Tout litige en relation avec l&apos;utilisation du site PROJEKTA est soumis au droit en vigueur en République de Guinée. En cas de contestation, les tribunaux compétents de Conakry seront seuls compétents, après tentative préalable de règlement à l&apos;amiable.
             </p>
           </section>
-        </div>
-      </div>
-    </div>
+    </LegalPageShell>
   );
 }
