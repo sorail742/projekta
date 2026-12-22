@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,145 +12,224 @@ import type { FormationItem } from "@/data/formations";
 
 interface FormationCardProps {
   formation: FormationItem;
+  index: number;
 }
 
-export function FormationCard({ formation }: FormationCardProps) {
+/* Cycle 42 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié). Avant : cartes
+   catalogue 100 % texte, écritures 12-14 px, bouton 48 px en petites
+   capitales, aucune image. Après : grande image du domaine qui zoome
+   doucement au survol, numéro plein géant, titres 28-32 px très gras,
+   durée/format en gros, accordéons 56 px, bouton vert plein 56 px
+   avec flèche élastique façon Rive. Images déjà hébergées dans le
+   dépôt, illustrations honnêtes du domaine — jamais présentées comme
+   une session PROJEKTA. */
+const FORMATION_IMAGES: Record<string, { src: string; alt: string }> = {
+  "initiation-programmation": {
+    src: "/formation.jpeg",
+    alt: "Illustration d'un apprentissage de l'informatique pas à pas",
+  },
+  "dev-web-fondations": {
+    src: "/dev_web_et_mobile.webp",
+    alt: "Illustration du développement web et mobile sur plusieurs écrans",
+  },
+  "web-moderne-react-next": {
+    src: "/images/developpement-code.svg",
+    alt: "Illustration du code d'une application web moderne à l'écran",
+  },
+  "outils-numeriques-bureautique": {
+    src: "/atelier-numerique-image.jpg",
+    alt: "Illustration d'un atelier numérique et d'outils de productivité",
+  },
+};
+
+export function FormationCard({ formation, index }: FormationCardProps) {
+  const image = FORMATION_IMAGES[formation.id];
+  const number = String(index + 1).padStart(2, "0");
+
   return (
     <article
       id={formation.id}
-      className="scroll-mt-32 rounded-card border border-ink/[0.08] bg-white p-6 shadow-soft sm:p-8"
+      className="group scroll-mt-32 overflow-hidden rounded-panel border-2 border-ink/[0.08] bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-card"
     >
-      <header>
-        <div className="flex flex-wrap gap-2">
-          <Badge size="sm" variant="primary">
-            {formation.level}
-          </Badge>
-          <Badge size="sm" variant="accent">
-            {formation.badge}
-          </Badge>
-        </div>
-        <h2 className="mt-4 text-xl font-semibold leading-snug text-ink sm:text-2xl">
-          {formation.title}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
-          {formation.shortDescription}
-        </p>
-      </header>
+      <div className="grid lg:grid-cols-[minmax(300px,380px)_1fr]">
+        {image && (
+          <figure className="relative min-h-64 overflow-hidden lg:min-h-full">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1024px) 380px, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute left-5 top-5 rounded-full bg-ink/85 px-4 py-2 text-2xl font-extrabold tracking-tight text-white backdrop-blur-sm"
+            >
+              {number}
+            </span>
+            <figcaption className="absolute bottom-5 left-5 rounded-full bg-ink/85 px-4 py-2 text-sm font-bold text-white backdrop-blur-sm">
+              Illustration du domaine
+            </figcaption>
+          </figure>
+        )}
 
-      <dl className="mt-5 grid gap-3 border-y border-ink/[0.06] py-4 text-sm sm:grid-cols-2">
-        <div className="flex items-start gap-2.5">
-          <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-          <div>
-            <dt className="font-semibold text-ink">Durée</dt>
-            <dd className="text-ink-muted">{formation.duration}</dd>
-          </div>
-        </div>
-        <div className="flex items-start gap-2.5">
-          <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-          <div>
-            <dt className="font-semibold text-ink">Format</dt>
-            <dd className="text-ink-muted">{formation.format}</dd>
-          </div>
-        </div>
-      </dl>
-
-      <details className="smooth-details group border-b border-ink/[0.06]">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
-          <span className="flex items-center gap-2">
-            <BookOpen aria-hidden="true" className="h-4 w-4 text-primary" />
-            Programme et objectifs
-          </span>
-          <ChevronDown
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"
-          />
-        </summary>
-        <div className="space-y-5 pb-5">
-          <section>
-            <h3 className="mb-2 text-sm font-semibold text-ink">
-              Objectifs pédagogiques
-            </h3>
-            <ul className="grid gap-2 text-sm leading-relaxed text-ink-muted sm:grid-cols-2">
-              {formation.learningGoals.map((goal) => (
-                <li key={goal} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>{goal}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <h3 className="mb-2 text-sm font-semibold text-ink">
-              Programme indicatif
-            </h3>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {formation.curriculum.map((item) => (
-                <div
-                  key={item.module}
-                  className="rounded-2xl border border-ink/[0.06] bg-surface-muted p-4"
-                >
-                  <h4 className="text-sm font-semibold text-ink">{item.module}</h4>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+        <div className="p-6 sm:p-9">
+          <header>
+            <div className="flex flex-wrap gap-2.5">
+              <Badge variant="primary">{formation.level}</Badge>
+              <Badge variant="accent">{formation.badge}</Badge>
             </div>
-          </section>
-
-          <section className="rounded-2xl border border-primary/20 bg-primary-50/60 p-4">
-            <h3 className="text-sm font-semibold text-ink">
-              Projet pratique de fin de cursus
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-              {formation.finalProject}
+            <h2 className="mt-5 text-[clamp(1.7rem,2.6vw,2.1rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-ink">
+              {formation.title}
+            </h2>
+            <p className="mt-3 max-w-3xl text-[17px] leading-[1.65] text-ink/75 sm:text-lg">
+              {formation.shortDescription}
             </p>
-          </section>
-        </div>
-      </details>
+          </header>
 
-      <details className="smooth-details group border-b border-ink/[0.06]">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
-          <span>Public, prérequis et détails</span>
-          <ChevronDown
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"
-          />
-        </summary>
-        <div className="space-y-4 pb-5">
-          <p className="text-sm leading-relaxed text-ink-muted">
-            {formation.longDescription}
-          </p>
-          <section>
-            <h3 className="mb-2 text-sm font-semibold text-ink">Public concerné</h3>
-            <ul className="space-y-2 text-sm leading-relaxed text-ink-muted">
-              {formation.targetAudience.map((target) => (
-                <li key={target} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>{target}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            <h3 className="mb-1 text-sm font-semibold text-ink">Prérequis</h3>
-            <p className="text-sm leading-relaxed text-ink-muted">
-              {formation.prerequisites}
-            </p>
-          </section>
-        </div>
-      </details>
+          <dl className="mt-6 grid gap-4 border-y-2 border-ink/[0.08] py-5 sm:grid-cols-2">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                <Clock aria-hidden="true" className="h-6 w-6" strokeWidth={2.5} />
+              </span>
+              <div>
+                <dt className="text-sm font-extrabold uppercase tracking-wide text-ink/60">
+                  Durée
+                </dt>
+                <dd className="text-[17px] font-extrabold text-ink">
+                  {formation.duration}
+                </dd>
+              </div>
+            </div>
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                <MapPin aria-hidden="true" className="h-6 w-6" strokeWidth={2.5} />
+              </span>
+              <div>
+                <dt className="text-sm font-extrabold uppercase tracking-wide text-ink/60">
+                  Format
+                </dt>
+                <dd className="text-[17px] font-extrabold text-ink">
+                  {formation.format}
+                </dd>
+              </div>
+            </div>
+          </dl>
 
-      <Link
-        href={`/contact?subject=${encodeURIComponent(
-          `Renseignements sur la formation : ${formation.title}`
-        )}`}
-        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary sm:w-auto"
-      >
-        <span>Demander des informations</span>
-        <ArrowRight aria-hidden="true" className="h-4 w-4" />
-      </Link>
+          <details className="smooth-details group/details border-b-2 border-ink/[0.08]">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 text-base font-extrabold text-ink focus-visible:outline sm:text-[17px]">
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white transition-transform duration-300 group-hover/details:scale-110">
+                  <BookOpen aria-hidden="true" className="h-5 w-5" strokeWidth={2.5} />
+                </span>
+                Programme et objectifs
+              </span>
+              <ChevronDown
+                aria-hidden="true"
+                strokeWidth={3}
+                className="h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open/details:rotate-180"
+              />
+            </summary>
+            <div className="space-y-6 pb-6 pt-2">
+              <section>
+                <h3 className="mb-3 text-lg font-extrabold text-ink">
+                  Objectifs pédagogiques
+                </h3>
+                <ul className="grid gap-2.5 text-base leading-relaxed text-ink/75 sm:grid-cols-2">
+                  {formation.learningGoals.map((goal) => (
+                    <li key={goal} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                      <span>{goal}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="mb-3 text-lg font-extrabold text-ink">
+                  Programme indicatif
+                </h3>
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  {formation.curriculum.map((item) => (
+                    <div
+                      key={item.module}
+                      className="rounded-card border-2 border-ink/[0.07] bg-surface-muted p-5 transition duration-300 hover:-translate-y-0.5 hover:border-primary/40"
+                    >
+                      <h4 className="text-base font-extrabold leading-snug text-ink">
+                        {item.module}
+                      </h4>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-ink/70">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="rounded-card border-2 border-primary/30 bg-primary-50/70 p-5">
+                <h3 className="text-lg font-extrabold text-ink">
+                  Projet pratique de fin de cursus
+                </h3>
+                <p className="mt-1.5 text-base leading-relaxed text-ink/75">
+                  {formation.finalProject}
+                </p>
+              </section>
+            </div>
+          </details>
+
+          <details className="smooth-details group/details border-b-2 border-ink/[0.08]">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 text-base font-extrabold text-ink focus-visible:outline sm:text-[17px]">
+              <span>Public, prérequis et détails</span>
+              <ChevronDown
+                aria-hidden="true"
+                strokeWidth={3}
+                className="h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open/details:rotate-180"
+              />
+            </summary>
+            <div className="space-y-5 pb-6 pt-2">
+              <p className="text-base leading-[1.7] text-ink/75">
+                {formation.longDescription}
+              </p>
+              <section>
+                <h3 className="mb-2.5 text-lg font-extrabold text-ink">
+                  Public concerné
+                </h3>
+                <ul className="space-y-2.5 text-base leading-relaxed text-ink/75">
+                  {formation.targetAudience.map((target) => (
+                    <li key={target} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                      <span>{target}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section>
+                <h3 className="mb-1.5 text-lg font-extrabold text-ink">
+                  Prérequis
+                </h3>
+                <p className="text-base leading-[1.7] text-ink/75">
+                  {formation.prerequisites}
+                </p>
+              </section>
+            </div>
+          </details>
+
+          <Link
+            href={`/contact?subject=${encodeURIComponent(
+              `Renseignements sur la formation : ${formation.title}`
+            )}`}
+            className="hero-cta-primary group/cta mt-6 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+          >
+            <span>Demander des informations</span>
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={2.5}
+              className="h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1.5"
+            />
+          </Link>
+        </div>
+      </div>
     </article>
   );
 }
