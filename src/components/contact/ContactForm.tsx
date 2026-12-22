@@ -103,16 +103,16 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           <div className="h-14 w-14 rounded-full bg-primary-50 text-primary mx-auto flex items-center justify-center border border-primary/20">
             <CheckCircle2 className="h-7 w-7" />
           </div>
-          <h3 className="text-xl font-light text-ink">
-            Votre message a bien été <span className="font-semibold text-primary">envoyé !</span>
+          <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            Votre message a bien été envoyé !
           </h3>
-          <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed font-normal">
+          <p className="text-base text-ink-muted max-w-md mx-auto leading-relaxed font-normal">
             Merci de contacter PROJEKTA. Notre équipe a bien reçu votre message. {RESPONSE_TIME_TEXT}
           </p>
           <div className="pt-4">
             <button
               onClick={() => setStatus("idle")}
-              className="min-h-12 rounded-full border border-ink/[0.08] bg-surface-muted px-6 text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-primary hover:text-white"
+              className="min-h-14 rounded-full border-2 border-ink/15 bg-surface-muted px-8 py-4 text-base font-bold text-ink transition duration-200 hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
             >
               Envoyer un autre message
             </button>
@@ -156,7 +156,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="name"
-                className="tagline-label text-[10px] text-ink block font-semibold"
+                className="tagline-label text-[11px] text-ink block font-semibold"
               >
                 Nom complet <span className="text-primary">*</span>
               </label>
@@ -169,7 +169,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 onChange={handleChange}
                 placeholder="Ex. Mamadou Diallo"
                 autoComplete="name"
-                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+                className="min-h-14 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3.5 text-base font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
 
@@ -177,7 +177,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="email"
-                className="tagline-label text-[10px] text-ink block font-semibold"
+                className="tagline-label text-[11px] text-ink block font-semibold"
               >
                 Adresse e-mail <span className="text-primary">*</span>
               </label>
@@ -190,7 +190,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 onChange={handleChange}
                 placeholder="nom@exemple.com"
                 autoComplete="email"
-                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+                className="min-h-14 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3.5 text-base font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
           </div>
@@ -200,7 +200,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="phone"
-                className="tagline-label text-[10px] text-ink block font-semibold"
+                className="tagline-label text-[11px] text-ink block font-semibold"
               >
                 Numéro de téléphone
               </label>
@@ -212,7 +212,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 onChange={handleChange}
                 placeholder="+224 6XX XX XX XX"
                 autoComplete="tel"
-                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+                className="min-h-14 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3.5 text-base font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
 
@@ -220,7 +220,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="service"
-                className="tagline-label text-[10px] text-ink block font-semibold"
+                className="tagline-label text-[11px] text-ink block font-semibold"
               >
                 Service recherché
               </label>
@@ -229,7 +229,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+                className="min-h-14 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3.5 text-base font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
               >
                 {SERVICES_OPTIONS.map((srv, idx) => (
                   <option key={idx} value={srv}>
@@ -244,7 +244,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="subject"
-              className="tagline-label text-[10px] text-ink block font-semibold"
+              className="tagline-label text-[11px] text-ink block font-semibold"
             >
               Objet de la demande
             </label>
@@ -255,7 +255,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
               value={formData.subject}
               onChange={handleChange}
               placeholder="Ex. Création de site web pour notre nouveau restaurant"
-              className="min-h-12 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+              className="min-h-14 w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3.5 text-base font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
@@ -263,7 +263,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="message"
-              className="tagline-label text-[10px] text-ink block font-semibold"
+              className="tagline-label text-[11px] text-ink block font-semibold"
             >
               Description de votre projet ou question <span className="text-primary">*</span>
             </label>
@@ -275,24 +275,24 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
               value={formData.message}
               onChange={handleChange}
               placeholder="Décrivez vos besoins, vos idées, vos délais souhaités ou posez vos questions..."
-              className="min-h-[140px] w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3 text-sm font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+              className="min-h-[140px] w-full rounded-2xl border border-ink/[0.08] bg-surface-muted px-4 py-3.5 text-base font-normal text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "loading"}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-8 text-xs font-semibold uppercase tracking-wider text-white shadow-soft transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-ink px-8 py-4 text-base font-bold text-white shadow-soft transition duration-200 hover:bg-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {status === "loading" ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-5 w-5 animate-spin" />
                 <span>Envoi en cours...</span>
               </>
             ) : (
               <>
                 <span>Envoyer ma demande</span>
-                <Send className="h-3.5 w-3.5" />
+                <Send className="h-5 w-5" />
               </>
             )}
           </button>

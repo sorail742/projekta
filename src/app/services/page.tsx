@@ -52,7 +52,7 @@ function DetailBlock({ title, items }: { title: string; items: string[] }) {
 
 function PoleDetails({ service }: { service: ServiceItem }) {
   return (
-    <details className="group mt-6 border-t border-ink/[0.08] pt-2">
+    <details className="smooth-details group mt-6 border-t border-ink/[0.08] pt-2">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
         <span>Tout le détail du pôle</span>
         <ChevronDown

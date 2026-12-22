@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -45,8 +44,8 @@ export default function FormationsPage() {
 
   return (
     <div className="pb-24 pt-36 md:pb-32 md:pt-44">
-      <header className="mx-auto mb-12 grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:mb-14 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <div className="max-w-3xl lg:col-span-6">
+      <header className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:mb-14 lg:px-8">
+        <ScrollReveal className="max-w-3xl">
           <Badge variant="primary" className="mb-4">
             Pôle Formation & Mentoring
           </Badge>
@@ -57,47 +56,30 @@ export default function FormationsPage() {
           <p className="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
             PROJEKTA propose des initiations et formations adaptées aux débutants, étudiants et professionnels souhaitant acquérir des compétences concrètes en informatique et développement web.
           </p>
-        </div>
-        <figure className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-6">
-          <Image
-            src="/formation.jpeg"
-            alt="Un doigt appuie sur une touche bleue « Formation » au milieu d'un clavier d'ordinateur"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
-          />
-          <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
-            <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
-            Formation &amp; mentoring
-          </figcaption>
-        </figure>
+        </ScrollReveal>
       </header>
 
-      <section
-        aria-label="Piliers pédagogiques"
-        className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:px-8"
-      >
-        <StaggerGrid className="grid gap-4 md:grid-cols-3">
-          {LEARNING_PILLARS.map(({ title, description, icon: Icon }) => (
-            <StaggerCard key={title} className="h-full">
-              <article className="flex h-full items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="text-sm font-semibold text-ink">{title}</h2>
-                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                  {description}
-                </p>
-              </div>
-              </article>
-            </StaggerCard>
-          ))}
-        </StaggerGrid>
+      <section aria-label="Piliers pédagogiques">
+      <StaggerGrid className="mx-auto mb-12 grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+        {LEARNING_PILLARS.map(({ title, description, icon: Icon }) => (
+          <StaggerCard key={title} className="h-full">
+          <article
+            aria-label={title}
+            className="flex h-full items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft">
+              <Icon aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-ink">{title}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                {description}
+              </p>
+            </div>
+          </article>
+          </StaggerCard>
+        ))}
+      </StaggerGrid>
       </section>
 
       <section
@@ -105,12 +87,13 @@ export default function FormationsPage() {
         className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:px-8"
       >
         {FORMATIONS_DATA.map((formation) => (
-          <ScrollReveal key={formation.id} amount={0.1} yOffset={24}>
+          <ScrollReveal key={formation.id} amount={0.08}>
             <FormationCard formation={formation} />
           </ScrollReveal>
         ))}
       </section>
 
+      <ScrollReveal>
       <section data-hide-floating-actions className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:mt-20 lg:px-8">
         <div className="rounded-panel border border-ink/[0.08] bg-white p-6 text-center shadow-soft sm:p-10">
           <h2 className="text-2xl font-light text-ink">
@@ -156,6 +139,7 @@ export default function FormationsPage() {
           </Link>
         </div>
       </section>
+      </ScrollReveal>
     </div>
   );
 }

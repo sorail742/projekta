@@ -53,7 +53,7 @@ export function FormationCard({ formation }: FormationCardProps) {
         </div>
       </dl>
 
-      <details className="group border-b border-ink/[0.06]">
+      <details className="smooth-details group border-b border-ink/[0.06]">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
           <span className="flex items-center gap-2">
             <BookOpen aria-hidden="true" className="h-4 w-4 text-primary" />
@@ -109,7 +109,7 @@ export function FormationCard({ formation }: FormationCardProps) {
         </div>
       </details>
 
-      <details className="group border-b border-ink/[0.06]">
+      <details className="smooth-details group border-b border-ink/[0.06]">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
           <span>Public, prérequis et détails</span>
           <ChevronDown

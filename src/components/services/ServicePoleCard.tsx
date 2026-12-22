@@ -85,7 +85,7 @@ export function ServicePoleCard({
       </div>
 
       {detailed && (
-        <details className="group mt-4 border-t border-ink/[0.06] pt-4">
+        <details className="smooth-details group mt-4 border-t border-ink/[0.06] pt-4">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
             <span>Tout le détail du pôle</span>
             <ChevronDown
