@@ -7,6 +7,18 @@ import { SERVICES_DATA } from "@/data/services";
 import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 32 (animation) — les expertises deviennent des panneaux vivants.
+ * Avant : « En savoir plus » en petites capitales de 12 px sans fond,
+ * numéros quasi invisibles, survol presque imperceptible (constat du
+ * site en ligne le 22 décembre 2026 ; les 5 titres de section y sont
+ * de nouveau visibles après la fusion des cycles 28 à 30).
+ * Après : la grande photo se pose en douceur au défilement, sa légende
+ * passe sur pastille sombre lisible, chaque carte se soulève avec un
+ * filet vert→bleu qui se dessine, l'icône réagit de façon élastique,
+ * les écritures grandissent et « En savoir plus » devient un vrai
+ * bouton de 56 px qui se remplit, flèche dans un cercle qui avance.
+ * État de repos visible partout, reduced-motion coupe les mouvements.
+ *
  * Cycle 19 (design) — les 5 pôles en composition bento asymétrique.
  * Avant : cinq cartes blanches identiques en grille 3 + 2, avec un trou
  * vide en bas à droite sur bureau et aucun pôle mis en avant.
@@ -29,20 +41,20 @@ export function ServicesOverview() {
             align="left"
             className="mb-0 lg:col-span-5"
           />
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-7">
+          <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-7">
             <Image
               src="/developpement-digital-defis.jpg"
               alt="Personne travaillant sur un ordinateur portable, entourée d'icônes de commerce et de services en ligne"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover"
+              className="expertise-photo object-cover"
             />
             <span
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
-              <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
+            <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
+              <span aria-hidden="true" className="h-1 w-8 shrink-0 rounded-full bg-[#5EE089]" />
               Présence numérique et services en ligne
             </figcaption>
           </figure>
@@ -50,10 +62,14 @@ export function ServicesOverview() {
 
         <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           <StaggerCard className="h-full sm:col-span-2 lg:col-span-4">
-            <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-ink p-7 text-white shadow-card transition duration-200 hover:-translate-y-1 sm:p-9">
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-ink p-7 text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 focus-within:-translate-y-1.5 sm:p-9">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-2 -top-6 select-none text-[9rem] font-light leading-none tracking-tight text-white/[0.07] sm:text-[11rem]"
+                className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#5EE089] to-secondary transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-within:scale-x-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-4 top-1 select-none text-[8rem] font-extrabold leading-none tracking-tight text-white/[0.10] transition-transform duration-500 group-hover:-translate-y-1 sm:text-[10rem]"
               >
                 {featured.number}
               </span>
@@ -63,23 +79,23 @@ export function ServicesOverview() {
               />
 
               <div className="relative flex items-center gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
-                  <Code2 aria-hidden="true" className="h-6 w-6" strokeWidth={1.7} />
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-primary/20 text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
+                  <Code2 aria-hidden="true" className="h-7 w-7" strokeWidth={1.8} />
                 </span>
-                <span className="h-px w-10 shrink-0 bg-primary" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-white/70">
+                <span className="h-1 w-10 shrink-0 rounded-full bg-[#5EE089]" aria-hidden="true" />
+                <span className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
                   Pôle {featured.number} · Cœur de métier
                 </span>
               </div>
 
-              <h3 className="relative mt-6 max-w-md text-2xl font-semibold leading-snug sm:text-3xl">
+              <h3 className="relative mt-6 max-w-md text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
                 {featured.title}
               </h3>
-              <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+              <p className="relative mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
                 {featured.shortDescription}
               </p>
 
-              <ul className="relative mt-7 grid gap-x-8 gap-y-2.5 border-t border-white/10 pt-6 text-sm leading-relaxed text-white/85 sm:grid-cols-2">
+              <ul className="relative mt-7 grid gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-[15px] font-medium leading-relaxed text-white/90 sm:grid-cols-2 sm:text-base">
                 {featured.prestations.slice(0, 4).map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
@@ -91,17 +107,21 @@ export function ServicesOverview() {
                 ))}
               </ul>
 
-              <Link
-                href={`/services#${featured.id}`}
-                aria-label={`En savoir plus sur notre offre ${featured.title}`}
-                className="relative mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-8 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:text-primary"
-              >
-                <span>En savoir plus</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                />
-              </Link>
+              <div className="relative mt-auto pt-8">
+                <Link
+                  href={`/services#${featured.id}`}
+                  aria-label={`En savoir plus sur notre offre ${featured.title}`}
+                  className="hero-cta-primary group/link inline-flex min-h-14 w-full max-w-md items-center justify-between gap-3 rounded-full bg-[#5EE089] px-6 text-base font-extrabold text-[#0E281C] shadow-soft transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 sm:px-7"
+                >
+                  <span>En savoir plus</span>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/link:translate-x-1.5"
+                  >
+                    <ArrowRight className="h-5 w-5" strokeWidth={2.2} />
+                  </span>
+                </Link>
+              </div>
             </article>
           </StaggerCard>
 
