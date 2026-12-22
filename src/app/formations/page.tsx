@@ -56,8 +56,16 @@ export default function FormationsPage() {
           <Badge variant="primary" className="mb-5">
             Pôle Formation & Mentoring
           </Badge>
-          <h1 className="text-[clamp(2.7rem,4.6vw,4.3rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">
-            Apprenez le numérique par la pratique et le projet.
+          <h1 className="text-[clamp(2.9rem,5vw,4.6rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-ink">
+            <span className="hero-line-mask">
+              <span className="hero-line hero-line-1">Apprenez le numérique</span>
+            </span>
+            <span className="hero-line-mask">
+              <span className="hero-line hero-line-2">par la pratique</span>
+            </span>
+            <span className="hero-line-mask">
+              <span className="hero-line hero-line-3">et le projet.</span>
+            </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-[1.7] text-ink-muted sm:text-xl">
             PROJEKTA propose des initiations et formations adaptées aux débutants, étudiants et professionnels souhaitant acquérir des compétences concrètes en informatique et développement web.
@@ -65,7 +73,7 @@ export default function FormationsPage() {
           <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href="#catalogue"
-              className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 text-base font-bold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97]"
+              className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97]"
             >
               <span>Voir les formations</span>
               <ArrowRight
@@ -76,7 +84,7 @@ export default function FormationsPage() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-ink/25 bg-white px-9 py-4 text-base font-bold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white active:translate-y-0 active:scale-[0.97]"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-ink px-9 py-4 text-base font-extrabold text-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-primary active:translate-y-0 active:scale-[0.97]"
             >
               <span>Contacter l&apos;équipe</span>
             </Link>
@@ -94,8 +102,8 @@ export default function FormationsPage() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-4 text-sm leading-relaxed text-ink-muted">
-              <span className="font-semibold text-ink">
+            <figcaption className="mt-4 text-[15px] font-medium leading-relaxed text-ink/75 sm:text-base">
+              <span className="font-extrabold text-ink">
                 Apprendre en pratiquant, ensemble.
               </span>{" "}
               Illustration libre de droits (CC0) de l&apos;apprentissage de
@@ -112,14 +120,14 @@ export default function FormationsPage() {
           <StaggerCard key={title} className="h-full">
           <article
             aria-label={title}
-            className="flex h-full items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6"
+            className="group flex h-full items-start gap-5 rounded-card border-2 border-ink/[0.07] bg-surface-muted p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white hover:shadow-card sm:p-7"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft">
-              <Icon aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink text-white shadow-card transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+              <Icon aria-hidden="true" strokeWidth={2.5} className="h-7 w-7" />
             </span>
             <div>
-              <h2 className="text-lg font-bold text-ink">{title}</h2>
-              <p className="mt-1.5 text-base leading-relaxed text-ink-muted">
+              <h2 className="text-[22px] font-extrabold leading-tight text-ink">{title}</h2>
+              <p className="mt-2 text-base leading-[1.65] text-ink/75 sm:text-[17px]">
                 {description}
               </p>
             </div>
@@ -132,23 +140,36 @@ export default function FormationsPage() {
       <section
         id="catalogue"
         aria-label="Catalogue des formations"
-        className="mx-auto grid max-w-7xl scroll-mt-32 gap-5 px-4 sm:px-6 lg:px-8"
+        className="mx-auto grid max-w-7xl scroll-mt-32 gap-6 px-4 sm:px-6 lg:px-8"
       >
-        {FORMATIONS_DATA.map((formation) => (
+        <ScrollReveal>
+          <div className="mb-2 mt-6">
+            <h2 className="text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+              Quatre parcours,
+              <br />
+              un projet à la clé.
+            </h2>
+            <div
+              aria-hidden="true"
+              className="mt-5 h-1.5 w-28 rounded-full bg-gradient-to-r from-primary to-secondary"
+            />
+          </div>
+        </ScrollReveal>
+        {FORMATIONS_DATA.map((formation, index) => (
           <ScrollReveal key={formation.id} amount={0.08}>
-            <FormationCard formation={formation} />
+            <FormationCard formation={formation} index={index} />
           </ScrollReveal>
         ))}
       </section>
 
       <ScrollReveal>
       <section data-hide-floating-actions className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:mt-20 lg:px-8">
-        <div className="rounded-panel border border-ink/[0.08] bg-white p-6 text-center shadow-soft sm:p-10">
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <div className="rounded-panel bg-ink p-7 text-center shadow-card sm:p-12">
+          <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.08] tracking-tight text-white">
             Modalités d&apos;inscription et{" "}
             sessions à venir
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-[17px] leading-[1.7] text-white/85 sm:text-lg">
             Les sessions de formation sont organisées par cohortes régulières en présentiel à Conakry et en sessions interactives en ligne. Contactez notre équipe pour connaître les dates de la prochaine rentrée et réserver votre place.
           </p>
 
@@ -180,7 +201,7 @@ export default function FormationsPage() {
 
           <Link
             href="/contact"
-            className="hero-cta-primary group mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-ink px-9 py-4 text-base font-bold text-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-primary active:translate-y-0 active:scale-[0.97]"
+            className="hero-cta-primary group mt-9 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97]"
           >
             <span>Contacter l&apos;équipe formations</span>
             <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
