@@ -22,8 +22,8 @@ export function HeroSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-[44rem] flex flex-col space-y-8 sm:space-y-9 text-left">
-            <div className="flex items-center gap-4">
-              <span aria-hidden="true" className="h-px w-10 shrink-0 bg-[#5EE089]" />
+            <div className="hero-enter hero-enter-1 flex items-center gap-4">
+              <span aria-hidden="true" className="hero-rule h-px w-10 shrink-0 bg-[#5EE089]" />
               <span className="tagline-label text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-white/85">
                 INNOVATION · TECHNOLOGY · PROJECTS
               </span>
@@ -42,11 +42,11 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-white/75 leading-[1.75] max-w-[34rem] font-normal">
+            <p className="hero-enter hero-enter-2 text-base sm:text-lg text-white/75 leading-[1.75] max-w-[34rem] font-normal">
               {COMPANY_INFO.description}
             </p>
 
-            <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+            <div className="hero-enter hero-enter-3 pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
               <Link
                 href="/devis"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full transition-colors duration-200 active:scale-[0.98] group min-h-[48px]"
@@ -65,7 +65,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div className="pt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 border-t border-white/10 text-[13px] text-white/70">
+            <div className="hero-enter hero-enter-4 pt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 border-t border-white/10 text-[13px] text-white/70">
               <div className="flex items-center gap-2.5 sm:pr-5">
                 <CheckCircle2 strokeWidth={1.8} className="h-4 w-4 text-[#5EE089] shrink-0" />
                 <span>Accompagnement dédié</span>

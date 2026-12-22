@@ -204,12 +204,51 @@
   transform-origin: 68% center;
 }
 
+
+/* Cycle 16 : entree choregraphiee du hero. Le titre (LCP) reste immediat ;
+   baseline, texte, actions et preuves arrivent en cascade courte.
+   Transform/opacity uniquement ; le bloc reduced-motion ci-dessous coupe tout. */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-1 { animation-delay: 0.05s; }
+.hero-enter-2 { animation-delay: 0.16s; }
+.hero-enter-3 { animation-delay: 0.27s; }
+.hero-enter-4 { animation-delay: 0.38s; }
+
+.hero-rule {
+  transform-origin: left center;
+  animation: hero-rule-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
