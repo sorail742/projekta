@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Layers, Palette } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
-import { ScrollReveal } from "@/components/common/ScrollReveal";
+import {
+  ScrollReveal,
+  StaggerCard,
+  StaggerGrid,
+} from "@/components/common/ScrollReveal";
 
 const COMMITMENTS = [
   {
@@ -53,26 +57,30 @@ export function IntroSection() {
           </Link>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.12}>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {COMMITMENTS.map(({ title, description, icon: Icon }) => (
-              <li
-                key={title}
-                className="flex items-start gap-4 rounded-card border border-ink/[0.08] bg-surface-muted p-5 transition-colors hover:border-primary/40 sm:p-6"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary shadow-soft">
-                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
+        {/* Cycle 18 : les trois engagements arrivent en cascade,
+            comme les cartes des autres sections de l'accueil. */}
+        <StaggerGrid
+          as="ul"
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1"
+        >
+          {COMMITMENTS.map(({ title, description, icon: Icon }) => (
+            <StaggerCard
+              as="li"
+              key={title}
+              className="flex items-start gap-4 rounded-card border border-ink/[0.08] bg-surface-muted p-5 transition-colors hover:border-primary/40 sm:p-6"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary shadow-soft">
+                <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink">{title}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-ink-muted">
+                  {description}
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold text-ink">{title}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-ink-muted">
-                    {description}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </ScrollReveal>
+              </span>
+            </StaggerCard>
+          ))}
+        </StaggerGrid>
       </div>
     </section>
   );

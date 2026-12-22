@@ -1,84 +1,154 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 
+/**
+ * Cycle 17 (design) — hero en composition scindée.
+ * Avant : fond photographique flou pleine largeur, moitié droite vide,
+ * boutons d'action quasi invisibles pendant l'entrée en cascade.
+ * Après : texte à gauche sur fond encre profond, grande mosaïque
+ * d'images des domaines à droite (visuel principal + formation en
+ * recouvrement), boutons lisibles dès l'arrivée comme le titre.
+ * Les images sont des illustrations des domaines, pas des réalisations.
+ */
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden min-h-[680px] sm:min-h-[740px] lg:min-h-[800px] pt-28 pb-16 sm:pt-40 sm:pb-24 lg:pt-48 lg:pb-28 bg-[#081A24] text-white border-b border-white/10">
-      <div className="absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
-        <Image
-          src="/image_fond.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="hero-background-image object-cover object-[68%_center] sm:object-[70%_center] lg:object-[72%_center]"
-        />
+    <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#07151C] pb-20 pt-32 text-white sm:pt-40 lg:pb-28 lg:pt-44">
+      {/* Ambiance : halos vert et bleu très discrets, palette du logo */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute -bottom-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-secondary/15 blur-3xl" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       </div>
 
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,20,27,0.97)_0%,rgba(5,20,27,0.86)_42%,rgba(5,20,27,0.28)_78%,rgba(5,20,27,0.12)_100%)] max-sm:bg-[linear-gradient(180deg,rgba(5,20,27,0.92)_0%,rgba(5,20,27,0.82)_58%,rgba(5,20,27,0.62)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07151C]/80 via-transparent to-[#07151C]/20" />
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Colonne texte */}
+        <div className="flex max-w-[40rem] flex-col space-y-8 text-left sm:space-y-9 lg:col-span-6">
+          <div className="hero-enter hero-enter-1 flex items-center gap-4">
+            <span aria-hidden="true" className="hero-rule h-px w-10 shrink-0 bg-[#5EE089]" />
+            <span className="tagline-label text-[10px] font-semibold uppercase tracking-[0.26em] text-white/85 sm:text-[11px]">
+              INNOVATION · TECHNOLOGY · PROJECTS
+            </span>
+          </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[44rem] flex flex-col space-y-8 sm:space-y-9 text-left">
-            <div className="hero-enter hero-enter-1 flex items-center gap-4">
-              <span aria-hidden="true" className="hero-rule h-px w-10 shrink-0 bg-[#5EE089]" />
-              <span className="tagline-label text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-white/85">
-                INNOVATION · TECHNOLOGY · PROJECTS
-              </span>
-            </div>
+          {/* Titre majeur : rendu immédiat, sans animation (LCP) */}
+          <h1
+            aria-label="Donnons vie à vos idées grâce au numérique."
+            className="text-[clamp(2.75rem,5.2vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white"
+          >
+            <span className="block">Donnons vie</span>
+            <span className="block">à vos idées</span>
+            <span className="block">grâce au numérique.</span>
+          </h1>
 
-            {/* 2. Titre majeur : Rendu HTML immédiat (LCP < 0.8s garanti)
-                   Contraste WCAG AAA : blanc pur et vert vif (#5EE089) sur fond sombre */}
-            <h1
-              aria-label="Donnons vie à vos idées grâce au numérique."
-              className="text-[clamp(2.9rem,6vw,5.4rem)] font-extrabold text-white tracking-[-0.035em] leading-[1.02]"
+          <p className="hero-enter hero-enter-2 max-w-[34rem] text-base font-normal leading-[1.75] text-white/75 sm:text-lg">
+            {COMPANY_INFO.description}
+          </p>
+
+          {/* Actions lisibles dès l'arrivée : pas d'entrée en fondu sur les boutons */}
+          <div className="flex flex-col items-stretch gap-3.5 pt-3 sm:flex-row sm:items-center sm:gap-4">
+            <Link
+              href="/devis"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-7 py-3.5 text-sm font-semibold text-[#0E281C] transition-colors duration-200 hover:bg-[#6EE799] active:scale-[0.98]"
             >
-              <span className="block">Donnons vie</span>
-              <span className="block text-white">à vos idées</span>
-              <span className="block">
-                grâce au numérique.
-              </span>
-            </h1>
+              <span>Demander un devis</span>
+              <ArrowRight
+                strokeWidth={2.5}
+                className="h-4 w-4 text-[#0E281C] transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
 
-            <p className="hero-enter hero-enter-2 text-base sm:text-lg text-white/75 leading-[1.75] max-w-[34rem] font-normal">
-              {COMPANY_INFO.description}
+            <a
+              href={COMPANY_INFO.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5 active:scale-[0.98]"
+            >
+              <span>Échanger sur WhatsApp</span>
+            </a>
+          </div>
+
+          <div className="hero-enter hero-enter-4 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 text-[13px] text-white/70 sm:grid-cols-3 sm:gap-0">
+            <div className="flex items-center gap-2.5 sm:pr-5">
+              <CheckCircle2 strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#5EE089]" />
+              <span>Accompagnement dédié</span>
+            </div>
+            <div className="flex items-center gap-2.5 sm:border-l sm:border-white/10 sm:px-5">
+              <ShieldCheck strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#7AB4E8]" />
+              <span>Technologies modernes</span>
+            </div>
+            <div className="flex items-center gap-2.5 sm:border-l sm:border-white/10 sm:pl-5">
+              <Sparkles strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#5EE089]" />
+              <span>Orientation résultats</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Mosaïque d'images des domaines, très visible.
+            Cycle 18 : entrée chorégraphiée — le visuel principal se
+            dévoile par le bas pendant que l'image se pose en douceur,
+            le visuel formation monte en recouvrement, puis le badge
+            Conakry arrive. Titre et boutons restent immédiats. */}
+        <div className="relative lg:col-span-6">
+          {/* Cadre décalé aux couleurs du logo, derrière le visuel principal */}
+          <div
+            aria-hidden="true"
+            className="absolute -right-3 -top-3 h-full w-full rounded-panel border border-primary/40 sm:-right-5 sm:-top-5"
+          />
+          <figure className="relative">
+            <div className="hero-mosaic-main relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-white/15 sm:aspect-[16/11]">
+              <Image
+                src="/dev_web_et_mobile.webp"
+                alt="Développeur travaillant sur un ordinateur portable et un grand écran, avec une tablette et un téléphone posés sur le bureau"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="hero-mosaic-img object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#07151C]/75 via-transparent to-transparent"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
+                <span aria-hidden="true" className="h-px w-10 shrink-0 bg-[#5EE089]" />
+                Développement web et mobile
+              </figcaption>
+            </div>
+
+            {/* Ancrage local, informations déjà présentes dans le dépôt */}
+            <p className="hero-mosaic-badge absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#07151C]/85 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 sm:right-5 sm:top-5">
+              <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[#5EE089]" />
+              {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
             </p>
+          </figure>
 
-            <div className="hero-enter hero-enter-3 pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-              <Link
-                href="/devis"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full transition-colors duration-200 active:scale-[0.98] group min-h-[48px]"
-              >
-                <span>Demander un devis</span>
-                <ArrowRight strokeWidth={2.5} className="h-4 w-4 text-[#0E281C] group-hover:translate-x-1 transition-transform duration-200" />
-              </Link>
-
-              <a
-                href={COMPANY_INFO.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white border border-white/25 hover:border-white/60 hover:bg-white/5 rounded-full transition-colors duration-200 active:scale-[0.98] min-h-[48px]"
-              >
-                <span>Échanger sur WhatsApp</span>
-              </a>
+          {/* Deuxième visuel en recouvrement : la formation */}
+          <figure className="hero-mosaic-card relative z-10 -mt-12 ml-4 w-[58%] sm:-mt-16 sm:ml-8 sm:w-[48%]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-card shadow-card ring-1 ring-white/20">
+              <Image
+                src="/formation.jpeg"
+                alt="Touche bleue « Formation » sur un clavier d'ordinateur, enfoncée par un doigt"
+                fill
+                sizes="(max-width: 1024px) 58vw, 24vw"
+                className="object-cover"
+              />
             </div>
+            <figcaption className="mt-3 flex items-center gap-3 text-xs font-semibold text-white/85 sm:text-sm">
+              <span aria-hidden="true" className="h-px w-8 shrink-0 bg-secondary" />
+              Formations et accompagnement
+            </figcaption>
+          </figure>
 
-            <div className="hero-enter hero-enter-4 pt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 border-t border-white/10 text-[13px] text-white/70">
-              <div className="flex items-center gap-2.5 sm:pr-5">
-                <CheckCircle2 strokeWidth={1.8} className="h-4 w-4 text-[#5EE089] shrink-0" />
-                <span>Accompagnement dédié</span>
-              </div>
-              <div className="flex items-center gap-2.5 sm:border-l sm:border-white/10 sm:px-5">
-                <ShieldCheck strokeWidth={1.8} className="h-4 w-4 text-[#7AB4E8] shrink-0" />
-                <span>Technologies modernes</span>
-              </div>
-              <div className="flex items-center gap-2.5 sm:border-l sm:border-white/10 sm:pl-5">
-                <Sparkles strokeWidth={1.8} className="h-4 w-4 text-[#5EE089] shrink-0" />
-                <span>Orientation résultats</span>
-              </div>
-            </div>
+          <p className="mt-5 text-right text-xs text-white/45">
+            Illustrations de nos domaines d&apos;intervention
+          </p>
         </div>
       </div>
     </section>

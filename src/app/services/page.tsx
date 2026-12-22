@@ -70,6 +70,27 @@ function PoleDetails({ service }: { service: ServiceItem }) {
   );
 }
 
+/* Illustrations de domaine des pôles 02 à 05 : images déjà présentes dans
+   public/, jamais présentées comme des réalisations clientes. */
+const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
+  "graphisme-identite": {
+    src: "/image_fond.jpg",
+    alt: "Main robotique tenant des orbites lumineuses vertes, bleues et roses sur fond sombre",
+  },
+  "portfolio-presence": {
+    src: "/images.jpg",
+    alt: "Main touchant un réseau de points lumineux reliés, symbole d'une présence en ligne",
+  },
+  "reseaux-sociaux-comm": {
+    src: "/atelier-numerique-image.jpg",
+    alt: "Icônes de messagerie, de vidéo et de réseaux sortant d'un écran tactile lumineux",
+  },
+  "formations-informatique": {
+    src: "/formation.jpeg",
+    alt: "Doigt appuyant sur une touche bleue « Formation » au milieu d'un clavier d'ordinateur",
+  },
+};
+
 export default function ServicesPage() {
   const [featured, ...poles] = SERVICES_DATA;
 
@@ -166,49 +187,83 @@ export default function ServicesPage() {
           </article>
         </ScrollReveal>
 
-        {/* Index éditorial des autres pôles : lignes pleine largeur, hiérarchie claire */}
-        <div className="mt-4">
-          {poles.map((service) => (
-            <ScrollReveal key={service.id}>
-              <article
-                id={service.id}
-                className="grid scroll-mt-32 gap-6 border-b border-ink/10 py-12 lg:grid-cols-12 lg:gap-10 lg:py-14"
-              >
-                <div className="lg:col-span-3">
-                  <span
-                    aria-hidden="true"
-                    className="text-5xl font-light tracking-tight text-primary lg:text-6xl"
+        {/* Pôles 02 à 05 : compositions éditoriales alternées, grande image
+            dominante d'un côté, contenu de l'autre, comme le pôle vedette. */}
+        <div>
+          {poles.map((service, index) => {
+            const visual = POLE_VISUALS[service.id];
+            const imageFirst = index % 2 === 0;
+            return (
+              <ScrollReveal key={service.id}>
+                <article
+                  id={service.id}
+                  className="group grid scroll-mt-32 items-start gap-8 border-b border-ink/10 py-14 last:border-b-0 lg:grid-cols-12 lg:gap-14 lg:py-20"
+                >
+                  <figure
+                    className={`relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:sticky lg:top-32 lg:col-span-5 lg:aspect-auto lg:h-[540px] ${
+                      imageFirst ? "lg:order-1" : "lg:order-2"
+                    }`}
                   >
-                    {service.number}
-                  </span>
-                  <h2 className="mt-4 text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
-                    {service.title}
-                  </h2>
-                  <Link
-                    href={`/devis?service=${service.id}`}
-                    aria-label={`Demander un accompagnement pour ${service.title}`}
-                    className="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-primary"
-                  >
-                    <span>Demander un accompagnement</span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      strokeWidth={1.5}
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    <Image
+                      src={visual.src}
+                      alt={visual.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
                     />
-                  </Link>
-                </div>
-                <div className="lg:col-span-9">
-                  <p className="max-w-3xl text-base leading-relaxed text-ink-muted">
-                    {service.fullDescription}
-                  </p>
-                  <div className="mt-6">
-                    <PrestationsList items={service.prestations.slice(0, 4)} />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-6 top-5 text-6xl font-light tracking-tight text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] lg:text-7xl"
+                    >
+                      {service.number}
+                    </span>
+                    <figcaption className="absolute bottom-5 left-6 right-6 flex items-center gap-3 text-sm font-medium text-white">
+                      <span aria-hidden="true" className="h-px w-8 shrink-0 bg-primary" />
+                      <span>
+                        {service.title} — illustration du domaine
+                      </span>
+                    </figcaption>
+                  </figure>
+                  <div
+                    className={`lg:col-span-7 lg:pt-2 ${
+                      imageFirst ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    <p className="flex items-center gap-3 text-sm font-semibold text-primary">
+                      <span aria-hidden="true" className="h-px w-8 bg-primary" />
+                      Pôle {service.number}
+                    </p>
+                    <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+                      {service.title}
+                    </h2>
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                      {service.fullDescription}
+                    </p>
+                    <div className="mt-7">
+                      <PrestationsList items={service.prestations.slice(0, 4)} />
+                    </div>
+                    <PoleDetails service={service} />
+                    <Link
+                      href={`/devis?service=${service.id}`}
+                      aria-label={`Demander un accompagnement pour ${service.title}`}
+                      className="group/link mt-8 inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink/15 px-7 text-sm font-semibold text-ink transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+                    >
+                      <span>Demander un accompagnement</span>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        strokeWidth={1.5}
+                        className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                      />
+                    </Link>
                   </div>
-                  <PoleDetails service={service} />
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+                </article>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </section>
 
