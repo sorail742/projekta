@@ -509,6 +509,40 @@
   }
 }
 
+/* Cycle 34 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : le filet de
+   progression du processus se dessine de gauche à droite pendant le
+   défilement, et le bouton « Démarrer mon projet » monte en douceur
+   quand la section entre à l'écran. Amélioration progressive :
+   sans animation-timeline, le filet est entier et le bouton visible
+   (état de repos VISIBLE) ; transform/opacity uniquement, le bloc
+   reduced-motion ci-dessous coupe tout. */
+@keyframes process-line-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes process-cta-rise {
+  from { opacity: 0; transform: translateY(26px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  .process-progress {
+    animation: process-line-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+
+  .process-cta {
+    /* backwards seulement : après l'entrée, le bouton revient à son
+       état naturel et le survol reste libre. */
+    animation: process-cta-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 15% entry 80%;
+  }
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
