@@ -11,51 +11,84 @@ import { Logo } from "@/components/common/Logo";
 import { COMPANY_INFO } from "@/data/company";
 import { SERVICES_DATA } from "@/data/services";
 
+/**
+ * Cycle 35 (design, références de Sory : Active Theory, Lusion, Rive —
+ * logiques adaptées, aucun design copié).
+ *
+ * Avant (vu en ligne le 22 décembre 2026) : pied de page petit et pâle,
+ * logo minuscule, titres de colonnes 11-12 px, liens 14 px, bouton
+ * « Demander un devis » translucide en 12 px, barre légale 12 px — tout
+ * le reste du site était passé en grand, pas lui.
+ * Après : signature de marque massive (slogan en très grandes écritures
+ * qui se révèlent ligne par ligne au défilement, nom PROJEKTA géant en
+ * filigrane en bas), colonnes en 17 px gras avec soulignement qui se
+ * dessine au survol, gros bouton devis vert plein 60 px, icônes
+ * sociales 56 px, barre légale lisible. Textes inchangés, rien inventé.
+ */
 export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer data-hide-floating-actions className="bg-[#1A1A1A] text-white/80 border-t border-white/[0.08] pt-20 lg:pt-24 pb-12 relative overflow-hidden">
-      {/* Halo très subtil en arrière-plan */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+    <footer
+      data-hide-floating-actions
+      className="relative overflow-hidden border-t border-white/10 bg-[#121212] pb-0 pt-16 text-white lg:pt-20"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2E7D46] via-[#4FA764] to-[#3D74AC]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-secondary/10 blur-3xl"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-white/10">
-          {/* Colonne 1 : Marque & Identité (span 4 cols sur grand écran) */}
-          <div className="lg:col-span-4 flex flex-col space-y-6">
-            {/* Logo officiel PROJEKTA horizontal adapté au fond sombre */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-14 border-b border-white/15 pb-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col space-y-6 lg:col-span-4">
             <div>
-              <Logo variant="footer" size="md" />
+              <Logo variant="footer" size="lg" />
             </div>
 
-            <p className="text-white/80 text-sm leading-relaxed max-w-sm font-normal">
+            <p className="font-heading text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl">
+              <span className="footer-line-mask">
+                <span className="footer-line">Donnons vie à vos idées</span>
+              </span>
+              <span className="footer-line-mask">
+                <span className="footer-line footer-line-2">
+                  grâce au numérique.
+                </span>
+              </span>
+            </p>
+
+            <p className="max-w-sm text-[17px] font-medium leading-relaxed text-white/85">
               {COMPANY_INFO.description}
             </p>
 
-            <div className="pt-1">
-              <span className="tagline-label text-primary text-[11px] font-semibold tracking-[0.22em] uppercase">
-                {COMPANY_INFO.baseline}
-              </span>
-            </div>
+            <p className="tagline-label text-sm font-extrabold uppercase tracking-[0.22em] text-[#5EE089]">
+              {COMPANY_INFO.baseline}
+            </p>
 
-            <div className="flex flex-col space-y-1 text-xs text-white/70 pt-1">
-              <span className="font-semibold text-white/95 uppercase tracking-wider">
+            <div className="flex flex-col space-y-1 text-base text-white/85">
+              <span className="font-extrabold uppercase tracking-wider text-white">
                 Zone d&apos;intervention :
               </span>
-              <span>{COMPANY_INFO.address.label}</span>
+              <span className="font-semibold">{COMPANY_INFO.address.label}</span>
             </div>
 
-            {/* Réseaux sociaux en icônes (taille tactile optimale 48x48px pour 100% SEO & A11y) */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-4 pt-2">
               {COMPANY_INFO.socialLinks.facebook && (
                 <a
                   href={COMPANY_INFO.socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Page Facebook officielle PROJEKTA"
-                  className="h-12 w-12 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/80 hover:text-white hover:border-secondary hover:bg-secondary/20 transition-all duration-200 active:scale-95 shrink-0"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-white/25 bg-white/5 text-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:shadow-[0_16px_32px_-12px_rgba(61,116,172,0.8)] active:translate-y-0 active:scale-95"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
                     <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
                   </svg>
                 </a>
@@ -65,131 +98,157 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discussion WhatsApp officielle PROJEKTA"
-                className="h-12 w-12 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/80 hover:text-white hover:border-primary hover:bg-primary/20 transition-all duration-200 active:scale-95 shrink-0"
+                className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#5EE089]/60 bg-white/5 text-[#5EE089] transition-all duration-300 hover:-translate-y-1 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_16px_32px_-12px_rgba(94,224,137,0.8)] active:translate-y-0 active:scale-95"
               >
-                <MessageCircle strokeWidth={1.5} className="h-5 w-5 text-primary" />
+                <MessageCircle
+                  strokeWidth={2.25}
+                  className="h-6 w-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                />
               </a>
             </div>
           </div>
 
-          {/* Colonne 2 : Navigation Rapide (span 2 cols) */}
-          <div className="lg:col-span-2 flex flex-col space-y-4">
-            <h3 className="tagline-label text-white tracking-widest text-xs font-semibold uppercase">
+          <div className="flex flex-col space-y-5 lg:col-span-2">
+            <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
+              />
               Navigation
             </h3>
-            <ul className="flex flex-col space-y-0.5 text-sm text-white/90">
-              <li>
-                <Link href="/" className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200">
-                  Accueil
-                </Link>
-              </li>
-              <li>
-                <Link href="/a-propos" className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200">
-                  À propos
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200">
-                  Nos Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/realisations" className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200">
-                  Réalisations
-                </Link>
-              </li>
-              <li>
-                <Link href="/formations" className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200">
-                  Formations
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Colonne 3 : Pôles d'expertise (span 3 cols) */}
-          <div className="lg:col-span-3 flex flex-col space-y-4">
-            <h3 className="tagline-label text-white tracking-widest text-xs font-semibold uppercase">
-              Nos 5 Expertises
-            </h3>
-            <ul className="flex flex-col space-y-0.5 text-sm text-white/90">
-              {SERVICES_DATA.slice(0, 5).map((service) => (
-                <li key={service.id}>
+            <ul className="flex flex-col text-[17px] font-bold text-white/90">
+              {[
+                { href: "/", label: "Accueil" },
+                { href: "/a-propos", label: "À propos" },
+                { href: "/services", label: "Nos Services" },
+                { href: "/realisations", label: "Réalisations" },
+                { href: "/formations", label: "Formations" },
+                { href: "/contact", label: "Contact" },
+              ].map((item) => (
+                <li key={item.href}>
                   <Link
-                    href={`/services#${service.id}`}
-                    className="py-2.5 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200 line-clamp-1"
+                    href={item.href}
+                    className="footer-link group flex min-h-[48px] items-center gap-2 px-1 py-2 transition-colors duration-200 hover:text-white"
                   >
-                    {service.number}. {service.title}
+                    <span>{item.label}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      strokeWidth={2.5}
+                      className="h-5 w-5 -translate-x-1 text-[#5EE089] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                    />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Colonne 4 : Coordonnées & Devis direct (span 3 cols) */}
-          <div className="lg:col-span-3 flex flex-col space-y-4">
-            <h3 className="tagline-label text-white tracking-widest text-xs font-semibold uppercase">
+          <div className="flex flex-col space-y-5 lg:col-span-3">
+            <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
+              />
+              Nos 5 Expertises
+            </h3>
+            <ul className="flex flex-col text-[17px] font-bold text-white/90">
+              {SERVICES_DATA.slice(0, 5).map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services#${service.id}`}
+                    className="footer-link group flex min-h-[48px] items-center gap-3 px-1 py-2 transition-colors duration-200 hover:text-white"
+                  >
+                    <span className="text-base font-extrabold text-[#5EE089]">
+                      {service.number}
+                    </span>
+                    <span>{service.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-col space-y-5 lg:col-span-3">
+            <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
+              />
               Contact Direct
             </h3>
-            <ul className="flex flex-col space-y-1 text-sm text-white/90">
-              <li className="flex items-start gap-2.5 py-1">
-                <MapPin strokeWidth={1.5} className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}</span>
+            <ul className="flex flex-col space-y-2 text-[17px] font-bold text-white/90">
+              <li className="flex items-center gap-3 py-1">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <MapPin strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
+                </span>
+                <span>
+                  {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
+                </span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone strokeWidth={1.5} className="h-4 w-4 text-primary shrink-0" />
+              <li className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <Phone strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
+                </span>
                 <a
                   href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-                  className="py-2 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200"
+                  className="footer-link flex min-h-[48px] items-center px-1 py-2 transition-colors duration-200 hover:text-white"
                 >
                   {COMPANY_INFO.phone}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Mail strokeWidth={1.5} className="h-4 w-4 text-primary shrink-0" />
+              <li className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <Mail strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
+                </span>
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="py-2 px-1 min-h-[44px] flex items-center hover:text-white transition-colors duration-200 break-all"
+                  className="footer-link flex min-h-[48px] items-center break-all px-1 py-2 transition-colors duration-200 hover:text-white"
                 >
                   {COMPANY_INFO.email}
                 </a>
               </li>
             </ul>
 
-            <div className="pt-2">
+            <div className="pt-3">
               <Link
                 href="/devis"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-primary border border-white/15 hover:border-primary px-6 py-3 min-h-[48px] rounded-full transition-all duration-200 active:scale-[0.98] group"
+                className="hero-cta-primary group inline-flex min-h-[60px] w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-8 py-4 text-[17px] font-extrabold text-[#0E281C] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_32px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
               >
                 <span>Demander un devis</span>
-                <ArrowUpRight strokeWidth={1.5} className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                <ArrowUpRight
+                  strokeWidth={2.5}
+                  className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Ligne inférieure de Copyright et Mentions légales avec zones tactiles optimales (min-h 48px) */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
-          <p>© {currentYear} PROJEKTA. Tous droits réservés.</p>
-          <div className="flex items-center gap-4 sm:gap-6">
+        <div className="flex flex-col items-center justify-between gap-3 pt-8 text-[15px] font-semibold text-white/85 sm:flex-row">
+          <p className="font-bold text-white">
+            © {currentYear} PROJEKTA. Tous droits réservés.
+          </p>
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link
               href="/mentions-legales"
-              className="py-3 px-3 min-h-[48px] inline-flex items-center hover:text-white transition-colors duration-200"
+              className="footer-link inline-flex min-h-[48px] items-center px-3 py-3 transition-colors duration-200 hover:text-white"
             >
               Mentions légales
             </Link>
             <Link
               href="/politique-de-confidentialite"
-              className="py-3 px-3 min-h-[48px] inline-flex items-center hover:text-white transition-colors duration-200"
+              className="footer-link inline-flex min-h-[48px] items-center px-3 py-3 transition-colors duration-200 hover:text-white"
             >
               Politique de confidentialité
             </Link>
           </div>
         </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="footer-wordmark pointer-events-none relative z-0 mt-4 select-none text-center font-heading text-[clamp(3.8rem,13.5vw,11.5rem)] font-extrabold leading-[0.82] tracking-tight text-white/[0.07]"
+      >
+        PROJEKTA
       </div>
     </footer>
   );

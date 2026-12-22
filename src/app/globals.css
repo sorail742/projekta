@@ -543,6 +543,78 @@
   }
 }
 
+/* Cycle 35 (design, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : le pied de page
+   devient la signature de fermeture du site. Le slogan se révèle
+   ligne par ligne sous masque quand il entre à l'écran, les liens
+   des colonnes dessinent un soulignement vert → bleu au survol, et
+   le nom PROJEKTA géant en filigrane monte en douceur. Amélioration
+   progressive : sans animation-timeline, tout est simplement visible
+   (état de repos VISIBLE) ; transform/opacity uniquement, le bloc
+   reduced-motion ci-dessous coupe tout. */
+.footer-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.footer-line {
+  display: block;
+}
+
+.footer-link {
+  position: relative;
+}
+
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.35rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4fa764, #3d74ac);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .footer-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes footer-line-rise {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes footer-wordmark-rise {
+  from { opacity: 0; transform: translateY(38%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .footer-line {
+    animation: footer-line-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 10% entry 70%;
+  }
+
+  .footer-line-2 {
+    animation-range: entry 20% entry 80%;
+  }
+
+  .footer-wordmark {
+    animation: footer-wordmark-rise linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -575,7 +647,8 @@
     display: none;
   }
 
-  .hero-line-mask {
+  .hero-line-mask,
+  .footer-line-mask {
     overflow: visible;
   }
 }
