@@ -392,6 +392,18 @@
   }
 }
 
+/* Cycle 25 : les grandes photos téléchargées se dévoilent en douceur
+   (fondu + léger recul d'échelle, transform/opacity uniquement).
+   Le bloc prefers-reduced-motion ci-dessous coupe tout. */
+@keyframes photo-reveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.photo-reveal {
+  animation: photo-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
