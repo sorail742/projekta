@@ -543,6 +543,153 @@
   }
 }
 
+/* Cycle 35 (design, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : le pied de page
+   devient la signature de fermeture du site. Le slogan se révèle
+   ligne par ligne sous masque quand il entre à l'écran, les liens
+   des colonnes dessinent un soulignement vert → bleu au survol, et
+   le nom PROJEKTA géant en filigrane monte en douceur. Amélioration
+   progressive : sans animation-timeline, tout est simplement visible
+   (état de repos VISIBLE) ; transform/opacity uniquement, le bloc
+   reduced-motion ci-dessous coupe tout. */
+.footer-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.footer-line {
+  display: block;
+}
+
+.footer-link {
+  position: relative;
+}
+
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.35rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4fa764, #3d74ac);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .footer-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes footer-line-rise {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes footer-wordmark-rise {
+  from { opacity: 0; transform: translateY(38%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .footer-line {
+    animation: footer-line-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 10% entry 70%;
+  }
+
+  .footer-line-2 {
+    animation-range: entry 20% entry 80%;
+  }
+
+  .footer-wordmark {
+    animation: footer-wordmark-rise linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+
+/* Cycle 36 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées) : navigation vivante. La pilule du lien
+   se remplit en douceur au survol/focus, le bouton devis reçoit un
+   balayage lumineux, et les liens du menu mobile montent en cascade
+   à l'ouverture. Transform/opacity uniquement, état de repos
+   visible, le bloc reduced-motion ci-dessous coupe tout. */
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-link-dark::before {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-link-light::before {
+  background: rgba(79, 167, 100, 0.16);
+}
+
+@media (hover: hover) {
+  .nav-link:hover::before,
+  .nav-link:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .nav-cta:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes mobile-nav-link-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-nav-sheet[open] .mobile-nav-link {
+  animation: mobile-nav-link-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -575,7 +722,8 @@
     display: none;
   }
 
-  .hero-line-mask {
+  .hero-line-mask,
+  .footer-line-mask {
     overflow: visible;
   }
 }
