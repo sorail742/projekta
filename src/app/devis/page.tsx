@@ -1,66 +1,133 @@
+import Image from "next/image";
+import Link from "next/link";
 import { DevisForm } from "@/components/devis/DevisForm";
 import { ContactFallbackLinks } from "@/components/contact/ContactFallbackLinks";
 import { Badge } from "@/components/common/Badge";
-import { Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 import { RESPONSE_TIME_TEXT } from "@/data/company";
 
+const ATOUTS = [
+  {
+    icon: Clock,
+    title: "Délai de réponse",
+    text: RESPONSE_TIME_TEXT,
+    iconClassName: "text-primary",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Gratuit & Sans engagement",
+    text: "Étude confidentielle de votre projet",
+    iconClassName: "text-secondary",
+  },
+  {
+    icon: Sparkles,
+    title: "Solutions sur mesure",
+    text: "Parfaitement dimensionnées",
+    iconClassName: "text-primary",
+  },
+];
+
 export default function DevisPage() {
   return (
-    <div className="pt-36 pb-24 md:pt-44 md:pb-32">
-      {/* En-tête */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
-        <ScrollReveal>
-          <div className="max-w-3xl">
-            <Badge variant="primary" className="mb-4">
-              Estimation Personnalisée Gratuite
-            </Badge>
-            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-light text-ink tracking-tight leading-tight">
-              Configurez votre projet et recevez votre{" "}
-              <span className="font-semibold text-ink">devis sur mesure.</span>
-            </h1>
-            <p className="mt-5 text-lg text-ink-muted leading-relaxed font-normal">
-              Prenez 2 minutes pour nous décrire vos besoins. Notre équipe analysera vos exigences et vous transmettra une proposition adaptée. {RESPONSE_TIME_TEXT}
-            </p>
+    <div className="pb-24 pt-36 md:pb-32 md:pt-44">
+      {/* Cycle 27 (design) — Devis en couverture éditoriale, références de
+          Sory du 22 décembre au soir (écritures et boutons qui ressortent,
+          bonnes images téléchargées). Avant : titre léger, aucune image,
+          atouts en 11-12 px. Après : titre énorme et gras à gauche, grande
+          photo de cadrage à droite, deux boutons très visibles, atouts
+          lisibles. Photo d'illustration libre de droits (CC0), pas une
+          photo d'équipe PROJEKTA. */}
+      <header className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        <ScrollReveal className="lg:col-span-6">
+          <Badge variant="primary" className="mb-6">
+            Estimation Personnalisée Gratuite
+          </Badge>
+          <h1 className="text-[clamp(2.9rem,6vw,5.2rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+            <span className="block">Configurez votre</span>
+            <span className="block">projet, recevez votre</span>
+            <span className="block">devis sur mesure.</span>
+          </h1>
+          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-muted sm:text-xl">
+            Prenez 2 minutes pour nous décrire vos besoins. Notre équipe
+            analysera vos exigences et vous transmettra une proposition
+            adaptée. {RESPONSE_TIME_TEXT}
+          </p>
+          <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+            <a
+              href="#formulaire-devis"
+              className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 text-base font-bold text-white transition duration-200 hover:bg-primary-hover active:scale-[0.98]"
+            >
+              <span>Commencer ma demande</span>
+              <ArrowDown
+                aria-hidden="true"
+                className="h-5 w-5 transition-transform duration-200 group-hover:translate-y-0.5"
+              />
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border-2 border-ink/15 px-8 py-4 text-base font-bold text-ink transition duration-200 hover:border-ink/50 active:scale-[0.98]"
+            >
+              Nous contacter directement
+            </Link>
           </div>
         </ScrollReveal>
 
-        {/* Atouts clés */}
-        <StaggerGrid className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-ink/10">
-          <StaggerCard>
-            <div className="flex items-center gap-3.5 p-5 rounded-3xl bg-surface-muted border border-ink/[0.06] shadow-soft hover:shadow-card hover:-translate-y-[2px] transition-all duration-300">
-              <Clock className="h-5 w-5 text-primary shrink-0" />
-              <div>
-                <p className="text-xs font-semibold text-ink">Délai de réponse</p>
-                <p className="text-[11px] text-ink-muted font-normal">{RESPONSE_TIME_TEXT}</p>
-              </div>
+        <ScrollReveal delay={0.1} className="lg:col-span-6">
+          <figure className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute -right-3 -top-3 h-full w-full rounded-panel border border-primary/40 sm:-right-5 sm:-top-5"
+            />
+            <div className="photo-reveal relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-ink/10 sm:aspect-[16/10] lg:aspect-[4/3]">
+              <Image
+                src="/images/devis-cadrage.svg"
+                alt="Personne prenant des notes dans un carnet à côté d'un ordinateur portable, pendant le cadrage d'un projet"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-base font-bold text-white sm:p-7 sm:text-lg">
+                <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
+                Le cadrage de votre projet, avant l&apos;estimation
+              </figcaption>
             </div>
-          </StaggerCard>
+            <p className="mt-5 text-right text-xs text-ink-light">
+              Illustration libre de droits (CC0) — pas une photo d&apos;équipe PROJEKTA
+            </p>
+          </figure>
+        </ScrollReveal>
+      </header>
 
-          <StaggerCard>
-            <div className="flex items-center gap-3.5 p-5 rounded-3xl bg-surface-muted border border-ink/[0.06] shadow-soft hover:shadow-card hover:-translate-y-[2px] transition-all duration-300">
-              <ShieldCheck className="h-5 w-5 text-secondary shrink-0" />
-              <div>
-                <p className="text-xs font-semibold text-ink">Gratuit & Sans engagement</p>
-                <p className="text-[11px] text-ink-muted font-normal">Étude confidentielle de votre projet</p>
+      {/* Atouts clés, à la même échelle lisible que le reste de la page */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <StaggerGrid className="mt-14 grid grid-cols-1 gap-4 border-t border-ink/10 pt-10 sm:grid-cols-3">
+          {ATOUTS.map((atout) => (
+            <StaggerCard key={atout.title}>
+              <div className="flex h-full items-center gap-4 rounded-3xl border border-ink/[0.06] bg-surface-muted p-6 shadow-soft transition-all duration-300 hover:-translate-y-[2px] hover:shadow-card">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-soft">
+                  <atout.icon aria-hidden="true" className={`h-6 w-6 ${atout.iconClassName}`} />
+                </span>
+                <div>
+                  <p className="text-base font-bold text-ink sm:text-lg">{atout.title}</p>
+                  <p className="mt-0.5 text-[15px] leading-snug text-ink-muted">{atout.text}</p>
+                </div>
               </div>
-            </div>
-          </StaggerCard>
-
-          <StaggerCard>
-            <div className="flex items-center gap-3.5 p-5 rounded-3xl bg-surface-muted border border-ink/[0.06] shadow-soft hover:shadow-card hover:-translate-y-[2px] transition-all duration-300">
-              <Sparkles className="h-5 w-5 text-primary shrink-0" />
-              <div>
-                <p className="text-xs font-semibold text-ink">Solutions sur mesure</p>
-                <p className="text-[11px] text-ink-muted font-normal">Parfaitement dimensionnées</p>
-              </div>
-            </div>
-          </StaggerCard>
+            </StaggerCard>
+          ))}
         </StaggerGrid>
       </div>
 
       {/* Conteneur principal du formulaire */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        id="formulaire-devis"
+        className="mx-auto mt-14 max-w-5xl scroll-mt-32 px-4 sm:px-6 lg:px-8"
+      >
         <ScrollReveal delay={0.15}>
           <DevisForm />
         </ScrollReveal>
