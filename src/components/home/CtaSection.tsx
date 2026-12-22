@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Mail } from "lucide-react";
 import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { MaskedTitle } from "@/components/common/SectionHeader";
 
 export function CtaSection() {
   return (
@@ -86,13 +87,14 @@ export function CtaSection() {
           </div>
 
           {/* Titre blanc avec la police de titres du site */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-white max-w-3xl mx-auto leading-[1.12]">
-            Vous avez un projet en tête ?{" "}
-            <span className="font-semibold text-accent-gradient">Parlons-en !</span>
-          </h2>
+          <MaskedTitle
+            text="Vous avez un projet en tête ? Parlons-en !"
+            accentWords={["Parlons-en", "!"]}
+            className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-[1.05]"
+          />
 
           {/* Sous-texte blanc doux */}
-          <p className="mt-5 text-base sm:text-lg text-white/70 max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="mt-6 text-lg sm:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed font-medium">
             Que vous ayez besoin d&apos;un nouveau site web, d&apos;une refonte graphique, d&apos;une stratégie digitale ou d&apos;une formation pratique, l&apos;équipe PROJEKTA est à votre écoute pour concrétiser vos ambitions.
           </p>
 
@@ -101,7 +103,7 @@ export function CtaSection() {
             {/* Bouton Principal : Vert vif officiel avec texte sombre -> Contraste 10:1 certifié */}
             <Link
               href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-xs font-bold uppercase tracking-wider text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full transition-all duration-250 active:scale-[0.98] shadow-soft hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] min-h-[48px] group"
+              className="hero-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full transition-all duration-250 active:scale-[0.98] shadow-soft hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] min-h-14 group"
             >
               <Mail strokeWidth={2} className="h-4 w-4" />
               <span>Nous contacter</span>
@@ -111,7 +113,7 @@ export function CtaSection() {
             {/* Bouton Secondaire Contour Fin */}
             <Link
               href="/devis"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-wider text-white bg-transparent hover:bg-white/10 border border-white/20 hover:border-white/40 rounded-full transition-all duration-250 active:scale-[0.98] min-h-[48px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-4 text-base font-bold text-white bg-transparent hover:bg-white/10 border-2 border-white/40 hover:border-white/70 rounded-full transition-all duration-250 active:scale-[0.98] min-h-14"
             >
               <span>Demander un devis gratuit</span>
             </Link>
@@ -121,14 +123,14 @@ export function CtaSection() {
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-medium text-white/90 hover:text-white transition-colors duration-250 active:scale-[0.98] min-h-[48px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-bold text-white/90 hover:text-white transition-colors duration-250 active:scale-[0.98] min-h-14"
             >
               <MessageCircle strokeWidth={1.5} className="h-4 w-4 text-[#5EE089]" />
               <span>Échanger sur WhatsApp</span>
             </a>
           </div>
 
-          <p className="mt-8 text-xs text-white/40 font-normal">
+          <p className="mt-8 text-sm text-white/60 font-medium">
             {RESPONSE_TIME_TEXT} • Étude confidentielle sans engagement
           </p>
         </ScrollReveal>

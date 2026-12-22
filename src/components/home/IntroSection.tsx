@@ -6,6 +6,7 @@ import {
   StaggerCard,
   StaggerGrid,
 } from "@/components/common/ScrollReveal";
+import { MaskedTitle } from "@/components/common/SectionHeader";
 
 const COMMITMENTS = [
   {
@@ -40,17 +41,18 @@ export function IntroSection() {
             </span>
           </div>
 
-          <h2 className="text-3xl font-light leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            L&apos;allié stratégique de votre réussite à l&apos;ère du{" "}
-            <span className="font-semibold text-accent-gradient">numérique</span>
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
+          <MaskedTitle
+            text="L'allié stratégique de votre réussite à l'ère du numérique"
+            accentWords={["numérique"]}
+            className="text-[2rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
+          />
+          <p className="mt-6 text-lg font-medium leading-relaxed text-ink-muted sm:text-xl">
             {COMPANY_INFO.fullBio}
           </p>
 
           <Link
             href="/a-propos"
-            className="mt-5 inline-flex min-h-11 items-center gap-2 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:text-primary"
+            className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 border-ink/15 px-6 py-3 text-sm font-bold text-ink transition-all duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
           >
             <span>En savoir plus sur notre histoire et notre vision</span>
             <ArrowRight className="h-4 w-4" />
@@ -73,8 +75,8 @@ export function IntroSection() {
                 <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-ink">{title}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-ink-muted">
+                <span className="block text-base font-bold text-ink">{title}</span>
+                <span className="mt-1.5 block text-base leading-relaxed text-ink-muted">
                   {description}
                 </span>
               </span>
