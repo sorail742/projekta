@@ -69,7 +69,7 @@ export function ServicesOverview() {
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-1 select-none text-[8rem] font-extrabold leading-none tracking-tight text-white/[0.10] transition-transform duration-500 group-hover:-translate-y-1 sm:text-[10rem]"
+                className="pointer-events-none absolute right-4 top-1 select-none bg-gradient-to-br from-[#5EE089] to-secondary bg-clip-text text-[8rem] font-extrabold leading-none tracking-tight text-transparent transition-transform duration-500 group-hover:-translate-y-1 sm:text-[10rem]"
               >
                 {featured.number}
               </span>

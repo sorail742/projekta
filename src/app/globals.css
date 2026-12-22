@@ -283,6 +283,26 @@
   animation: hero-mosaic-badge-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
+/* Cycle 38 : carte reponse du hero (references Active Theory,
+   Lusion, Rive adaptees). Elle monte apres la mosaique, puis
+   l'anneau autour de l'horloge pulse doucement comme une
+   micro-interaction Rive. Fill backwards : l'etat de repos reste
+   visible et le survol reprend la main apres l'entree.
+   Transform/opacity uniquement ; reduced-motion coupe tout. */
+.hero-response-card {
+  animation: hero-mosaic-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.8s backwards;
+}
+
+@keyframes hero-response-pulse {
+  0% { opacity: 0.45; transform: scale(1); }
+  70% { opacity: 0; transform: scale(1.45); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+.hero-response-pulse {
+  animation: hero-response-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+}
+
 /* Cycle 20 : bandeau defilant des 5 domaines sous le hero.
    Defilement lent et continu (transform uniquement), boucle sans
    couture grace a la copie decorative ; fondu sur les bords,

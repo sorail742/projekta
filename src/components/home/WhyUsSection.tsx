@@ -37,7 +37,7 @@ export function WhyUsSection() {
         <ScrollReveal>
           <SectionHeader
             badge="Notre engagement"
-            title="Pourquoi choisir PROJEKTA pour vos projets numériques ?"
+            title="Pourquoi choisir PROJEKTA pour vos projets numériques ?"
             subtitle="Nous combinons rigueur technique, sensibilité artistique et accompagnement de proximité pour transformer vos ambitions en réussites concrètes."
             align="center"
           />
@@ -83,7 +83,7 @@ export function WhyUsSection() {
                   <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <Layers strokeWidth={2} className="h-7 w-7" />
                   </div>
-                  <span aria-hidden="true" className="text-6xl sm:text-7xl font-extrabold text-primary-700/25 tracking-tighter select-none">
+                  <span aria-hidden="true" className="text-6xl sm:text-7xl font-extrabold text-primary-700 tracking-tighter select-none">
                     01
                   </span>
                 </div>
@@ -122,7 +122,7 @@ export function WhyUsSection() {
                   <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <HeartHandshake strokeWidth={2} className="h-7 w-7" />
                   </div>
-                  <span aria-hidden="true" className="text-6xl sm:text-7xl font-extrabold text-secondary-700/25 tracking-tighter select-none">
+                  <span aria-hidden="true" className="text-6xl sm:text-7xl font-extrabold text-secondary-700 tracking-tighter select-none">
                     02
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export function WhyUsSection() {
                   <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <Sparkles strokeWidth={2} className="h-7 w-7" />
                   </div>
-                  <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-primary-700/25 tracking-tighter select-none">
+                  <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-primary-700 tracking-tighter select-none">
                     03
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export function WhyUsSection() {
                   <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <TrendingUp strokeWidth={2} className="h-7 w-7" />
                   </div>
-                  <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-secondary-700/25 tracking-tighter select-none">
+                  <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-secondary-700 tracking-tighter select-none">
                     04
                   </span>
                 </div>
@@ -215,7 +215,7 @@ export function WhyUsSection() {
                   <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <Headphones strokeWidth={2} className="h-7 w-7" />
                   </div>
-                  <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-primary-700/25 tracking-tighter select-none">
+                  <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-primary-700 tracking-tighter select-none">
                     05
                   </span>
                 </div>
