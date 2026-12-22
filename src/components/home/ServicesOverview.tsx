@@ -18,8 +18,8 @@ export function ServicesOverview() {
           />
           <figure className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-7">
             <Image
-              src="/dev_web_et_mobile.webp"
-              alt="Développeur travaillant sur un ordinateur portable et un grand écran, avec une tablette et un téléphone posés sur le bureau"
+              src="/developpement-digital-defis.jpg"
+              alt="Personne travaillant sur un ordinateur portable, entourée d'icônes de commerce et de services en ligne"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover"
@@ -30,7 +30,7 @@ export function ServicesOverview() {
             />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
               <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
-              Développement web et mobile
+              Présence numérique et services en ligne
             </figcaption>
           </figure>
         </div>
