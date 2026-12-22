@@ -1,6 +1,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/home/HeroSection";
+import { DomainMarquee } from "@/components/home/DomainMarquee";
 
 // Optimisation Lighthouse : Chargement différé des sections en dessous du pli initial
 // Réduit drastiquement le TBT (Total Blocking Time) et le First Load JS sur mobile
@@ -27,6 +28,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <DomainMarquee />
       <IntroSection />
       <ServicesOverview />
       <WhyUsSection />

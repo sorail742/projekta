@@ -283,6 +283,36 @@
   animation: hero-mosaic-badge-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
+/* Cycle 20 : bandeau defilant des 5 domaines sous le hero.
+   Defilement lent et continu (transform uniquement), boucle sans
+   couture grace a la copie decorative ; fondu sur les bords,
+   pause au survol et au focus clavier pour laisser le temps de
+   lire et de cliquer. */
+@keyframes domain-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.domain-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+
+.domain-marquee-track {
+  animation: domain-marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.domain-marquee:hover .domain-marquee-track,
+.domain-marquee:focus-within .domain-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -294,5 +324,24 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
     transform: none !important;
+  }
+
+  /* Bandeau des domaines : liste statique repliee, sans la copie
+     decorative, pour que les 5 domaines restent lisibles. */
+  .domain-marquee {
+    mask-image: none;
+  }
+
+  .domain-marquee-track {
+    width: auto;
+  }
+
+  .domain-marquee-copy {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .domain-marquee-copy-duplicate {
+    display: none;
   }
 }
