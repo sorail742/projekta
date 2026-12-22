@@ -18,6 +18,15 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+/**
+ * Cycle 36 (animation, références de Sory : Active Theory, Lusion,
+ * Rive — logiques adaptées, aucun design copié) : la navigation
+ * devient vivante et lisible d'un coup d'œil. Logo agrandi, liens
+ * 15 px très gras avec pilule qui se remplit au survol et indicateur
+ * actif vert → bleu qui glisse en ressort, bouton devis vert vif
+ * 52 px avec balayage lumineux, menu mobile en très grandes
+ * écritures qui montent en cascade. Textes et liens inchangés.
+ */
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -70,7 +79,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo officiel horizontal PROJEKTA (déclinaison blanche sur fond sombre, standard sinon) */}
-          <Logo variant={isDarkHero ? "white" : "default"} size="md" priority />
+          <Logo variant={isDarkHero ? "white" : "default"} size="lg" priority />
 
           {/* Navigation Desktop épurée avec trait animé sous le lien actif */}
           <nav aria-label="Navigation principale" className="hidden xl:flex items-center space-x-0">
@@ -86,23 +95,25 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "relative px-2.5 py-2 text-xs tracking-wide transition-colors duration-250",
+                    "nav-link group relative inline-flex min-h-12 items-center rounded-full px-3.5 py-2.5 text-[15px] font-bold tracking-tight transition-colors duration-250",
+                    isDarkHero ? "nav-link-dark" : "nav-link-light",
                     isDarkHero
                       ? isActive
-                        ? "text-white font-semibold"
-                        : "text-white/80 hover:text-white font-medium"
+                        ? "text-white"
+                        : "text-white/85 hover:text-white"
                       : isActive
-                      ? "text-ink font-semibold"
-                      : "text-ink-muted hover:text-ink font-medium"
+                      ? "text-ink"
+                      : "text-ink/70 hover:text-ink"
                   )}
                 >
-                  <span className="relative z-10">{link.label}</span>
+                  <span className="relative z-10 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5">
+                    {link.label}
+                  </span>
                   {isActive && (
                     <motion.span
                       layoutId={shouldReduceMotion ? undefined : "activeNavIndicator"}
                       className={cn(
-                        "absolute bottom-0 left-3 right-3 h-[2px] rounded-full z-0",
-                        isDarkHero ? "bg-[#5EE089]" : "bg-primary"
+                        "absolute bottom-1 left-4 right-4 z-0 h-[3px] rounded-full bg-gradient-to-r from-[#5EE089] to-[#7AB4E8]"
                       )}
                       transition={
                         shouldReduceMotion
@@ -123,28 +134,34 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors duration-250 border rounded-full active:scale-[0.98]",
+                "group hidden min-h-[52px] items-center gap-2 rounded-full border-2 px-5 text-sm font-extrabold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] 2xl:inline-flex",
                 isDarkHero
-                  ? "text-white/90 bg-white/10 border-white/20 hover:bg-white/20 hover:border-white/40"
-                  : "text-ink-muted hover:text-primary border-ink/10 hover:border-primary/40 bg-surface-muted"
+                  ? "border-white/35 bg-white/10 text-white hover:border-white hover:bg-white/20"
+                  : "border-ink/15 bg-white text-ink hover:border-primary hover:text-primary-700"
               )}
               title="Discuter directement sur WhatsApp"
             >
-              <MessageCircle className={cn("h-3.5 w-3.5", isDarkHero ? "text-[#5EE089]" : "text-primary")} />
+              <MessageCircle
+                strokeWidth={2.4}
+                className={cn(
+                  "h-5 w-5 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-125",
+                  isDarkHero ? "text-[#5EE089]" : "text-primary"
+                )}
+              />
               <span>WhatsApp</span>
             </a>
 
             <Link
               href="/devis"
               className={cn(
-                "inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold tracking-wider uppercase rounded-full shadow-soft transition-all duration-250 active:scale-[0.98] group",
-                isDarkHero
-                  ? "text-[#143E2C] bg-white hover:bg-[#F0FAF4] shadow-[0_0_20px_rgba(255,255,255,0.3)]"
-                  : "text-white bg-ink hover:bg-primary"
+                "nav-cta group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#5EE089] px-7 text-[15px] font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_16px_40px_rgba(94,224,137,0.5)] active:translate-y-0 active:scale-[0.97]"
               )}
             >
               <span>Demander un devis</span>
-              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform duration-250" />
+              <ArrowRight
+                strokeWidth={2.6}
+                className="h-5 w-5 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1.5"
+              />
             </Link>
           </div>
 
@@ -153,10 +170,7 @@ export function Navbar() {
             <Link
               href="/devis"
               className={cn(
-                "inline-flex items-center justify-center min-h-[48px] min-w-[64px] px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full active:scale-[0.98] transition-transform duration-250",
-                isDarkHero
-                  ? "text-[#143E2C] bg-white font-bold"
-                  : "text-white bg-ink"
+                "nav-cta inline-flex min-h-[52px] min-w-[76px] items-center justify-center rounded-full bg-[#5EE089] px-5 text-sm font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.4)] transition duration-300 active:scale-[0.97]"
               )}
             >
               Devis
@@ -165,19 +179,19 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={cn(
-                "p-3 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-lg transition-colors duration-250 active:scale-[0.95]",
+                "flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full border-2 p-3 transition duration-300 active:scale-[0.94]",
                 isDarkHero
-                  ? "text-white hover:bg-white/10"
-                  : "text-ink hover:bg-surface-muted"
+                  ? "border-white/35 text-white hover:bg-white/10"
+                  : "border-ink/15 text-ink hover:bg-surface-muted"
               )}
               aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-sheet"
             >
               {mobileMenuOpen ? (
-                <X aria-hidden="true" className={cn("h-5 w-5", isDarkHero ? "text-white" : "text-ink")} />
+                <X aria-hidden="true" className={cn("h-6 w-6", isDarkHero ? "text-white" : "text-ink")} />
               ) : (
-                <Menu aria-hidden="true" className={cn("h-5 w-5", isDarkHero ? "text-white" : "text-ink")} />
+                <Menu aria-hidden="true" className={cn("h-6 w-6", isDarkHero ? "text-white" : "text-ink")} />
               )}
             </button>
           </div>
@@ -208,23 +222,23 @@ export function Navbar() {
       >
         <div className="flex h-full flex-col overflow-y-auto bg-white px-5 pb-8 pt-4">
           <div className="mb-5 flex items-center justify-between border-b border-ink/10 pb-4">
-            <Logo variant="default" size="sm" />
+            <Logo variant="default" size="lg" />
             <h2 id="mobile-navigation-title" className="sr-only">
               Menu de navigation
             </h2>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-12 min-w-12 items-center justify-center rounded-xl text-ink transition-colors hover:bg-surface-muted"
+              className="flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full border-2 border-ink/15 text-ink transition duration-300 hover:bg-surface-muted active:scale-[0.94]"
               aria-label="Fermer le menu de navigation"
               autoFocus
             >
-              <X aria-hidden="true" className="h-5 w-5" />
+              <X aria-hidden="true" className="h-6 w-6" />
             </button>
           </div>
 
-          <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => {
+          <nav aria-label="Navigation mobile" className="flex flex-col gap-2">
+            {NAV_LINKS.map((link, index) => {
               const isActive =
                 link.href === "/"
                   ? pathname === "/"
@@ -235,17 +249,32 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
+                  style={{ animationDelay: `${index * 60}ms` }}
                   className={cn(
-                    "flex min-h-12 items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors",
+                    "mobile-nav-link group flex min-h-16 items-center gap-4 rounded-2xl px-5 py-3 text-[28px] font-extrabold leading-none tracking-tight transition-colors",
                     isActive
-                      ? "text-primary bg-primary-50 font-semibold"
+                      ? "bg-[#07151C] text-white"
                       : "text-ink hover:bg-surface-muted"
                   )}
                 >
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "text-sm font-extrabold",
+                      isActive ? "text-[#5EE089]" : "text-primary"
+                    )}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1">{link.label}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={2.6}
+                    className={cn(
+                      "h-6 w-6 shrink-0 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1.5",
+                      isActive ? "text-[#5EE089]" : "text-ink/30"
+                    )}
+                  />
                 </Link>
               );
             })}
@@ -256,18 +285,26 @@ export function Navbar() {
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink/10 bg-surface-muted py-2.5 text-xs font-medium text-ink transition-colors hover:border-primary/40"
+              className="group flex min-h-14 items-center justify-center gap-2.5 rounded-full border-2 border-ink/15 bg-white px-6 text-base font-extrabold text-ink transition duration-300 hover:border-primary active:scale-[0.98]"
             >
-              <MessageCircle aria-hidden="true" className="h-4 w-4 text-primary" />
+              <MessageCircle
+                aria-hidden="true"
+                strokeWidth={2.4}
+                className="h-5 w-5 text-primary transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-125"
+              />
               <span>Contacter sur WhatsApp</span>
             </a>
 
             <Link
               href="/devis"
-              className="group flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ink py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-soft transition-colors hover:bg-primary"
+              className="nav-cta group flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-6 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.4)] transition duration-300 active:scale-[0.98]"
             >
               <span>Demander un devis personnalisé</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight
+                aria-hidden="true"
+                strokeWidth={2.6}
+                className="h-5 w-5 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1.5"
+              />
             </Link>
           </div>
         </div>
