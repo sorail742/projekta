@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge } from "@/components/common/Badge";
+import { LegalPageShell } from "@/components/legal/LegalPageShell";
 import { COMPANY_INFO } from "@/data/company";
 import { LEGAL_INFO } from "@/data/legal";
 import { getPageMetadata } from "@/lib/page-metadata";
@@ -26,40 +26,39 @@ export default function PolitiqueConfidentialitePage() {
   });
 
   return (
-    <div className="pt-36 pb-24 md:pt-44 md:pb-32">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Badge variant="primary" className="mb-4">
-          Protection des Données
-        </Badge>
-        <h1 className="text-3xl sm:text-4xl font-light text-ink tracking-tight mb-8">
-          Politique de <span className="font-semibold text-ink">Confidentialité</span>
-        </h1>
-
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-ink/[0.08] shadow-card space-y-8 text-sm text-ink-muted leading-relaxed font-normal">
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+    <LegalPageShell
+      badge="Protection des Données"
+      titleLines={["Politique de", "Confidentialité"]}
+      imageSrc="/images/developpement-code.svg"
+      imageAlt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
+      imageCaption="Illustration — développement web et mobile"
+      otherPageHref="/mentions-legales"
+      otherPageLabel="Mentions légales"
+    >
+          <section>
+            <h2>
               1. Responsable du traitement des données
             </h2>
             <p>
-              Les données à caractère personnel recueillies sur le site sont traitées sous la responsabilité de l&apos;entité <strong className="text-ink">PROJEKTA</strong>.
+              Les données à caractère personnel recueillies sur le site sont traitées sous la responsabilité de l&apos;entité <strong>PROJEKTA</strong>.
             </p>
             <ul className="list-disc pl-5 space-y-2">
               {privacyDetails.map(({ label, value }) => (
                 <li key={label}>
-                  <strong className="text-ink">{label} :</strong> {value}
+                  <strong>{label} :</strong> {value}
                 </li>
               ))}
               <li>
-                <strong className="text-ink">Adresse électronique dédiée :</strong>{" "}
-                <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary hover:underline font-medium">
+                <strong>Adresse électronique dédiée :</strong>{" "}
+                <a href={`mailto:${COMPANY_INFO.email}`}>
                   {COMPANY_INFO.email}
                 </a>
               </li>
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               2. Données collectées et modalités de recueil
             </h2>
             <p>
@@ -72,8 +71,8 @@ export default function PolitiqueConfidentialitePage() {
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               3. Finalité et base légale des traitements
             </h2>
             <p>Les données collectées sont strictement destinées aux finalités suivantes :</p>
@@ -83,12 +82,12 @@ export default function PolitiqueConfidentialitePage() {
               <li>Gérer la relation client et le suivi des missions engagées.</li>
             </ul>
             <p>
-              <strong className="text-ink">Principe de non-cession :</strong> PROJEKTA ne commercialise, ne loue, ni ne transfère aucune donnée personnelle à des fins de prospection publicitaire tierce.
+              <strong>Principe de non-cession :</strong> PROJEKTA ne commercialise, ne loue, ni ne transfère aucune donnée personnelle à des fins de prospection publicitaire tierce.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               4. Durée de conservation et sécurité
             </h2>
             <p>
@@ -99,8 +98,8 @@ export default function PolitiqueConfidentialitePage() {
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-ink">
+          <section>
+            <h2>
               5. Droits des utilisateurs et modalités d&apos;exercice
             </h2>
             <p>
@@ -108,7 +107,7 @@ export default function PolitiqueConfidentialitePage() {
             </p>
             <p>
               Pour exercer vos droits ou pour toute question relative au traitement de vos données personnelles, vous pouvez adresser votre demande par courrier électronique à :{" "}
-              <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary hover:underline font-semibold">
+              <a href={`mailto:${COMPANY_INFO.email}`}>
                 {COMPANY_INFO.email}
               </a>
             </p>
@@ -119,8 +118,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             )}
           </section>
-        </div>
-      </div>
-    </div>
+    </LegalPageShell>
   );
 }
