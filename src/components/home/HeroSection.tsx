@@ -10,6 +10,11 @@ import {
 import { COMPANY_INFO } from "@/data/company";
 
 /**
+ * Cycle 33 (design) — légende du visuel principal sur pastille sombre
+ * lisible (le blanc posé sur les zones claires de la photo était
+ * partiellement noyé, constat du contrôle visuel en ligne), baseline,
+ * preuves et légendes agrandies et très grasses. Textes inchangés.
+ *
  * Cycle 17 (design) — hero en composition scindée.
  * Avant : fond photographique flou pleine largeur, moitié droite vide,
  * boutons d'action quasi invisibles pendant l'entrée en cascade.
@@ -32,8 +37,8 @@ export function HeroSection() {
         {/* Colonne texte */}
         <div className="flex max-w-[40rem] flex-col space-y-8 text-left sm:space-y-9 lg:col-span-6">
           <div className="hero-enter hero-enter-1 flex items-center gap-4">
-            <span aria-hidden="true" className="hero-rule h-px w-10 shrink-0 bg-[#5EE089]" />
-            <span className="tagline-label text-[10px] font-semibold uppercase tracking-[0.26em] text-white/85 sm:text-[11px]">
+            <span aria-hidden="true" className="hero-rule h-[3px] w-12 shrink-0 rounded-full bg-[#5EE089]" />
+            <span className="tagline-label text-[13px] font-extrabold uppercase tracking-[0.22em] text-white sm:text-sm">
               INNOVATION · TECHNOLOGY · PROJECTS
             </span>
           </div>
@@ -59,7 +64,7 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="hero-enter hero-enter-2 max-w-[36rem] text-lg font-normal leading-[1.7] text-white/80 sm:text-xl">
+          <p className="hero-enter hero-enter-2 max-w-[36rem] text-lg font-medium leading-[1.7] text-white/90 sm:text-xl">
             {COMPANY_INFO.description}
           </p>
 
@@ -86,17 +91,17 @@ export function HeroSection() {
             </a>
           </div>
 
-          <div className="hero-enter hero-enter-4 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 text-sm font-medium text-white/80 sm:grid-cols-3 sm:gap-0">
+          <div className="hero-enter hero-enter-4 grid grid-cols-1 gap-4 border-t border-white/15 pt-7 text-[15px] font-semibold text-white/95 sm:grid-cols-3 sm:gap-0">
             <div className="flex items-center gap-2.5 sm:pr-5">
-              <CheckCircle2 strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#5EE089]" />
+              <CheckCircle2 strokeWidth={1.8} className="h-5 w-5 shrink-0 text-[#5EE089]" />
               <span>Accompagnement dédié</span>
             </div>
             <div className="flex items-center gap-2.5 sm:border-l sm:border-white/10 sm:px-5">
-              <ShieldCheck strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#7AB4E8]" />
+              <ShieldCheck strokeWidth={1.8} className="h-5 w-5 shrink-0 text-[#7AB4E8]" />
               <span>Technologies modernes</span>
             </div>
             <div className="flex items-center gap-2.5 sm:border-l sm:border-white/10 sm:pl-5">
-              <Sparkles strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#5EE089]" />
+              <Sparkles strokeWidth={1.8} className="h-5 w-5 shrink-0 text-[#5EE089]" />
               <span>Orientation résultats</span>
             </div>
           </div>
@@ -127,15 +132,17 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#07151C]/75 via-transparent to-transparent"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 pb-20 text-base font-bold text-white sm:p-7 sm:pb-24 sm:text-lg">
-                <span aria-hidden="true" className="h-px w-10 shrink-0 bg-[#5EE089]" />
-                Développement web et mobile
+              <figcaption className="absolute inset-x-0 bottom-0 p-5 pb-20 sm:p-7 sm:pb-24">
+                <span className="inline-flex max-w-full items-center gap-3 rounded-full bg-[#07151C]/90 px-5 py-3 text-base font-extrabold text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:text-lg">
+                  <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-[#5EE089]" />
+                  Développement web et mobile
+                </span>
               </figcaption>
             </div>
 
             {/* Ancrage local, informations déjà présentes dans le dépôt */}
-            <p className="hero-mosaic-badge absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#07151C]/85 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 sm:right-5 sm:top-5">
-              <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[#5EE089]" />
+            <p className="hero-mosaic-badge absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#07151C]/90 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/25 sm:right-5 sm:top-5">
+              <MapPin aria-hidden="true" className="h-4 w-4 text-[#5EE089]" />
               {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
             </p>
           </figure>
@@ -151,13 +158,13 @@ export function HeroSection() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-3 flex items-center gap-3 text-xs font-semibold text-white/85 sm:text-sm">
-              <span aria-hidden="true" className="h-px w-8 shrink-0 bg-secondary" />
+            <figcaption className="mt-3 flex items-center gap-3 text-sm font-bold text-white sm:text-base">
+              <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-[#7AB4E8]" />
               Formations et accompagnement
             </figcaption>
           </figure>
 
-          <p className="mt-5 text-right text-sm text-white/60">
+          <p className="mt-5 text-right text-sm font-semibold text-white/80 sm:text-[15px]">
             Illustrations de nos domaines d&apos;intervention
           </p>
         </div>
