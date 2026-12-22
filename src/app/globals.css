@@ -480,6 +480,29 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
+.cta-fill-ink::before {
+  background: #181818;
+}
+
+/* Cycle 32 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées) : la grande photo des expertises se pose
+   en douceur quand la section entre à l'écran (léger recul d'échelle,
+   transform/opacity uniquement). Amélioration progressive : sans
+   animation-timeline, la photo est simplement visible ; le bloc
+   reduced-motion ci-dessous coupe tout. */
+@keyframes expertise-photo-settle {
+  from { opacity: 0.88; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  .expertise-photo {
+    animation: expertise-photo-settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
 @media (hover: hover) {
   .cta-fill:hover::before {
     transform: scaleX(1);
