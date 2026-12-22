@@ -37,9 +37,10 @@
     max-width: 100%;
   }
 
+  /* Pas de couleur forcée ici : les titres héritent du contexte
+     (encre sur fond clair, blanc sur les panneaux sombres). */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-manrope), Manrope, sans-serif;
-    color: #181818;
     letter-spacing: -0.015em;
   }
 

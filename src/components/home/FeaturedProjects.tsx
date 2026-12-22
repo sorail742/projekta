@@ -55,7 +55,7 @@ export function FeaturedProjects() {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                   <Link
                     href="/devis"
-                    className="group/bouton inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98]"
+                    className="group/bouton inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98]"
                   >
                     <span>Démarrer un projet</span>
                     <ArrowRight
@@ -66,7 +66,7 @@ export function FeaturedProjects() {
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-7 text-sm font-semibold text-white transition-colors duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+                    className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/20 px-7 text-sm font-semibold text-white transition-colors duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
                   >
                     Échanger sur votre besoin
                   </Link>
