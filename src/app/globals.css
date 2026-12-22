@@ -336,6 +336,74 @@
   block-size: auto;
 }
 
+
+/* Cycle 24 : révélation du titre du hero ligne par ligne sous masque
+   (références de Sory : Active Theory, Lusion, Rive — logique adaptée,
+   aucun design copié). Chaque ligne monte dans son cadre en 0,75 s,
+   décalée de 90 ms ; transform uniquement. Le bouton principal reçoit
+   un balayage lumineux au survol, micro-interaction élastique façon
+   Rive. Le bloc reduced-motion ci-dessous coupe tout : titre et
+   boutons immédiats, sans masque bloquant. */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+@keyframes hero-line-rise {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+.hero-line {
+  display: block;
+  animation: hero-line-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-line-1 { animation-delay: 0.05s; }
+.hero-line-2 { animation-delay: 0.14s; }
+.hero-line-3 { animation-delay: 0.23s; }
+
+.hero-cta-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .hero-cta-primary:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* Cycle 25 : les grandes photos téléchargées se dévoilent en douceur
+   (fondu + léger recul d'échelle, transform/opacity uniquement).
+   Le bloc prefers-reduced-motion ci-dessous coupe tout. */
+@keyframes photo-reveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.photo-reveal {
+  animation: photo-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -366,5 +434,9 @@
 
   .domain-marquee-copy-duplicate {
     display: none;
+  }
+
+  .hero-line-mask {
+    overflow: visible;
   }
 }

@@ -38,17 +38,28 @@ export function HeroSection() {
             </span>
           </div>
 
-          {/* Titre majeur : rendu immédiat, sans animation (LCP) */}
+          {/* Cycle 24 (animation, références de Sory du 22 décembre au
+              soir : Active Theory, Lusion, Rive adaptés) : le titre se
+              révèle ligne par ligne sous masque, comme les studios de
+              référence — chaque ligne monte dans son cadre en 0,75 s,
+              décalée de 90 ms. Le texte est dans le DOM dès le départ,
+              transform uniquement, reduced-motion = titre immédiat. */}
           <h1
             aria-label="Donnons vie à vos idées grâce au numérique."
-            className="text-[clamp(2.75rem,5.2vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white"
+            className="text-[clamp(3rem,5.6vw,5.1rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-white"
           >
-            <span className="block">Donnons vie</span>
-            <span className="block">à vos idées</span>
-            <span className="block">grâce au numérique.</span>
+            <span aria-hidden="true" className="hero-line-mask">
+              <span className="hero-line hero-line-1">Donnons vie</span>
+            </span>
+            <span aria-hidden="true" className="hero-line-mask">
+              <span className="hero-line hero-line-2">à vos idées</span>
+            </span>
+            <span aria-hidden="true" className="hero-line-mask">
+              <span className="hero-line hero-line-3">grâce au numérique.</span>
+            </span>
           </h1>
 
-          <p className="hero-enter hero-enter-2 max-w-[34rem] text-base font-normal leading-[1.75] text-white/75 sm:text-lg">
+          <p className="hero-enter hero-enter-2 max-w-[36rem] text-lg font-normal leading-[1.7] text-white/80 sm:text-xl">
             {COMPANY_INFO.description}
           </p>
 
@@ -56,12 +67,12 @@ export function HeroSection() {
           <div className="flex flex-col items-stretch gap-3.5 pt-3 sm:flex-row sm:items-center sm:gap-4">
             <Link
               href="/devis"
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-7 py-3.5 text-sm font-semibold text-[#0E281C] transition-colors duration-200 hover:bg-[#6EE799] active:scale-[0.98]"
+              className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#5EE089] px-9 py-4 text-base font-bold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_18px_44px_rgba(94,224,137,0.45)] active:translate-y-0 active:scale-[0.97]"
             >
               <span>Demander un devis</span>
               <ArrowRight
                 strokeWidth={2.5}
-                className="h-4 w-4 text-[#0E281C] transition-transform duration-200 group-hover:translate-x-1"
+                className="h-5 w-5 text-[#0E281C] transition-transform duration-300 group-hover:translate-x-1.5"
               />
             </Link>
 
@@ -69,13 +80,13 @@ export function HeroSection() {
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5 active:scale-[0.98]"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white/35 px-9 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-[0.97]"
             >
               <span>Échanger sur WhatsApp</span>
             </a>
           </div>
 
-          <div className="hero-enter hero-enter-4 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 text-[13px] text-white/70 sm:grid-cols-3 sm:gap-0">
+          <div className="hero-enter hero-enter-4 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 text-sm font-medium text-white/80 sm:grid-cols-3 sm:gap-0">
             <div className="flex items-center gap-2.5 sm:pr-5">
               <CheckCircle2 strokeWidth={1.8} className="h-4 w-4 shrink-0 text-[#5EE089]" />
               <span>Accompagnement dédié</span>
@@ -116,7 +127,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#07151C]/75 via-transparent to-transparent"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-sm font-semibold text-white sm:p-7 sm:text-base">
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 pb-20 text-base font-bold text-white sm:p-7 sm:pb-24 sm:text-lg">
                 <span aria-hidden="true" className="h-px w-10 shrink-0 bg-[#5EE089]" />
                 Développement web et mobile
               </figcaption>
@@ -146,7 +157,7 @@ export function HeroSection() {
             </figcaption>
           </figure>
 
-          <p className="mt-5 text-right text-xs text-white/45">
+          <p className="mt-5 text-right text-sm text-white/60">
             Illustrations de nos domaines d&apos;intervention
           </p>
         </div>
