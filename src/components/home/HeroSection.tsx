@@ -91,22 +91,26 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Mosaïque d'images des domaines, très visible */}
-        <div className="hero-enter hero-enter-2 relative lg:col-span-6">
+        {/* Mosaïque d'images des domaines, très visible.
+            Cycle 18 : entrée chorégraphiée — le visuel principal se
+            dévoile par le bas pendant que l'image se pose en douceur,
+            le visuel formation monte en recouvrement, puis le badge
+            Conakry arrive. Titre et boutons restent immédiats. */}
+        <div className="relative lg:col-span-6">
           {/* Cadre décalé aux couleurs du logo, derrière le visuel principal */}
           <div
             aria-hidden="true"
             className="absolute -right-3 -top-3 h-full w-full rounded-panel border border-primary/40 sm:-right-5 sm:-top-5"
           />
           <figure className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-white/15 sm:aspect-[16/11]">
+            <div className="hero-mosaic-main relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-white/15 sm:aspect-[16/11]">
               <Image
                 src="/dev_web_et_mobile.webp"
                 alt="Développeur travaillant sur un ordinateur portable et un grand écran, avec une tablette et un téléphone posés sur le bureau"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="hero-mosaic-img object-cover"
               />
               <span
                 aria-hidden="true"
@@ -119,14 +123,14 @@ export function HeroSection() {
             </div>
 
             {/* Ancrage local, informations déjà présentes dans le dépôt */}
-            <p className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#07151C]/85 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 sm:right-5 sm:top-5">
+            <p className="hero-mosaic-badge absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#07151C]/85 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 sm:right-5 sm:top-5">
               <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[#5EE089]" />
               {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
             </p>
           </figure>
 
           {/* Deuxième visuel en recouvrement : la formation */}
-          <figure className="relative z-10 -mt-12 ml-4 w-[58%] sm:-mt-16 sm:ml-8 sm:w-[48%]">
+          <figure className="hero-mosaic-card relative z-10 -mt-12 ml-4 w-[58%] sm:-mt-16 sm:ml-8 sm:w-[48%]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-card shadow-card ring-1 ring-white/20">
               <Image
                 src="/formation.jpeg"

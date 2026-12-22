@@ -242,6 +242,47 @@
   animation: hero-rule-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
 
+/* Cycle 18 : entree de la mosaique du hero. Le visuel principal se
+   devoile par le bas (clip-path) pendant que l'image se pose
+   (scale 1.08 -> 1), la carte formation monte en recouvrement,
+   le badge arrive en dernier. Transform/opacity/clip uniquement ;
+   le bloc reduced-motion ci-dessous coupe tout. */
+@keyframes hero-mosaic-reveal {
+  from { clip-path: inset(0 0 100% 0 round 1.75rem); }
+  to { clip-path: inset(0 0 0% 0 round 1.75rem); }
+}
+
+@keyframes hero-mosaic-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@keyframes hero-mosaic-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-mosaic-badge-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-mosaic-main {
+  animation: hero-mosaic-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-mosaic-img {
+  animation: hero-mosaic-settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-mosaic-card {
+  animation: hero-mosaic-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.hero-mosaic-badge {
+  animation: hero-mosaic-badge-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,

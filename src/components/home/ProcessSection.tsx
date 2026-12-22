@@ -5,8 +5,13 @@ import {
   Rocket,
   Search,
 } from "lucide-react";
-import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { SectionHeader } from "@/components/common/SectionHeader";
+import {
+  RevealLine,
+  ScrollReveal,
+  StaggerCard,
+  StaggerGrid,
+} from "@/components/common/ScrollReveal";
 
 const STEPS = [
   {
@@ -50,25 +55,34 @@ export function ProcessSection() {
   return (
     <section className="border-b border-ink/5 bg-white py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Méthodologie de travail"
-          title="Un processus transparent en 5 étapes pour mener à bien votre projet"
-          subtitle="De la première idée jusqu'au déploiement de votre solution, chaque étape est structurée avec rigueur et clarté."
-        />
+        {/* Cycle 18 (animation) : la frise se dessine de gauche à
+            droite et les 5 étapes arrivent en cascade dans l'ordre
+            de lecture. Avant, la section apparaissait d'un bloc,
+            statique, pendant que les autres sections se révélaient. */}
+        <ScrollReveal>
+          <SectionHeader
+            badge="Méthodologie de travail"
+            title="Un processus transparent en 5 étapes pour mener à bien votre projet"
+            subtitle="De la première idée jusqu'au déploiement de votre solution, chaque étape est structurée avec rigueur et clarté."
+          />
+        </ScrollReveal>
 
         <div className="relative">
-          <div
-            aria-hidden="true"
-            className="absolute left-[10%] right-[10%] top-6 hidden h-px bg-primary/20 lg:block"
+          <RevealLine
+            delay={0.15}
+            className="absolute left-[10%] right-[10%] top-6 hidden h-px bg-primary/30 lg:block"
           />
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-            {STEPS.map(({ step, title, icon: Icon, description }, index) => (
-              <li key={step}>
-                <ScrollReveal
-                  delay={index * 0.08}
-                  yOffset={24}
-                  className="flex h-full gap-4 border-l border-primary/20 pl-4 lg:flex-col lg:items-center lg:border-0 lg:pl-0 lg:text-center"
-                >
+          <StaggerGrid
+            as="ol"
+            staggerDelay={0.12}
+            className="grid gap-5 md:grid-cols-2 lg:grid-cols-5"
+          >
+            {STEPS.map(({ step, title, icon: Icon, description }) => (
+              <StaggerCard
+                as="li"
+                key={step}
+                className="flex gap-4 border-l border-primary/20 pl-4 lg:flex-col lg:items-center lg:border-0 lg:pl-0 lg:text-center"
+              >
                 <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-white text-primary shadow-soft">
                   <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
                 </span>
@@ -81,10 +95,9 @@ export function ProcessSection() {
                     {description}
                   </p>
                 </div>
-                </ScrollReveal>
-              </li>
+              </StaggerCard>
             ))}
-          </ol>
+          </StaggerGrid>
         </div>
       </div>
     </section>
