@@ -7,6 +7,11 @@ import {
   Phone,
 } from "lucide-react";
 import { Badge } from "@/components/common/Badge";
+import {
+  ScrollReveal,
+  StaggerCard,
+  StaggerGrid,
+} from "@/components/common/ScrollReveal";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactFallbackLinks } from "@/components/contact/ContactFallbackLinks";
 import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
@@ -16,7 +21,7 @@ export default function ContactPage() {
   return (
     <div className="pb-24 pt-36 md:pb-32 md:pt-44">
       <header className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:mb-14 lg:px-8">
-        <div className="max-w-3xl">
+        <ScrollReveal className="max-w-3xl">
           <Badge variant="primary" className="mb-4">
             Échange & Prise de Contact
           </Badge>
@@ -27,15 +32,17 @@ export default function ContactPage() {
           <p className="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
             Une question, une idée ou un projet à lancer ? Remplissez notre formulaire ou contactez-nous directement sur WhatsApp pour un premier échange rapide.
           </p>
-        </div>
+        </ScrollReveal>
       </header>
 
       <section
         aria-label="Coordonnées et formulaire de contact"
         className="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8"
       >
-        <aside className="space-y-4 lg:col-span-5">
-          <article className="space-y-4 rounded-panel border border-white/10 bg-ink p-6 text-white shadow-card sm:p-8">
+        <StaggerGrid className="lg:col-span-5">
+          <aside className="space-y-4">
+          <StaggerCard>
+            <article className="space-y-4 rounded-panel border border-white/10 bg-ink p-6 text-white shadow-card sm:p-8">
             <Badge variant="accent" size="sm" className="border-white/10 bg-white/5 text-white">
               <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
               Canal le plus rapide
@@ -57,8 +64,10 @@ export default function ContactPage() {
               <span>Démarrer une conversation WhatsApp</span>
             </a>
           </article>
+            </StaggerCard>
 
-          <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
+          <StaggerCard>
+            <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white text-primary shadow-soft">
               <Mail aria-hidden="true" className="h-5 w-5" />
             </span>
@@ -73,8 +82,10 @@ export default function ContactPage() {
               <p className="text-xs text-ink-muted">{RESPONSE_TIME_TEXT}</p>
             </div>
           </article>
+            </StaggerCard>
 
-          <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
+          <StaggerCard>
+            <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white text-secondary shadow-soft">
               <Phone aria-hidden="true" className="h-5 w-5" />
             </span>
@@ -93,8 +104,10 @@ export default function ContactPage() {
               </p>
             </div>
           </article>
+            </StaggerCard>
 
-          <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
+          <StaggerCard>
+            <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white text-primary shadow-soft">
               <MapPin aria-hidden="true" className="h-5 w-5" />
             </span>
@@ -110,8 +123,10 @@ export default function ContactPage() {
               </p>
             </div>
           </article>
+            </StaggerCard>
 
           {COMPANY_INFO.socialLinks.facebook && (
+            <StaggerCard>
             <article className="flex items-start gap-4 rounded-card border border-ink/[0.06] bg-surface-muted p-5 sm:p-6">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white text-secondary shadow-soft">
                 <svg
@@ -140,30 +155,32 @@ export default function ContactPage() {
                 </p>
               </div>
             </article>
+            </StaggerCard>
           )}
         </aside>
+        </StaggerGrid>
 
-        <div className="lg:col-span-7">
+        <ScrollReveal delay={0.1} className="lg:col-span-7">
           <ContactForm />
           <ContactFallbackLinks />
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="mx-auto mt-16 max-w-5xl border-t border-ink/10 px-4 pt-12 sm:px-6 lg:mt-20 lg:px-8">
-        <header className="mx-auto mb-8 max-w-2xl text-center">
+        <ScrollReveal>
+          <header className="mx-auto mb-8 max-w-2xl text-center">
           <span className="tagline-label text-xs text-primary">Questions fréquentes</span>
           <h2 className="mt-2 text-2xl font-light text-ink sm:text-3xl">
             Tout ce que vous devez savoir avant de{" "}
             <span className="font-semibold">nous contacter</span>
           </h2>
-        </header>
+          </header>
+        </ScrollReveal>
 
-        <div className="grid gap-3 md:grid-cols-2">
+        <StaggerGrid className="grid gap-3 md:grid-cols-2">
           {FAQS_DATA.slice(0, 4).map((faq) => (
-            <details
-              key={faq.question}
-              className="group rounded-card border border-ink/[0.06] bg-surface-muted px-5"
-            >
+            <StaggerCard key={faq.question} className="h-full">
+            <details className="smooth-details group h-full rounded-card border border-ink/[0.06] bg-surface-muted px-5">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
                 <span className="flex items-start gap-2.5">
                   <HelpCircle
@@ -181,8 +198,9 @@ export default function ContactPage() {
                 {faq.answer}
               </p>
             </details>
+            </StaggerCard>
           ))}
-        </div>
+        </StaggerGrid>
       </section>
     </div>
   );

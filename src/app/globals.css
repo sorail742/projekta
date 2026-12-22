@@ -313,6 +313,29 @@
   animation-play-state: paused;
 }
 
+/* Cycle 22 : accordéons fluides (FAQ contact, programme des
+   formations, détail des pôles services). Avant, le contenu des
+   <details> apparaissait d'un coup sec et la page sautait. Après,
+   le panneau se déploie en 380 ms avec la courbe premium du site.
+   ::details-content + interpolate-size : navigateurs récents ;
+   les autres ouvrent instantanément, comme avant, sans perte.
+   Le bloc reduced-motion ci-dessous rend l'ouverture immédiate. */
+.smooth-details {
+  interpolate-size: allow-keywords;
+}
+
+.smooth-details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 0.38s allow-discrete;
+}
+
+.smooth-details[open]::details-content {
+  block-size: auto;
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
