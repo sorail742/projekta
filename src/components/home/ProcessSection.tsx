@@ -1,4 +1,6 @@
+import Link from "next/link";
 import {
+  ArrowRight,
   Code,
   FileCheck,
   MessageSquare,
@@ -6,12 +8,7 @@ import {
   Search,
 } from "lucide-react";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import {
-  RevealLine,
-  ScrollReveal,
-  StaggerCard,
-  StaggerGrid,
-} from "@/components/common/ScrollReveal";
+import { ScrollReveal, StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 const STEPS = [
   {
@@ -55,10 +52,18 @@ export function ProcessSection() {
   return (
     <section className="border-b border-ink/5 bg-white py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Cycle 18 (animation) : la frise se dessine de gauche à
-            droite et les 5 étapes arrivent en cascade dans l'ordre
-            de lecture. Avant, la section apparaissait d'un bloc,
-            statique, pendant que les autres sections se révélaient. */}
+        {/* Cycle 34 (animation, références de Sory : Active Theory,
+            Lusion, Rive — logiques adaptées, aucun design copié) :
+            le processus devient un parcours vivant. Avant, vu sur le
+            site en ligne le 22 décembre 2026 : étiquettes « Étape »
+            de 10 px, titres de 14 px, descriptions pâles et ligne de
+            liaison quasi invisible, la section la plus petite et la
+            plus pâle de la page. Après : un filet de progression
+            vert→bleu épais se dessine au défilement (amélioration
+            progressive, état de repos visible), chaque étape est une
+            grande carte qui se soulève au survol avec icône élastique
+            façon Rive, numéro plein très gras, écritures 16 à 22 px,
+            et un vrai gros bouton pour démarrer. Textes inchangés. */}
         <ScrollReveal>
           <SectionHeader
             badge="Méthodologie de travail"
@@ -68,36 +73,76 @@ export function ProcessSection() {
         </ScrollReveal>
 
         <div className="relative">
-          <RevealLine
-            delay={0.15}
-            className="absolute left-[10%] right-[10%] top-6 hidden h-px bg-primary/30 lg:block"
+          {/* Fil conducteur : épais, en dégradé de marque, il se
+              dessine de gauche à droite pendant le défilement. */}
+          <div
+            aria-hidden="true"
+            className="process-progress absolute left-0 right-0 top-0 hidden h-1.5 origin-left rounded-full bg-gradient-to-r from-[#2E7D46] via-[#4FA764] to-[#3D74AC] lg:block"
           />
           <StaggerGrid
             as="ol"
             staggerDelay={0.12}
-            className="grid gap-5 md:grid-cols-2 lg:grid-cols-5"
+            className="grid gap-5 pt-2 md:grid-cols-2 lg:grid-cols-5 lg:pt-10"
           >
-            {STEPS.map(({ step, title, icon: Icon, description }) => (
+            {STEPS.map(({ step, title, icon: Icon, description }, index) => (
               <StaggerCard
                 as="li"
                 key={step}
-                className="flex gap-4 border-l border-primary/20 pl-4 lg:flex-col lg:items-center lg:border-0 lg:pl-0 lg:text-center"
+                className={`group relative flex flex-col rounded-3xl border-2 border-ink/10 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_24px_48px_-20px_rgba(24,24,24,0.35)] sm:p-7 ${
+                  index === STEPS.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+                }`}
               >
-                <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-white text-primary shadow-soft">
-                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
-                </span>
-                <div className="pb-3 lg:pt-3">
-                  <span className="tagline-label text-[10px] text-primary">
-                    Étape {step}
+                <div className="flex items-start justify-between gap-3">
+                  <span
+                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-white shadow-soft transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${
+                      index % 2 === 0 ? "bg-[#2E7D46]" : "bg-[#3D74AC]"
+                    }`}
+                  >
+                    <Icon aria-hidden="true" className="h-8 w-8" strokeWidth={2} />
                   </span>
-                  <h3 className="mt-1 text-sm font-semibold text-ink">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {description}
-                  </p>
+                  <span
+                    aria-hidden="true"
+                    className={`text-5xl font-extrabold leading-none tracking-tight ${
+                      index % 2 === 0 ? "text-[#2E7D46]" : "text-[#3D74AC]"
+                    }`}
+                  >
+                    {step}
+                  </span>
                 </div>
+                <span
+                  className={`mt-6 text-[13px] font-extrabold uppercase tracking-[0.18em] ${
+                    index % 2 === 0 ? "text-[#2E7D46]" : "text-[#3D74AC]"
+                  }`}
+                >
+                  Étape {step} sur 05
+                </span>
+                <h3 className="mt-2 text-[22px] font-extrabold leading-snug tracking-tight text-ink">
+                  {title}
+                </h3>
+                <p className="mt-3 text-base font-medium leading-relaxed text-ink/75">
+                  {description}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="mt-6 block h-1.5 w-14 origin-left rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC] transition-transform duration-500 group-hover:scale-x-[2.2]"
+                />
               </StaggerCard>
             ))}
           </StaggerGrid>
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/devis"
+            className="process-cta hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-10 py-4 text-base font-extrabold text-[#0E281C] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+          >
+            <span>Démarrer mon projet</span>
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={2.5}
+              className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5"
+            />
+          </Link>
         </div>
       </div>
     </section>
