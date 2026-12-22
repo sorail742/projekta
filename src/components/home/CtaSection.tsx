@@ -7,6 +7,19 @@ import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { MaskedTitle } from "@/components/common/SectionHeader";
 
+/**
+ * Cycle 30 (animation, références de Sory : Active Theory, Lusion,
+ * Rive — logiques adaptées) — l'appel final devient un moment vivant.
+ * Avant (vu en ligne le 22 décembre 2026) : « Échanger sur WhatsApp »
+ * n'était qu'un texte seul sans fond ni bordure à côté de deux grosses
+ * pilules, formes en filigrane figées, boutons sans arrivée.
+ * Après : trois vrais gros boutons de même hauteur qui montent en
+ * cascade à l'entrée de la section (état de repos visible, cascade en
+ * amélioration progressive), WhatsApp en pilule bordée verte qui se
+ * remplit de vert vif au survol avec icône élastique, devis qui se
+ * remplit en blanc translucide, filigranes du logo en dérive lente.
+ * Textes et liens inchangés, reduced-motion coupe tout.
+ */
 export function CtaSection() {
   return (
     <section data-hide-floating-actions className="py-24 lg:py-32 bg-[#1A1A1A] text-white relative overflow-hidden border-t border-white/[0.08]">
@@ -16,11 +29,11 @@ export function CtaSection() {
       ========================================================================= */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none -z-0">
         {/* Halos d'ambiance très doux */}
-        <div className="absolute -top-24 left-1/4 w-[450px] h-[450px] bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 right-1/4 w-[450px] h-[450px] bg-secondary/10 rounded-full blur-3xl" />
+        <div className="cta-halo absolute -top-24 left-1/4 w-[450px] h-[450px] bg-primary/10 rounded-full blur-3xl" />
+        <div className="cta-halo absolute -bottom-24 right-1/4 w-[450px] h-[450px] bg-secondary/10 rounded-full blur-3xl" />
 
         {/* Grand Losange / Apex chevron vert (#4FA764) en filigrane à gauche */}
-        <div className="absolute -top-16 -left-16 sm:left-4 w-[380px] h-[380px] sm:w-[480px] sm:h-[480px] opacity-[0.12]">
+        <div className="cta-watermark absolute -top-16 -left-16 sm:left-4 w-[380px] h-[380px] sm:w-[480px] sm:h-[480px] opacity-[0.12]">
           <svg
             viewBox="0 0 500 500"
             fill="none"
@@ -52,7 +65,7 @@ export function CtaSection() {
         </div>
 
         {/* Grand Arc de Cercle bleu (#3D74AC) en filigrane à droite */}
-        <div className="absolute -bottom-16 -right-16 sm:right-4 w-[420px] h-[420px] sm:w-[500px] sm:h-[500px] opacity-[0.14]">
+        <div className="cta-watermark-reverse absolute -bottom-16 -right-16 sm:right-4 w-[420px] h-[420px] sm:w-[500px] sm:h-[500px] opacity-[0.14]">
           <svg
             viewBox="0 0 500 500"
             fill="none"
@@ -78,12 +91,12 @@ export function CtaSection() {
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <ScrollReveal>
           {/* Petite étiquette en majuscules espacées */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-primary tagline-label text-xs mb-8 shadow-soft">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            <span className="tracking-[0.22em] uppercase text-white/90 font-semibold">
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-primary tagline-label text-sm mb-8 shadow-soft">
+            <span className="h-2 w-2 rounded-full bg-[#5EE089]" />
+            <span className="tracking-[0.22em] uppercase text-white font-bold">
               INNOVATION · TECHNOLOGY · PROJECTS
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+            <span className="h-2 w-2 rounded-full bg-[#7AB4E8]" />
           </div>
 
           {/* Titre blanc avec la police de titres du site */}
@@ -103,19 +116,20 @@ export function CtaSection() {
             {/* Bouton Principal : Vert vif officiel avec texte sombre -> Contraste 10:1 certifié */}
             <Link
               href="/contact"
-              className="hero-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full transition-all duration-250 active:scale-[0.98] shadow-soft hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] min-h-14 group"
+              className="cta-btn hero-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-[#0E281C] bg-[#5EE089] hover:bg-[#6EE799] rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] shadow-soft hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] min-h-14 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50"
             >
-              <Mail strokeWidth={2} className="h-4 w-4" />
+              <Mail strokeWidth={2.25} className="h-5 w-5" />
               <span>Nous contacter</span>
-              <ArrowRight strokeWidth={2} className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform duration-250" />
+              <ArrowRight strokeWidth={2.5} className="h-5 w-5 group-hover:translate-x-1.5 transition-transform duration-300" />
             </Link>
 
             {/* Bouton Secondaire Contour Fin */}
             <Link
               href="/devis"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-4 text-base font-bold text-white bg-transparent hover:bg-white/10 border-2 border-white/40 hover:border-white/70 rounded-full transition-all duration-250 active:scale-[0.98] min-h-14"
+              className="cta-btn cta-btn-2 cta-fill cta-fill-white group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-white bg-transparent border-2 border-white/40 hover:border-white rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] min-h-14 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
             >
               <span>Demander un devis gratuit</span>
+              <ArrowRight strokeWidth={2.5} className="h-5 w-5 group-hover:translate-x-1.5 transition-transform duration-300" />
             </Link>
 
             {/* Bouton WhatsApp */}
@@ -123,14 +137,14 @@ export function CtaSection() {
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-bold text-white/90 hover:text-white transition-colors duration-250 active:scale-[0.98] min-h-14"
+              className="cta-btn cta-btn-3 cta-fill cta-fill-green group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-white hover:text-[#0E281C] bg-transparent border-2 border-[#5EE089]/70 hover:border-[#5EE089] rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] min-h-14 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50"
             >
-              <MessageCircle strokeWidth={1.5} className="h-4 w-4 text-[#5EE089]" />
+              <MessageCircle strokeWidth={2.25} className="h-5 w-5 text-[#5EE089] transition-all duration-300 group-hover:-rotate-6 group-hover:scale-125 group-hover:text-[#0E281C]" />
               <span>Échanger sur WhatsApp</span>
             </a>
           </div>
 
-          <p className="mt-8 text-sm text-white/60 font-medium">
+          <p className="mt-8 text-base text-white/80 font-semibold">
             {RESPONSE_TIME_TEXT} • Étude confidentielle sans engagement
           </p>
         </ScrollReveal>

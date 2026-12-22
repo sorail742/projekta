@@ -4,6 +4,16 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 import { PROJECTS_DATA } from "@/data/projects";
 
+/*
+ * Cycle 29 (design) — section « Aperçu de nos projets » au niveau des
+ * références de Sory : écritures très grandes et grasses, boutons 56 px
+ * bien visibles. Correction du défaut vu en ligne le 22 décembre 2026 :
+ * le bouton « Échanger sur votre besoin » débordait de sa colonne et
+ * passait sous l'image voisine (deux boutons nowrap côte à côte dans
+ * une colonne trop étroite). Les boutons sont désormais empilés en
+ * pleine largeur dans une colonne élargie : plus aucun recouvrement,
+ * à toutes les largeurs. Légende de l'image sur fond plein lisible.
+ */
 export function FeaturedProjects() {
   const publicProjects = PROJECTS_DATA.filter((project) => project.isReal);
 
@@ -13,23 +23,23 @@ export function FeaturedProjects() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span aria-hidden="true" className="block h-[3px] w-12 rounded-full bg-primary" />
-              <p className="mt-5 text-sm font-semibold text-primary">
+              <span aria-hidden="true" className="bg-accent-gradient block h-1 w-16 rounded-full" />
+              <p className="mt-5 text-base font-bold text-primary">
                 Portfolio &amp; Réalisations
               </p>
-              <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 text-[clamp(2.4rem,5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.01em] text-ink [word-spacing:0.06em]">
                 Aperçu de nos projets
               </h2>
             </div>
             <Link
               href="/realisations"
-              className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-primary"
+              className="group inline-flex min-h-14 shrink-0 items-center gap-2.5 rounded-full border-2 border-ink/20 bg-white px-7 text-base font-bold text-ink transition-all duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
             >
               <span>Voir l&apos;espace réalisations</span>
               <ArrowRight
                 aria-hidden="true"
                 strokeWidth={1.5}
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
               />
             </Link>
           </div>
@@ -41,52 +51,52 @@ export function FeaturedProjects() {
               data-hide-floating-actions
               className="group grid overflow-hidden rounded-panel bg-ink text-white shadow-card lg:grid-cols-12"
             >
-              <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-5 lg:p-14">
-                <p className="flex items-center gap-3 text-sm font-semibold text-primary">
-                  <span aria-hidden="true" className="h-px w-8 bg-primary" />
+              <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6 lg:p-16">
+                <p className="flex items-center gap-3 text-base font-bold text-primary-300">
+                  <span aria-hidden="true" className="h-[3px] w-10 rounded-full bg-primary" />
                   Transparence &amp; Rigueur
                 </p>
-                <h3 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                <h3 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.01em] [word-spacing:0.06em] sm:text-5xl">
                   Nos premières réalisations arrivent bientôt
                 </h3>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-white/70">
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85">
                   Seules les réalisations réelles validées pour publication seront présentées ici.
                 </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <div className="mt-10 flex w-full max-w-md flex-col gap-3.5">
                   <Link
                     href="/devis"
-                    className="group/bouton inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98]"
+                    className="hero-cta-primary group/bouton inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-8 text-base font-bold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
                   >
                     <span>Démarrer un projet</span>
                     <ArrowRight
                       aria-hidden="true"
                       strokeWidth={1.5}
-                      className="h-4 w-4 transition-transform duration-200 group-hover/bouton:translate-x-1"
+                      className="h-5 w-5 transition-transform duration-200 group-hover/bouton:translate-x-1"
                     />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/20 px-7 text-sm font-semibold text-white transition-colors duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+                    className="inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 border-white/40 px-8 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-[0.97]"
                   >
                     Échanger sur votre besoin
                   </Link>
                 </div>
               </div>
 
-              <figure className="relative min-h-[300px] overflow-hidden sm:min-h-[380px] lg:col-span-7 lg:min-h-[520px]">
+              <figure className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] lg:col-span-6 lg:min-h-[560px]">
                 <Image
                   src="/atelier-numerique-image.jpg"
                   alt="Une main touche un écran lumineux d'où s'échappent les icônes des services numériques"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 to-transparent"
                 />
-                <figcaption className="absolute bottom-5 left-6 flex items-center gap-3 text-sm font-medium text-white">
-                  <span aria-hidden="true" className="h-px w-8 bg-primary" />
+                <figcaption className="absolute bottom-5 left-5 right-5 flex w-fit max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-[15px] font-semibold leading-snug text-white sm:left-6 sm:right-auto">
+                  <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-primary" />
                   Atelier numérique — illustration de nos domaines d&apos;intervention
                 </figcaption>
               </figure>
@@ -105,16 +115,16 @@ export function FeaturedProjects() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 384px"
                       className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 rounded-full border border-ink/10 bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink shadow-soft">
+                    <span className="absolute left-4 top-4 rounded-full border border-ink/10 bg-white/95 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-ink shadow-soft">
                       {project.categoryLabel}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-lg font-semibold leading-snug text-ink">
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="text-xl font-extrabold leading-snug text-ink [word-spacing:0.04em]">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                    <p className="mt-2.5 text-base leading-relaxed text-ink-muted">
                       {project.description}
                     </p>
                     {project.demoUrl && (
@@ -122,7 +132,7 @@ export function FeaturedProjects() {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-auto inline-flex min-h-11 items-center gap-2 border-t border-ink/[0.06] pt-4 text-sm font-semibold text-primary hover:text-primary-hover"
+                        className="mt-auto inline-flex min-h-12 items-center gap-2 border-t border-ink/[0.06] pt-4 text-base font-bold text-primary hover:text-primary-hover"
                       >
                         <span>Visiter le projet</span>
                         <ExternalLink aria-hidden="true" className="h-4 w-4" />

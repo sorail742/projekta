@@ -404,6 +404,88 @@
   animation: photo-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Cycle 30 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : l'appel final de
+   l'accueil devient un moment vivant. Les formes du logo en filigrane
+   dérivent très lentement, les trois boutons montent en cascade quand
+   la section entre à l'écran, et les boutons secondaires se
+   remplissent au survol comme des micro-interactions élastiques.
+   État de repos VISIBLE partout : la cascade n'existe qu'en
+   amélioration progressive (animation-timeline), sans elle les
+   boutons sont simplement là. Transform/opacity uniquement, le bloc
+   reduced-motion ci-dessous coupe tout. */
+@keyframes cta-watermark-drift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(18px, -14px, 0) rotate(2deg); }
+}
+
+.cta-watermark {
+  animation: cta-watermark-drift 16s ease-in-out infinite alternate;
+}
+
+.cta-watermark-reverse {
+  animation: cta-watermark-drift 19s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cta-halo-breathe {
+  from { opacity: 0.65; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+.cta-halo {
+  animation: cta-halo-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes cta-btn-rise {
+  from { opacity: 0; transform: translateY(26px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  .cta-btn {
+    /* backwards seulement : après l'entrée, le bouton revient à son
+       état naturel et le survol (lift) reste libre. */
+    animation: cta-btn-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 15% entry 75%;
+  }
+
+  .cta-btn-2 { animation-range: entry 25% entry 85%; }
+  .cta-btn-3 { animation-range: entry 35% entry 95%; }
+}
+
+/* Remplissage au survol : un voile de couleur balaie le bouton de
+   gauche à droite, le texte bascule en sombre sur le vert vif. */
+.cta-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-fill-green::before {
+  background: #5ee089;
+}
+
+.cta-fill-white::before {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: hover) {
+  .cta-fill:hover::before {
+    transform: scaleX(1);
+  }
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
