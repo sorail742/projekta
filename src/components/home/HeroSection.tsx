@@ -3,13 +3,21 @@ import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   MapPin,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { COMPANY_INFO } from "@/data/company";
+import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 
 /**
+ * Cycle 38 (animation, références de Sory : Active Theory, Lusion,
+ * Rive adaptés) — la zone vide sombre en bas à droite du cadre hero
+ * (constat répété du contrôle visuel en ligne) devient une carte
+ * vivante : grand délai de réponse déjà présent dans le dépôt,
+ * montée élastique après la mosaïque, anneau pulsant façon Rive,
+ * gros bouton devis. État de repos visible, reduced-motion coupe tout.
+ *
  * Cycle 33 (design) — légende du visuel principal sur pastille sombre
  * lisible (le blanc posé sur les zones claires de la photo était
  * partiellement noyé, constat du contrôle visuel en ligne), baseline,
@@ -147,8 +155,11 @@ export function HeroSection() {
             </p>
           </figure>
 
-          {/* Deuxième visuel en recouvrement : la formation */}
-          <figure className="hero-mosaic-card relative z-10 -mt-12 ml-4 w-[58%] sm:-mt-16 sm:ml-8 sm:w-[48%]">
+          {/* Bas du cadre : formation à gauche, carte réponse à droite.
+              Avant le cycle 38, le quart bas-droit restait un grand vide
+              sombre sans contenu. */}
+          <div className="relative z-10 -mt-12 flex flex-col gap-5 sm:-mt-16 sm:flex-row sm:items-stretch sm:gap-6">
+          <figure className="hero-mosaic-card ml-4 w-[62%] shrink-0 sm:ml-8 sm:w-[46%]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-card shadow-card ring-1 ring-white/20">
               <Image
                 src="/formation.jpeg"
@@ -158,13 +169,34 @@ export function HeroSection() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-3 flex items-center gap-3 text-sm font-bold text-white sm:text-base">
+            <figcaption className="mt-3 flex items-center gap-3 text-base font-extrabold text-white sm:text-lg">
               <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-[#7AB4E8]" />
               Formations et accompagnement
             </figcaption>
           </figure>
 
-          <p className="mt-5 text-right text-sm font-semibold text-white/80 sm:text-[15px]">
+          <div className="hero-response-card group flex flex-1 flex-col justify-between gap-4 rounded-card bg-white p-6 text-[#07151C] shadow-card ring-1 ring-white/40 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <p className="text-[clamp(2.6rem,4vw,3.6rem)] font-extrabold leading-none tracking-tight">
+                24–48<span className="text-[#2E7D46]"> h</span>
+              </p>
+              <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C]">
+                <span aria-hidden="true" className="hero-response-pulse absolute inset-0 rounded-full bg-[#5EE089]" />
+                <Clock aria-hidden="true" strokeWidth={2.2} className="relative h-7 w-7 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+              </span>
+            </div>
+            <p className="text-lg font-extrabold leading-snug">{RESPONSE_TIME_TEXT}</p>
+            <Link
+              href="/devis"
+              className="hero-cta-primary inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#5EE089] px-7 py-3.5 text-base font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
+            >
+              <span>Demander un devis</span>
+              <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+            </Link>
+          </div>
+          </div>
+
+          <p className="mt-5 text-right text-base font-bold text-white/90">
             Illustrations de nos domaines d&apos;intervention
           </p>
         </div>
