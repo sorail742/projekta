@@ -49,6 +49,33 @@ interface DevisFormProps {
   initialServiceId?: string;
 }
 
+/* Cycle 41 (design, page Devis, références de Sory : Active Theory,
+   Lusion, Rive — logiques adaptées, aucun design copié) : le
+   configurateur, vu pâle sur le site en ligne (cartes blanches à
+   bordures grises, sélection à peine visible, titres d'étapes sages),
+   passe au niveau du hero. Numéros d'étapes pleins en dégradé
+   vert→bleu, titres massifs, cartes choisies en encre pleine avec
+   coche verte très visible, champs bordés nets, bouton d'envoi
+   64 px. Textes, options et logique d'envoi inchangés. */
+function StepTitle({ number, children }: { number: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline gap-4">
+      <span
+        aria-hidden="true"
+        className="bg-gradient-to-br from-primary to-[#2563EB] bg-clip-text text-5xl font-extrabold leading-none tracking-tight text-transparent sm:text-6xl"
+      >
+        {number}
+      </span>
+      <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">
+        {children}
+      </h3>
+    </div>
+  );
+}
+
+const FIELD_CLASS =
+  "min-h-16 w-full rounded-2xl border-2 border-ink/20 bg-white px-5 py-3.5 text-base font-semibold text-ink transition-all placeholder:font-medium placeholder:text-ink-light focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/25";
+
 export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
   const initialService =
     SERVICES_DATA.find((s) => s.id === initialServiceId)?.title ||
@@ -157,7 +184,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl p-7 sm:p-12 shadow-card border border-ink/[0.08]">
+    <div className="rounded-[2rem] border-2 border-ink/10 bg-white p-7 shadow-card-hover sm:p-12">
       {status === "success" ? (
         <div
           role="status"
@@ -191,7 +218,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                   projectDescription: "",
                 });
               }}
-              className="inline-flex min-h-14 items-center justify-center px-8 py-4 text-base font-bold text-ink bg-surface-muted hover:bg-primary hover:text-white rounded-full transition-colors border-2 border-ink/10 active:scale-[0.98]"
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-primary active:translate-y-0 active:scale-[0.97]"
             >
               Soumettre une autre demande
             </button>
@@ -207,7 +234,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
               setInvalidField(null);
             }
           }}
-          className="space-y-9"
+          className="space-y-12"
         >
           {/* Protection anti-spam honeypot */}
           <div className="hidden" aria-hidden="true">
@@ -227,20 +254,20 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
             <div
               id="devis-form-error"
               role="alert"
-              className="p-5 rounded-2xl bg-ink/5 border border-ink/20 text-ink text-base font-medium flex items-start gap-3"
+              className="flex items-start gap-3 rounded-2xl border-2 border-secondary bg-secondary-50 p-5 text-base font-bold text-ink"
             >
-              <AlertCircle aria-hidden="true" className="h-6 w-6 shrink-0 text-secondary mt-0.5" />
+              <AlertCircle aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-secondary" strokeWidth={2.5} />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {/* Étape 1 : Domaine de service */}
-          <div className="space-y-3.5">
-            <label className="block text-lg font-bold tracking-tight text-ink sm:text-xl">
-              1. Sélectionnez le domaine principal de votre projet{" "}
+          <div className="space-y-5">
+            <StepTitle number="1">
+              Sélectionnez le domaine principal de votre projet{" "}
               <span className="text-primary">*</span>
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            </StepTitle>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
               {SERVICES_DATA.map((srv) => {
                 const isSelected = formData.serviceType === srv.title;
                 return (
@@ -250,16 +277,27 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     onClick={() =>
                       setFormData((prev) => ({ ...prev, serviceType: srv.title }))
                     }
-                    className={`min-h-[104px] p-5 rounded-2xl border-2 text-left transition-all duration-200 flex flex-col justify-between active:scale-[0.99] ${
+                    aria-pressed={isSelected}
+                    className={`relative flex min-h-[132px] flex-col justify-between rounded-3xl border-2 p-6 text-left transition-all duration-300 active:scale-[0.98] ${
                       isSelected
-                        ? "border-primary bg-primary-50/60 ring-1 ring-primary/40 text-ink shadow-soft"
-                        : "border-ink/[0.08] hover:border-ink/20 hover:bg-surface-muted text-ink-muted"
+                        ? "-translate-y-1 border-ink bg-ink text-white shadow-card-hover"
+                        : "border-ink/15 bg-white text-ink hover:-translate-y-1 hover:border-primary hover:shadow-card"
                     }`}
                   >
-                    <span className="text-sm font-extrabold text-primary mb-2">
-                      {srv.number}
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="bg-gradient-to-br from-primary to-[#2563EB] bg-clip-text text-4xl font-extrabold leading-none text-transparent">
+                        {srv.number}
+                      </span>
+                      {isSelected && (
+                        <span
+                          aria-hidden="true"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white"
+                        >
+                          ✓
+                        </span>
+                      )}
                     </span>
-                    <span className="text-base font-bold leading-snug text-ink">
+                    <span className="mt-4 text-lg font-extrabold leading-snug">
                       {srv.title}
                     </span>
                   </button>
@@ -269,18 +307,16 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
           </div>
 
           {/* Étape 2 : Nature du projet */}
-          <div className="space-y-3.5">
-            <label className="block text-lg font-bold tracking-tight text-ink sm:text-xl">
-              2. Nature de votre projet
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="space-y-5">
+            <StepTitle number="2">Nature de votre projet</StepTitle>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {PROJECT_NATURES.map((nature, idx) => (
                 <label
                   key={idx}
-                  className={`flex min-h-14 items-center gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition-all duration-200 text-[15px] sm:text-base ${
+                  className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-3xl border-2 p-5 text-base font-bold transition-all duration-300 sm:text-lg ${
                     formData.projectNature === nature
-                      ? "border-primary bg-primary-50/40 font-medium text-ink shadow-soft"
-                      : "border-ink/[0.08] hover:bg-surface-muted text-ink-muted"
+                      ? "-translate-y-0.5 border-ink bg-ink text-white shadow-card-hover"
+                      : "border-ink/15 bg-white text-ink hover:-translate-y-0.5 hover:border-primary hover:shadow-card"
                   }`}
                 >
                   <input
@@ -290,7 +326,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     onChange={() =>
                       setFormData((prev) => ({ ...prev, projectNature: nature }))
                     }
-                    className="h-5 w-5 shrink-0 accent-primary"
+                    className="h-6 w-6 shrink-0 accent-primary"
                   />
                   <span>{nature}</span>
                 </label>
@@ -299,11 +335,11 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
           </div>
 
           {/* Étape 3 : Fonctionnalités & besoins souhaités */}
-          <div className="space-y-3.5">
-            <label className="block text-lg font-bold tracking-tight text-ink sm:text-xl">
-              3. Besoins & fonctionnalités clés souhaitées (cochez ce qui s&apos;applique)
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div className="space-y-5">
+            <StepTitle number="3">
+              Besoins & fonctionnalités clés souhaitées (cochez ce qui s&apos;applique)
+            </StepTitle>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES_LIST.map((feat, idx) => {
                 const checked = formData.features.includes(feat);
                 return (
@@ -311,17 +347,19 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     key={idx}
                     type="button"
                     onClick={() => toggleFeature(feat)}
-                    className={`flex min-h-14 items-center gap-3 p-4 rounded-2xl border-2 text-left text-[15px] leading-snug transition-all duration-200 active:scale-[0.99] ${
+                    aria-pressed={checked}
+                    className={`flex min-h-16 items-center gap-3.5 rounded-3xl border-2 p-5 text-left text-base font-bold leading-snug transition-all duration-300 active:scale-[0.98] ${
                       checked
-                        ? "border-primary bg-primary-50/50 text-ink font-medium shadow-soft"
-                        : "border-ink/[0.08] hover:bg-surface-muted text-ink-muted"
+                        ? "-translate-y-0.5 border-ink bg-ink text-white shadow-card-hover"
+                        : "border-ink/15 bg-white text-ink hover:-translate-y-0.5 hover:border-primary hover:shadow-card"
                     }`}
                   >
                     <span
-                      className={`h-6 w-6 rounded-md flex items-center justify-center shrink-0 border-2 text-sm ${
+                      aria-hidden="true"
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 text-base font-extrabold ${
                         checked
-                          ? "bg-primary border-primary text-white font-bold"
-                          : "border-ink/20 bg-white"
+                          ? "border-primary bg-primary text-white"
+                          : "border-ink/30 bg-white text-transparent"
                       }`}
                     >
                       {checked ? "✓" : ""}
@@ -334,9 +372,11 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
           </div>
 
           {/* Étape 4 : Délais et Budget indicatif */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <label className="block text-base font-bold text-ink">
+          <div className="space-y-5">
+            <StepTitle number="4">Délai cible et budget estimatif</StepTitle>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="space-y-2.5">
+              <label className="block text-lg font-extrabold text-ink">
                 Délai cible de livraison
               </label>
               <select
@@ -344,7 +384,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, timeline: e.target.value }))
                 }
-                className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className={FIELD_CLASS}
               >
                 {TIMELINES.map((t, idx) => (
                   <option key={idx} value={t}>
@@ -354,8 +394,8 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
               </select>
             </div>
 
-            <div className="space-y-2">
-              <label className="block text-base font-bold text-ink">
+            <div className="space-y-2.5">
+              <label className="block text-lg font-extrabold text-ink">
                 Fourchette budgétaire estimative (Facultatif)
               </label>
               <select
@@ -366,7 +406,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     estimatedBudget: e.target.value,
                   }))
                 }
-                className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className={FIELD_CLASS}
               >
                 {BUDGET_RANGES.map((b, idx) => (
                   <option key={idx} value={b}>
@@ -375,19 +415,18 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 ))}
               </select>
             </div>
+            </div>
           </div>
 
           {/* Étape 5 : Coordonnées du demandeur */}
-          <div className="space-y-4 pt-4 border-t border-ink/[0.06]">
-            <h4 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
-              4. Vos coordonnées de contact
-            </h4>
+          <div className="space-y-5 border-t-2 border-ink/10 pt-10">
+            <StepTitle number="5">Vos coordonnées de contact</StepTitle>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="space-y-2.5">
                 <label
                   htmlFor="clientName"
-                  className="block text-base font-bold text-ink"
+                  className="block text-lg font-extrabold text-ink"
                 >
                   Votre nom complet <span className="text-primary">*</span>
                 </label>
@@ -411,14 +450,14 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     }))
                   }
                   placeholder="Mamadou Barry"
-                  className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className={FIELD_CLASS}
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2.5">
                 <label
                   htmlFor="clientEmail"
-                  className="block text-base font-bold text-ink"
+                  className="block text-lg font-extrabold text-ink"
                 >
                   Adresse e-mail <span className="text-primary">*</span>
                 </label>
@@ -442,14 +481,14 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     }))
                   }
                   placeholder="nom@entreprise.com"
-                  className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className={FIELD_CLASS}
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2.5">
                 <label
                   htmlFor="clientPhone"
-                  className="block text-base font-bold text-ink"
+                  className="block text-lg font-extrabold text-ink"
                 >
                   Téléphone / WhatsApp <span className="text-primary">*</span>
                 </label>
@@ -473,14 +512,14 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     }))
                   }
                   placeholder="+224 6XX XX XX XX"
-                  className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className={FIELD_CLASS}
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2.5">
                 <label
                   htmlFor="clientCompany"
-                  className="block text-base font-bold text-ink"
+                  className="block text-lg font-extrabold text-ink"
                 >
                   Nom de l&apos;entreprise ou organisation (Optionnel)
                 </label>
@@ -497,21 +536,20 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                     }))
                   }
                   placeholder="Ex. Sahel Commerce SARL"
-                  className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className={FIELD_CLASS}
                 />
               </div>
             </div>
           </div>
 
           {/* Étape 6 : Description détaillée */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="projectDescription"
-              className="block text-base font-bold text-ink"
-            >
-              Description de votre projet & attentes spécifiques{" "}
-              <span className="text-primary">*</span>
-            </label>
+          <div className="space-y-5">
+            <StepTitle number="6">
+              <label htmlFor="projectDescription">
+                Description de votre projet & attentes spécifiques{" "}
+                <span className="text-primary">*</span>
+              </label>
+            </StepTitle>
             <textarea
               id="projectDescription"
               name="projectDescription"
@@ -521,7 +559,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                   ? "devis-form-error"
                   : undefined
               }
-              rows={4}
+              rows={5}
               required
               value={formData.projectDescription}
               onChange={(e) =>
@@ -531,7 +569,7 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                 }))
               }
               placeholder="Expliquez-nous l'objectif du projet, votre secteur d'activité, vos inspirations ou les fonctionnalités indispensables..."
-              className="min-h-14 w-full rounded-2xl border border-ink/10 bg-surface-muted px-5 py-3.5 text-base text-ink transition-all focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className={FIELD_CLASS}
             />
           </div>
 
@@ -540,21 +578,25 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="group w-full inline-flex min-h-14 items-center justify-center gap-3 px-8 py-4 text-base font-bold text-white bg-primary hover:bg-primary-hover rounded-full shadow-soft hover:shadow-card disabled:opacity-50 transition-all duration-200 active:scale-[0.99]"
+              className="hero-cta-primary group inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-lg font-extrabold text-white shadow-[0_14px_40px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_20px_48px_rgba(79,167,100,0.5)] active:translate-y-0 active:scale-[0.98] disabled:opacity-50"
             >
               {status === "loading" ? (
                 <>
-                  <Loader2 className="h-5 w-5 animate-spin" />
+                  <Loader2 className="h-6 w-6 animate-spin" />
                   <span>Traitement de votre devis...</span>
                 </>
               ) : (
                 <>
                   <span>Soumettre ma demande de devis gratuite</span>
-                  <Send className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <Send
+                    aria-hidden="true"
+                    strokeWidth={2.5}
+                    className="h-6 w-6 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+                  />
                 </>
               )}
             </button>
-            <p className="mt-4 text-center text-[15px] text-ink-muted">
+            <p className="mt-5 text-center text-base font-bold text-ink">
               Sans engagement. Vos informations restent strictement confidentielles.
             </p>
           </div>
