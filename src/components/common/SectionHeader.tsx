@@ -190,17 +190,17 @@ export function SectionHeader({
       {badge && (
         <div
           className={cn(
-            "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border mb-5 shadow-soft",
+            "inline-flex items-center gap-3 px-5 py-2.5 rounded-full border-2 mb-6 shadow-card",
             dark
-              ? "bg-white/5 border-white/15 text-white/90"
-              : "bg-white border-ink/10 text-ink"
+              ? "bg-white border-white text-ink"
+              : "bg-ink border-ink text-white"
           )}
         >
-          <span className="h-2 w-2 rounded-full bg-primary" />
-          <span className="tagline-label text-xs font-bold tracking-[0.22em] uppercase">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
+          <span className="tagline-label text-sm font-extrabold tracking-[0.18em] uppercase">
             {badge}
           </span>
-          <span className="h-2 w-2 rounded-full bg-secondary" />
+          <span className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
         </div>
       )}
       <MaskedTitle
