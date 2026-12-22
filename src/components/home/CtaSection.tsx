@@ -126,7 +126,7 @@ export function CtaSection() {
             {/* Bouton Secondaire Contour Fin */}
             <Link
               href="/devis"
-              className="cta-btn cta-btn-2 cta-fill cta-fill-white group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-white bg-transparent border-2 border-white/40 hover:border-white rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] min-h-14 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-extrabold text-ink bg-white hover:bg-primary-100 rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] min-h-14 shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
             >
               <span>Demander un devis gratuit</span>
               <ArrowRight strokeWidth={2.5} className="h-5 w-5 group-hover:translate-x-1.5 transition-transform duration-300" />
@@ -137,9 +137,9 @@ export function CtaSection() {
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-btn cta-btn-3 cta-fill cta-fill-green group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-white hover:text-[#0E281C] bg-transparent border-2 border-[#5EE089]/70 hover:border-[#5EE089] rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] min-h-14 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-extrabold text-white bg-[#128C4B] hover:bg-[#0E7A40] rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] min-h-14 shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50"
             >
-              <MessageCircle strokeWidth={2.25} className="h-5 w-5 text-[#5EE089] transition-all duration-300 group-hover:-rotate-6 group-hover:scale-125 group-hover:text-[#0E281C]" />
+              <MessageCircle strokeWidth={2.25} className="h-5 w-5 text-white transition-all duration-300 group-hover:-rotate-6 group-hover:scale-125" />
               <span>Échanger sur WhatsApp</span>
             </a>
           </div>

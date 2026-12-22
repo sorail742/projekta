@@ -34,9 +34,9 @@ export function IntroSection() {
     <section className="py-section bg-white border-b border-ink/5">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <ScrollReveal className="max-w-2xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3.5 py-1 text-ink shadow-soft">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-            <span className="tagline-label text-[11px] font-semibold tracking-[0.22em]">
+          <div className="mb-6 inline-flex items-center gap-3 rounded-full border-2 border-ink bg-ink px-5 py-2.5 text-white shadow-card">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
+            <span className="tagline-label text-sm font-extrabold tracking-[0.18em]">
               À propos de PROJEKTA
             </span>
           </div>
@@ -52,10 +52,10 @@ export function IntroSection() {
 
           <Link
             href="/a-propos"
-            className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 border-ink/15 px-6 py-3 text-sm font-bold text-ink transition-all duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+            className="group mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-800 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
           >
             <span>En savoir plus sur notre histoire et notre vision</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight strokeWidth={2.5} className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </ScrollReveal>
 

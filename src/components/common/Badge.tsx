@@ -19,22 +19,22 @@ export function Badge({
   size = "md",
 }: BadgeProps) {
   const variantStyles = {
-    primary: "bg-primary-50 text-primary-800 border-primary/25",
-    secondary: "bg-secondary-50 text-secondary-800 border-secondary/25",
-    accent: "bg-surface-muted text-ink border-ink/10",
-    outline: "bg-transparent text-ink-muted border-ink/15",
+    primary: "bg-primary-100 text-primary-900 border-primary/50",
+    secondary: "bg-secondary-100 text-secondary-900 border-secondary/50",
+    accent: "bg-surface-subtle text-ink border-ink/25",
+    outline: "bg-white text-ink border-ink/35",
     ink: "bg-ink text-white border-transparent",
   };
 
   const sizeStyles = {
-    sm: "tagline-label text-[10px] px-2.5 py-0.5",
-    md: "tagline-label text-[11px] px-3.5 py-1",
+    sm: "tagline-label text-[13px] font-extrabold px-4 py-1.5",
+    md: "tagline-label text-sm font-extrabold px-5 py-2",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border transition-colors",
+        "inline-flex items-center gap-2 rounded-full border-2 shadow-soft transition-colors",
         variantStyles[variant],
         sizeStyles[size],
         className

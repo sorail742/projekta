@@ -33,7 +33,7 @@ export function FeaturedProjects() {
             </div>
             <Link
               href="/realisations"
-              className="group inline-flex min-h-14 shrink-0 items-center gap-2.5 rounded-full border-2 border-ink/20 bg-white px-7 text-base font-bold text-ink transition-all duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+              className="group inline-flex min-h-14 shrink-0 items-center gap-3 rounded-full bg-ink px-8 text-base font-extrabold text-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-800 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
             >
               <span>Voir l&apos;espace réalisations</span>
               <ArrowRight
@@ -76,7 +76,7 @@ export function FeaturedProjects() {
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 border-white/40 px-8 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-[0.97]"
+                    className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-white px-8 text-base font-extrabold text-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-primary-100 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
                   >
                     Échanger sur votre besoin
                   </Link>
