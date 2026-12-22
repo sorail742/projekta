@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -17,16 +17,100 @@ interface MaskedTitleProps {
 /**
  * Cycle 26 (animation) — révélation des titres de section mot à mot
  * sous masque, logique adaptée des références de Sory (Active Theory,
- * Lusion, Rive) sans copier leur design. Avant : titres en graisse
- * fine qui apparaissaient en fondu pâle, impression « petite » vue
- * sur le site en ligne le 22 décembre. Après : chaque mot monte dans
- * son cadre (transform seul, 0,65 s, décalage 45 ms), le titre complet
+ * Lusion, Rive) sans copier leur design. Chaque mot monte dans son
+ * cadre (transform seul, 0,65 s, décalage 45 ms), le titre complet
  * reste lu d'un bloc par les lecteurs d'écran (aria-label), et
  * prefers-reduced-motion affiche le titre immédiatement, sans masque.
+ *
+ * Cycle 28 (correction urgente) — les titres étaient VISUELLEMENT
+ * INVISIBLES sur le site en ligne : chaque mot, déjà décalé à 112 %
+ * sous son masque overflow-hidden, était lui-même observé par
+ * whileInView avec amount 0,6. Or l'IntersectionObserver calcule la
+ * part visible après découpe par les ancêtres overflow-hidden : un mot
+ * caché sous son masque a une part visible de 0, le seuil de 60 %
+ * n'était donc jamais atteint et la révélation ne partait jamais.
+ *
+ * Correction : l'état de repos est VISIBLE (rendu serveur et sans JS
+ * compris, initial={false}). L'animation devient une amélioration
+ * progressive : au montage, on ne masque les mots que si le titre est
+ * encore hors écran, on observe le titre entier (jamais découpé), et
+ * un filet de sécurité revérifie la position réelle du titre à chaque
+ * défilement/redimensionnement si l'observateur ne se déclenche pas.
+ * Un titre déjà à l'écran au montage n'est jamais caché.
  */
+type MaskedTitlePhase = "visible" | "armed" | "revealed";
+
 export function MaskedTitle({ text, accentWords = [], className }: MaskedTitleProps) {
   const shouldReduceMotion = useReducedMotion();
   const words = text.split(" ");
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const hasRevealedRef = useRef(false);
+  const [phase, setPhase] = useState<MaskedTitlePhase>("visible");
+
+  useEffect(() => {
+    // Une fois révélé, un titre ne se recache plus jamais.
+    if (hasRevealedRef.current) return;
+    if (shouldReduceMotion) {
+      setPhase("visible");
+      return;
+    }
+    const node = titleRef.current;
+    if (!node) return;
+
+    const isNearViewport = () => {
+      const rect = node.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    };
+
+    // Titre déjà à l'écran (ou au-dessus après restauration du
+    // défilement) : on ne le cache jamais, il reste simplement visible.
+    if (isNearViewport()) return;
+
+    // Titre encore hors écran : on arme le masque hors de la vue,
+    // puis on révèle dès qu'il approche de l'écran.
+    setPhase("armed");
+
+    let done = false;
+    let observer: IntersectionObserver | null = null;
+    let safetyTimer = 0;
+
+    function cleanup() {
+      observer?.disconnect();
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+      window.clearTimeout(safetyTimer);
+    }
+
+    function reveal() {
+      if (done) return;
+      done = true;
+      hasRevealedRef.current = true;
+      setPhase("revealed");
+      cleanup();
+    }
+
+    // Filet de sécurité : si l'IntersectionObserver ne se déclenche
+    // pas (absent, bloqué, cas limite), la position réelle du titre
+    // est revérifiée à chaque défilement et redimensionnement.
+    function checkPosition() {
+      if (isNearViewport()) reveal();
+    }
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) reveal();
+        },
+        { rootMargin: "0px 0px 80px 0px", threshold: 0.2 }
+      );
+      observer.observe(node);
+    }
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition);
+    safetyTimer = window.setTimeout(checkPosition, 1200);
+
+    return cleanup;
+  }, [shouldReduceMotion]);
 
   if (shouldReduceMotion) {
     return (
@@ -44,7 +128,7 @@ export function MaskedTitle({ text, accentWords = [], className }: MaskedTitlePr
   }
 
   return (
-    <h2 aria-label={text} className={className}>
+    <h2 ref={titleRef} aria-label={text} className={className}>
       <span aria-hidden="true">
         {words.map((word, index) => (
           <React.Fragment key={index}>
@@ -55,14 +139,17 @@ export function MaskedTitle({ text, accentWords = [], className }: MaskedTitlePr
                   "inline-block will-change-transform",
                   accentWords.includes(word) && "text-accent-gradient"
                 )}
-                initial={{ y: "112%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once: true, amount: 0.6, margin: "0px 0px 80px 0px" }}
-                transition={{
-                  duration: 0.65,
-                  delay: index * 0.045,
-                  ease: EASE_PREMIUM,
-                }}
+                initial={false}
+                animate={{ y: phase === "armed" ? "112%" : "0%" }}
+                transition={
+                  phase === "revealed"
+                    ? {
+                        duration: 0.65,
+                        delay: index * 0.045,
+                        ease: EASE_PREMIUM,
+                      }
+                    : { duration: 0 }
+                }
               >
                 {word}
               </motion.span>
