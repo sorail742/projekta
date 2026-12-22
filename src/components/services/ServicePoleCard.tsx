@@ -67,7 +67,7 @@ export function ServicePoleCard({
         <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-primary-50 text-primary-700 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
           {getServiceIcon(service.iconName)}
         </span>
-        <span aria-hidden="true" className="text-5xl font-extrabold tracking-tight text-ink/[0.16] transition-transform duration-500 group-hover:-translate-y-1">
+        <span aria-hidden="true" className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-6xl font-extrabold tracking-tight text-transparent transition-transform duration-500 group-hover:-translate-y-1">
           {service.number}
         </span>
       </div>

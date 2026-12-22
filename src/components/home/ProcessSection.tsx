@@ -116,7 +116,7 @@ export function ProcessSection() {
                 >
                   Étape {step} sur 05
                 </span>
-                <h3 className="mt-2 hyphens-auto break-words text-[22px] font-extrabold leading-snug tracking-tight text-ink">
+                <h3 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-ink">
                   {title}
                 </h3>
                 <p className="mt-3 text-base font-medium leading-relaxed text-ink/75">

@@ -29,11 +29,11 @@ function MarqueeCopy({ decorative = false }: { decorative?: boolean }) {
           >
             <span
               aria-hidden="true"
-              className="text-xs font-semibold tracking-widest text-primary-300"
+              className="text-sm font-extrabold tracking-widest text-[#5EE089]"
             >
               {service.number}
             </span>
-            <span className="text-xl font-light tracking-tight text-white transition-colors duration-200 group-hover:text-primary-200 group-focus-visible:text-primary-200 sm:text-2xl">
+            <span className="text-xl font-extrabold tracking-tight text-white transition-colors duration-200 group-hover:text-primary-200 group-focus-visible:text-primary-200 sm:text-2xl">
               {service.title}
             </span>
           </Link>
