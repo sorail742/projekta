@@ -65,7 +65,7 @@ function ItemList({ items }: { items: string[] }) {
 const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
   "dev-web-mobile": {
     src: "/images/code-ecran-sombre.svg",
-    alt: "Ordinateur portable affichant du code coloré dans une pièce aux lumières bleues",
+    alt: "Mains d'un développeur africain écrivant du code sur un ordinateur portable",
   },
   "graphisme-identite": {
     src: "/images/espace-travail-design.svg",
@@ -77,7 +77,7 @@ const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
   },
   "reseaux-sociaux-comm": {
     src: "/images/reseaux-sociaux-mobile.svg",
-    alt: "Main tenant un téléphone affichant les icônes des réseaux sociaux",
+    alt: "Jeune professionnel africain souriant avec son téléphone, illustration des réseaux sociaux",
   },
   "formations-informatique": {
     src: "/images/formation-apprentissage.svg",

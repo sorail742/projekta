@@ -85,7 +85,7 @@ export default function DevisPage() {
             <div className="photo-reveal relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-ink/10 sm:aspect-[16/10] lg:aspect-[4/3]">
               <Image
                 src="/images/devis-cadrage.svg"
-                alt="Personne prenant des notes dans un carnet à côté d'un ordinateur portable, pendant le cadrage d'un projet"
+                alt="Professionnelle africaine avec son dossier devant une grande fenêtre lumineuse, pendant le cadrage d'un projet"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

@@ -163,7 +163,7 @@ export function HeroSection() {
             <div className="relative aspect-[16/10] overflow-hidden rounded-card shadow-card ring-1 ring-white/20">
               <Image
                 src="/images/formation-jeunes-laptop.svg"
-                alt="Deux jeunes élèves concentrés devant un ordinateur portable en classe"
+                alt="Jeune élève africaine concentrée devant un ordinateur en classe lumineuse"
                 fill
                 sizes="(max-width: 1024px) 58vw, 24vw"
                 className="object-cover"

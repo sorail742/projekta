@@ -73,20 +73,20 @@ function PoleDetails({ service }: { service: ServiceItem }) {
    public/, jamais présentées comme des réalisations clientes. */
 const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
   "graphisme-identite": {
-    src: "/image_fond.jpg",
-    alt: "Main robotique tenant des orbites lumineuses vertes, bleues et roses sur fond sombre",
+    src: "/images/graphisme-professionnelle.svg",
+    alt: "Graphiste africaine à son ordinateur portable dans un espace clair, illustration du domaine",
   },
   "portfolio-presence": {
-    src: "/images.jpg",
-    alt: "Main touchant un réseau de points lumineux reliés, symbole d'une présence en ligne",
+    src: "/images/presence-en-ligne-telephone.svg",
+    alt: "Jeune femme africaine souriante avec son téléphone, symbole d'une présence en ligne",
   },
   "reseaux-sociaux-comm": {
     src: "/images/creation-video-camera.svg",
-    alt: "Caméra professionnelle en tournage pour créer des contenus vidéo",
+    alt: "Cadreur africain derrière une caméra professionnelle en tournage pour créer des contenus vidéo",
   },
   "formations-informatique": {
-    src: "/formation.jpeg",
-    alt: "Doigt appuyant sur une touche bleue « Formation » au milieu d'un clavier d'ordinateur",
+    src: "/images/formation-eleves-portable.svg",
+    alt: "Deux jeunes élèves africains souriants devant un ordinateur portable en formation",
   },
 };
 
@@ -116,8 +116,8 @@ export default function ServicesPage() {
         </div>
         <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:col-span-5 lg:aspect-[4/5]">
           <Image
-            src="/atelier-numerique-image.jpg"
-            alt="Atelier numérique : des professionnels travaillent sur leurs ordinateurs"
+            src="/images/atelier-professionnelles.svg"
+            alt="Atelier numérique : des professionnelles africaines travaillent sur leurs ordinateurs"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 42vw"

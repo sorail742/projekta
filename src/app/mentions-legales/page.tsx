@@ -34,7 +34,7 @@ export default function MentionsLegalesPage() {
       badge="Cadre Réglementaire"
       titleLines={["Mentions", "Légales"]}
       imageSrc="/images/securite-code-vert.svg"
-      imageAlt="Personne travaillant sur un ordinateur affichant du code vert, ambiance cybersécurité"
+      imageAlt="Professionnelle africaine travaillant sur son ordinateur dans un bureau lumineux"
       imageCaption="Illustration — sécurité numérique"
       otherPageHref="/politique-de-confidentialite"
       otherPageLabel="Politique de confidentialité"

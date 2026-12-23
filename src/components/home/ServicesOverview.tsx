@@ -45,7 +45,7 @@ export function ServicesOverview() {
           <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-6">
             <Image
               src="/images/donnees-tableau-bord.svg"
-              alt="Tableau de bord de données et graphiques sur un ordinateur portable au bureau"
+              alt="Professionnelle africaine travaillant sur son ordinateur portable au bureau lumineux"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="expertise-photo object-cover"
