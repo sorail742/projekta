@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
   ArrowDown,
   ChevronDown,
+  ClipboardList,
   HelpCircle,
   Mail,
   MapPin,
@@ -15,7 +16,6 @@ import {
   StaggerGrid,
 } from "@/components/common/ScrollReveal";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { ContactFallbackLinks } from "@/components/contact/ContactFallbackLinks";
 import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 import { FAQS_DATA } from "@/data/faqs";
 
@@ -104,27 +104,49 @@ export default function ContactPage() {
         <StaggerGrid className="lg:col-span-5">
           <aside className="space-y-4">
           <StaggerCard>
-            <article className="group space-y-5 rounded-panel border-2 border-ink bg-ink p-6 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover sm:p-8">
-            <Badge variant="accent" className="border-white/15 bg-white/10 text-sm font-extrabold text-white">
+            {/* Cycle 84 (design, directive anti repetition de Sory) :
+                la carte WhatsApp sombre, copie du bouton du hero et
+                du panneau suivant, devient le guide propre a cette
+                page : quel canal choisir selon le besoin, en clair,
+                lignes en cascade elastique facon Rive, aucun bouton
+                repete, etat de repos visible, reduced-motion. */}
+            <article className="group space-y-5 rounded-panel border-2 border-primary/50 bg-[#EAF6EE] p-6 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8">
+            <Badge variant="accent" className="border-primary/40 bg-white text-sm font-extrabold text-ink">
               <MessageCircle aria-hidden="true" className="h-5 w-5 text-primary transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
-              Canal le plus rapide
+              Quel canal choisir ?
             </Badge>
-            <h2 className="text-[1.7rem] font-extrabold leading-tight tracking-[-0.01em] text-white sm:text-3xl">
-              Discutez directement avec nous sur{" "}
-              <span className="text-primary">WhatsApp</span>
+            <h2 className="text-[1.7rem] font-extrabold leading-tight tracking-[-0.01em] text-ink sm:text-3xl">
+              Le bon canal selon votre besoin
             </h2>
-            <p className="text-[17px] font-medium leading-relaxed text-white/85">
-              Échangez directement avec notre équipe. {RESPONSE_TIME_TEXT}
-            </p>
-            <a
-              href={COMPANY_INFO.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-cta-primary inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover active:translate-y-0 active:scale-[0.97]"
-            >
-              <MessageCircle aria-hidden="true" className="h-5 w-5" />
-              <span>Démarrer une conversation WhatsApp</span>
-            </a>
+            <ul className="pole-pop-list space-y-3">
+              <li className="flex items-start gap-4 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)]">
+                  <MessageCircle aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-lg font-extrabold leading-snug text-ink">WhatsApp, pour aller vite</span>
+                  <span className="mt-1 block text-base font-medium leading-relaxed text-ink/85">Une question courte, un premier échange, une photo de votre besoin.</span>
+                </span>
+              </li>
+              <li className="flex items-start gap-4 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-white shadow-card">
+                  <ClipboardList aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-lg font-extrabold leading-snug text-ink">Le formulaire, pour un projet</span>
+                  <span className="mt-1 block text-base font-medium leading-relaxed text-ink/85">Décrivez le besoin en détail, nous étudions tout avant de répondre.</span>
+                </span>
+              </li>
+              <li className="flex items-start gap-4 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)]">
+                  <Mail aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-lg font-extrabold leading-snug text-ink">L&apos;e-mail, pour l&apos;écrit</span>
+                  <span className="mt-1 block text-base font-medium leading-relaxed text-ink/85">Demandes détaillées et documents à transmettre.</span>
+                </span>
+              </li>
+            </ul>
           </article>
             </StaggerCard>
 
@@ -141,7 +163,7 @@ export default function ContactPage() {
               >
                 {COMPANY_INFO.email}
               </a>
-              <p className="mt-1 text-base font-medium text-ink/85">{RESPONSE_TIME_TEXT}</p>
+              <p className="mt-1 text-base font-medium text-ink/85">Pour les demandes écrites détaillées.</p>
             </div>
           </article>
             </StaggerCard>
@@ -178,7 +200,7 @@ export default function ContactPage() {
                 Localisation & Siège
               </h2>
               <p className="mt-1 text-lg font-extrabold text-ink sm:text-xl">
-                {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
+                {COMPANY_INFO.address.city},{' '}{COMPANY_INFO.address.country}
               </p>
               <p className="mt-1 text-base font-medium leading-relaxed text-ink/85">
                 Interventions en Guinée, dans la sous-région et à distance avec l&apos;international.
@@ -267,7 +289,6 @@ export default function ContactPage() {
               </li>
             </ol>
           </div>
-          <ContactFallbackLinks />
         </ScrollReveal>
       </section>
 
@@ -283,12 +304,12 @@ export default function ContactPage() {
                 Les réponses aux questions que nos clients nous posent le plus souvent, avant même le premier échange.
               </p>
             </div>
-            <div className="rounded-panel border-2 border-ink bg-ink p-7 text-white shadow-card sm:p-8 lg:col-span-5">
-              <p className="text-2xl font-extrabold leading-tight text-white">
+            <div className="rounded-panel border-2 border-secondary/50 bg-[#EAF2FA] p-7 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8 lg:col-span-5">
+              <p className="text-2xl font-extrabold leading-tight text-ink">
                 Une question plus précise ?
               </p>
-              <p className="mt-3 text-[17px] font-medium leading-relaxed text-white/85">
-                Votre question ne figure pas dans la liste ? Écrivez nous directement, un interlocuteur dédié vous répond.
+              <p className="mt-3 text-[17px] font-medium leading-relaxed text-ink/85">
+                Votre question ne figure pas dans la liste ? Écrivez-nous directement, un interlocuteur dédié vous répond.
               </p>
               <a
                 href={COMPANY_INFO.whatsappLink}

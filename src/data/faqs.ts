@@ -1,4 +1,4 @@
-import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
+
 
 export interface FaqItem {
   question: string;
@@ -28,7 +28,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     question: "Combien coûte un site web ou une prestation chez PROJEKTA ?",
     answer:
-      `Chaque projet numérique étant unique (type de fonctionnalités, volume de pages, délais, complexité graphique), nous établissons un devis personnalisé sans engagement. ${RESPONSE_TIME_TEXT} Vous pouvez faire une demande directement sur notre page 'Demander un devis'.`,
+      "Chaque projet numérique étant unique (type de fonctionnalités, volume de pages, délais, complexité graphique), nous établissons un devis personnalisé sans engagement. Vous pouvez faire une demande directement sur notre page 'Demander un devis'.",
     category: "devis",
   },
   {
@@ -52,7 +52,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     question: "Comment puis-je contacter PROJEKTA ?",
     answer:
-      `Vous pouvez nous contacter directement sur WhatsApp via le bouton dédié sur le site, par téléphone au ${COMPANY_INFO.phone} ou en renseignant notre formulaire de contact. ${RESPONSE_TIME_TEXT}`,
+      "Choisissez le canal qui vous convient en haut de cette page : WhatsApp pour aller vite, le formulaire pour décrire un projet, l'e-mail pour les demandes écrites. Toutes les coordonnées sont dans la colonne de gauche.",
     category: "general",
   },
 ];
