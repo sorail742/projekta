@@ -7,6 +7,15 @@ import { SERVICES_DATA } from "@/data/services";
 import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 69 (animation, références de Sory : Active Theory, Lusion,
+ * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 23 décembre 2026) : grand blanc vide sous le paragraphe de
+ * l'en-tête Pôles, colonne de texte inachevée face à la grande photo.
+ * Après : un sommaire vivant des 5 pôles remplit la colonne, chaque
+ * pôle en carte blanche pleine numérotée qui pop en cascade élastique
+ * façon Rive et mène à sa section de la page Services. État de repos
+ * visible, reduced-motion coupe tout, rien inventé.
+ *
  * Cycle 32 (animation) — les expertises deviennent des panneaux vivants.
  * Avant : « En savoir plus » en petites capitales de 12 px sans fond,
  * numéros quasi invisibles, survol presque imperceptible (constat du
@@ -46,14 +55,46 @@ export function ServicesOverview() {
     <section className="py-section border-b border-ink/5 bg-surface-muted">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 grid items-center gap-8 lg:mb-16 lg:grid-cols-12 lg:gap-12">
-          <SectionHeader
-            badge="Domaines d'expertise"
-            title="Nos 5 pôles de compétences numériques"
-            subtitle="Découvrez nos expertises complètes pensées pour répondre à chacun de vos défis, de la conception logicielle à la communication de marque."
-            align="left"
-            layout="stack"
-            className="mb-0 lg:col-span-6"
-          />
+          <div className="flex flex-col lg:col-span-6">
+            <SectionHeader
+              badge="Domaines d'expertise"
+              title="Nos 5 pôles de compétences numériques"
+              subtitle="Découvrez nos expertises complètes pensées pour répondre à chacun de vos défis, de la conception logicielle à la communication de marque."
+              align="left"
+              layout="stack"
+              className="mb-0"
+            />
+            <nav aria-label="Sommaire des 5 pôles" className="mt-8">
+              <ul className="pole-pop-list grid gap-3 sm:grid-cols-2">
+                {SERVICES_DATA.slice(0, 5).map((pole, index) => (
+                  <li
+                    key={pole.id}
+                    className={index === 4 ? "sm:col-span-2" : undefined}
+                  >
+                    <Link
+                      href={`/services#${pole.id}`}
+                      className="group flex min-h-14 items-center gap-3.5 rounded-2xl bg-white px-5 py-3.5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 active:scale-[0.98]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-[15px] font-extrabold text-white shadow-soft"
+                      >
+                        {pole.number}
+                      </span>
+                      <span className="text-base font-extrabold leading-snug text-ink">
+                        {pole.title}
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        strokeWidth={2.5}
+                        className="ml-auto h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1.5"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
           <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-6">
             <Image
               src="/images/donnees-tableau-bord.svg"

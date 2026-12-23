@@ -93,7 +93,7 @@ export function HeroSection() {
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white/35 px-9 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-[0.97]"
+              className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border-2 border-white bg-white px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:border-[#5EE089] hover:bg-[#5EE089] hover:shadow-[0_18px_44px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 active:translate-y-0 active:scale-[0.97]"
             >
               <span>Échanger sur WhatsApp</span>
             </a>
@@ -151,7 +151,8 @@ export function HeroSection() {
             {/* Ancrage local, informations déjà présentes dans le dépôt */}
             <p className="hero-mosaic-badge absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#07151C]/90 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/25 sm:right-5 sm:top-5">
               <MapPin aria-hidden="true" className="h-4 w-4 text-[#5EE089]" />
-              {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
+              {COMPANY_INFO.address.city},{" "}
+              {COMPANY_INFO.address.country}
             </p>
           </figure>
 
