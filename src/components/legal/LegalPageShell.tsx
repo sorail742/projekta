@@ -46,8 +46,7 @@ export function LegalPageShell({
           <div className="lg:col-span-7">
             <span
               aria-hidden="true"
-              className="block h-1 w-16 rounded-full bg-gradient-to-r from-primary to-[#2563EB]"
-            />
+              className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
             <Badge variant="ink" className="mt-6">
               {badge}
             </Badge>
@@ -100,7 +99,7 @@ export function LegalPageShell({
                 className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent"
               />
               <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/60 px-4 py-2 text-[15px] font-bold text-white backdrop-blur-sm sm:left-5 sm:text-base">
-                <span aria-hidden="true" className="h-2.5 w-2.5 bg-primary" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
                 {imageCaption}
               </p>
             </div>

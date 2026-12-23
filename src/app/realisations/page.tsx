@@ -31,7 +31,7 @@ export default function RealisationsPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <ScrollReveal className="lg:col-span-5">
             <div>
-              <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+              <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
               <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
                 Portfolio &amp; Réalisations
               </p>
@@ -75,7 +75,7 @@ export default function RealisationsPage() {
                   />
                   <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
                   <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
-                    <span aria-hidden="true" className="h-2.5 w-2.5 bg-primary" />
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
                     Développement web et mobile
                   </p>
                 </div>
@@ -90,7 +90,7 @@ export default function RealisationsPage() {
                     />
                     <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
                     <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
-                      <span aria-hidden="true" className="hidden h-2.5 w-2.5 bg-primary sm:block" />
+                      <span aria-hidden="true" className="hidden h-2.5 w-2.5 rounded-full bg-primary sm:block" />
                       Formation &amp; mentoring
                     </p>
                   </div>
@@ -104,7 +104,7 @@ export default function RealisationsPage() {
                     />
                     <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
                     <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
-                      <span aria-hidden="true" className="hidden h-2.5 w-2.5 bg-primary sm:block" />
+                      <span aria-hidden="true" className="hidden h-2.5 w-2.5 rounded-full bg-primary sm:block" />
                       Cadrage et suivi de projet
                     </p>
                   </div>
@@ -153,7 +153,7 @@ export default function RealisationsPage() {
             <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-14">
               <div className="lg:col-span-7">
                 <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-primary-300">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 bg-primary" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
                   Transparence &amp; Rigueur
                 </p>
                 <h2 className="mt-5 text-[clamp(2.4rem,4.5vw,3.9rem)] font-extrabold leading-[1.0] tracking-[-0.025em]">

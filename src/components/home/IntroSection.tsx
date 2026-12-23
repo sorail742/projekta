@@ -70,8 +70,7 @@ export function IntroSection() {
             />
             <span
               aria-hidden="true"
-              className="mt-7 block h-1.5 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC]"
-            />
+              className="pastilles-vivantes mt-7"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
             <p className="mt-7 max-w-2xl text-lg font-medium leading-[1.75] text-ink/80 sm:text-xl">
               {COMPANY_INFO.fullBio}
             </p>
@@ -143,10 +142,7 @@ export function IntroSection() {
               <span className="mt-3 block text-[17px] font-medium leading-relaxed text-ink/75">
                 {description}
               </span>
-              <span
-                aria-hidden="true"
-                className="mt-6 block h-1.5 w-14 origin-left rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC] transition-transform duration-500 group-hover:scale-x-[2.2]"
-              />
+              <span aria-hidden="true" className="pastilles-vivantes mt-6"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
             </StaggerCard>
           ))}
         </StaggerGrid>

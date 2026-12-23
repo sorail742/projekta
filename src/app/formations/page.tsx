@@ -150,10 +150,7 @@ export default function FormationsPage() {
               un projet à la clé.
             </h2>
             <div className="lg:col-span-5 lg:pb-2">
-              <div
-                aria-hidden="true"
-                className="h-1.5 w-28 rounded-full bg-gradient-to-r from-primary to-secondary"
-              />
+              <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
               <p className="mt-6 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
                 Moins de théorie abstraite, plus de code et de mini projets
                 concrets dès la première séance.

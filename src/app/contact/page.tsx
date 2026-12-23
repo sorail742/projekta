@@ -31,7 +31,7 @@ export default function ContactPage() {
           L'image est une illustration du domaine, pas une réalisation. */}
       <header className="mx-auto mb-10 grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:mb-12 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <ScrollReveal className="lg:col-span-6">
-          <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+          <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
           <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
             Échange &amp; Prise de Contact
           </p>

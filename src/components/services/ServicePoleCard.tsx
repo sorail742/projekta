@@ -116,7 +116,7 @@ export function ServicePoleCard({
             className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
           />
           <span className="absolute left-5 top-5 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-ink/90 px-4 text-base font-extrabold text-white shadow-card backdrop-blur-sm">
-            <span aria-hidden="true" className="h-1 w-6 rounded-full bg-[#5EE089]" />
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
             Pôle {service.number}
           </span>
           <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-extrabold text-ink shadow-card">

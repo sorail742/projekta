@@ -23,7 +23,7 @@ export function FeaturedProjects() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span aria-hidden="true" className="bg-accent-gradient block h-1 w-16 rounded-full" />
+              <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
               <p className="mt-5 text-base font-bold text-primary">
                 Portfolio &amp; Réalisations
               </p>
