@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -36,10 +37,10 @@ function getServiceIcon(name: string) {
 
 function ItemList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2.5 text-[15px] font-medium leading-relaxed text-ink/80">
+    <ul className="space-y-3 text-base font-medium leading-relaxed text-ink/85">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2">
-          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+          <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
           <span>{item}</span>
         </li>
       ))}
@@ -47,40 +48,96 @@ function ItemList({ items }: { items: string[] }) {
   );
 }
 
+
+/* Cycle 50 (design, références de Sory : Active Theory, Lusion, Rive —
+   logiques adaptées, aucun design copié) : les pôles 02 à 05 de
+   l'accueil deviennent des cartes éditoriales illustrées. Avant :
+   aucune image, titre de 22 px écrasé par le numéro de 60 px, bouton
+   contour fin façon champ de formulaire (constat du site en ligne le
+   23 décembre 2026). Après : grande image dominante en tête de carte
+   qui se dévoile et zoome au survol, pastille « Pôle 02 » sombre,
+   légende honnête « Illustration du domaine », titre de 28 px très
+   gras, écritures de 16-17 px et bouton noir plein de 56 px qui se
+   remplit de vert vif au survol, flèche élastique façon Rive.
+   Images déjà hébergées dans public/ (photos libres CC0 des cycles
+   25 et images du dépôt), jamais présentées comme des réalisations.
+   État de repos visible, reduced-motion coupe les mouvements. */
+const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
+  "dev-web-mobile": {
+    src: "/images/developpement-code.svg",
+    alt: "Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule",
+  },
+  "graphisme-identite": {
+    src: "/images/espace-travail-design.svg",
+    alt: "Espace de travail soigné avec un grand écran, une tablette graphique, une lampe et une plante sur un bureau en bois",
+  },
+  "portfolio-presence": {
+    src: "/images.jpg",
+    alt: "Main touchant un réseau de points lumineux reliés, symbole d'une présence en ligne",
+  },
+  "reseaux-sociaux-comm": {
+    src: "/atelier-numerique-image.jpg",
+    alt: "Une main touche un écran lumineux d'où s'échappent les icônes des services numériques",
+  },
+  "formations-informatique": {
+    src: "/images/formation-apprentissage.svg",
+    alt: "Jeunes apprenants concentrés devant un ordinateur, en train d'apprendre l'informatique ensemble",
+  },
+};
+
 export function ServicePoleCard({
   service,
   detailed = false,
 }: ServicePoleCardProps) {
+  const visual = POLE_VISUALS[service.id];
   const visiblePrestations = service.prestations.slice(0, detailed ? 4 : 3);
   const remainingPrestations = service.prestations.slice(detailed ? 4 : 3);
 
   return (
     <article
       id={detailed ? service.id : undefined}
-      className="group relative flex h-full flex-col overflow-hidden scroll-mt-32 rounded-card border border-ink/10 bg-white p-6 shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-card focus-within:-translate-y-1.5 focus-within:border-primary/50 sm:p-7"
+      className="group relative flex h-full flex-col overflow-hidden scroll-mt-32 rounded-card border border-ink/10 bg-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-within:-translate-y-2"
     >
       <span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary to-secondary transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-within:scale-x-100"
       />
-      <div className="flex items-center justify-between">
-        <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-primary-50 text-primary-700 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
-          {getServiceIcon(service.iconName)}
-        </span>
-        <span aria-hidden="true" className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-6xl font-extrabold tracking-tight text-transparent transition-transform duration-500 group-hover:-translate-y-1">
-          {service.number}
-        </span>
-      </div>
+      {visual && (
+        <figure className="relative aspect-[16/10] shrink-0 overflow-hidden">
+          <Image
+            src={visual.src}
+            alt={visual.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
+          />
+          <span className="absolute left-5 top-5 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-ink/90 px-4 text-base font-extrabold text-white shadow-card backdrop-blur-sm">
+            <span aria-hidden="true" className="h-1 w-6 rounded-full bg-[#5EE089]" />
+            Pôle {service.number}
+          </span>
+          <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-extrabold text-ink shadow-card">
+            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 [&>svg]:h-5 [&>svg]:w-5">
+              {getServiceIcon(service.iconName)}
+            </span>
+            Illustration du domaine
+          </span>
+        </figure>
+      )}
 
-      <h2 className="mt-5 text-[22px] font-extrabold leading-tight tracking-tight text-ink">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <h2 className="text-[28px] font-extrabold leading-[1.12] tracking-tight text-ink">
         {service.title}
       </h2>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink/75 sm:text-base">
+      <p className="mt-3 text-base font-medium leading-relaxed text-ink/80 sm:text-[17px]">
         {detailed ? service.fullDescription : service.shortDescription}
       </p>
 
       <div className="mt-5 border-t border-ink/10 pt-4">
-        <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">
+        <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-primary-700"><span aria-hidden="true" className="h-1 w-8 rounded-full bg-gradient-to-r from-primary to-secondary" />
           Prestations clés
         </h3>
         <div className="mt-3">
@@ -138,16 +195,17 @@ export function ServicePoleCard({
               ? `Demander un accompagnement pour ${service.title}`
               : `En savoir plus sur notre offre ${service.title}`
           }
-          className="cta-fill cta-fill-ink group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full border-2 border-ink bg-white px-5 text-[15px] font-extrabold text-ink transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:px-6 sm:text-base"
+          className="cta-fill cta-fill-green group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-ink px-6 text-base font-extrabold text-white shadow-card transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-[#0E281C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
         >
           <span>{detailed ? "Demander un accompagnement" : "En savoir plus"}</span>
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-[transform,background-color,color] duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/link:translate-x-1.5 group-hover/link:bg-[#5EE089] group-hover/link:text-[#0E281C]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/link:translate-x-1.5 group-hover/link:scale-110"
           >
             <ArrowRight className="h-5 w-5" strokeWidth={2.2} />
           </span>
         </Link>
+      </div>
       </div>
     </article>
   );
