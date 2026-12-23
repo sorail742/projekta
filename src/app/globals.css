@@ -846,6 +846,111 @@
   to { transform: scaleX(1); }
 }
 
+/* Cycle 49 (animation, demande de Sory le 23 décembre 2026 : des ombres
+   dessus et dessous, et une ombre qui réagit quand le curseur bouge ;
+   références Active Theory, Lusion, Rive adaptées, aucun design copié).
+   Système d'élévation unique pour tout le site : au repos, chaque carte,
+   grande image et grand bouton porte un liseré de lumière en haut
+   (dessus, inset) et une ombre douce teintée vert/bleu en bas (dessous).
+   Quand le curseur passe dessus, LivingShadows pose .shadow-live et la
+   position du pointeur : l'élément se soulève avec un ressort élastique
+   façon Rive, son ombre grandit et glisse à l'opposé du curseur, et un
+   halo vert/bleu suit le pointeur sur la surface, comme une lumière
+   premium façon Active Theory/Lusion. Transform et box-shadow
+   uniquement, aucun coût de mise en page ; tactile : l'appui enfonce
+   l'ombre ; prefers-reduced-motion coupe le suivi (JS) et les
+   transitions (bloc ci-dessous). */
+article,
+details,
+.shadow-soft,
+.shadow-card,
+a.min-h-14,
+button.min-h-14 {
+  transition:
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.shadow-soft {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(10, 35, 28, 0.05),
+    0 12px 26px -14px rgba(10, 35, 28, 0.22),
+    0 26px 48px -28px rgba(61, 116, 172, 0.28);
+}
+
+.shadow-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 4px rgba(10, 35, 28, 0.06),
+    0 18px 38px -16px rgba(10, 35, 28, 0.28),
+    0 38px 72px -34px rgba(61, 116, 172, 0.34);
+}
+
+a.min-h-14,
+button.min-h-14 {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(10, 35, 28, 0.14),
+    0 10px 24px -10px rgba(10, 35, 28, 0.38),
+    0 22px 44px -20px rgba(79, 167, 100, 0.42);
+}
+
+/* L'en-tête flotte au dessus de la page : ombre douce dessous. */
+header {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 14px 34px -22px rgba(10, 35, 28, 0.32);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shadow-live {
+    transform: translateY(-6px);
+    background-image: radial-gradient(
+      420px circle at var(--shadow-mx, 50%) var(--shadow-my, 50%),
+      rgba(79, 167, 100, 0.16),
+      rgba(61, 116, 172, 0.08) 45%,
+      transparent 68%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      calc(var(--shadow-dx, 0) * -14px) calc(26px + var(--shadow-dy, 0) * -8px)
+        44px -16px rgba(10, 35, 28, 0.34),
+      calc(var(--shadow-dx, 0) * -26px) calc(48px + var(--shadow-dy, 0) * -14px)
+        84px -36px rgba(61, 116, 172, 0.42),
+      0 0 0 1px rgba(79, 167, 100, 0.14);
+    transition:
+      box-shadow 0.18s ease-out,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  a.min-h-14.shadow-live,
+  button.min-h-14.shadow-live {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 0 rgba(10, 35, 28, 0.16),
+      calc(var(--shadow-dx, 0) * -10px) calc(20px + var(--shadow-dy, 0) * -6px)
+        36px -12px rgba(10, 35, 28, 0.42),
+      calc(var(--shadow-dx, 0) * -18px) calc(38px + var(--shadow-dy, 0) * -10px)
+        64px -24px rgba(79, 167, 100, 0.55);
+  }
+}
+
+/* Tactile et appui : l'élément s'enfonce, l'ombre se resserre dessous. */
+a.min-h-14:active,
+button.min-h-14:active {
+  box-shadow:
+    inset 0 2px 6px rgba(10, 35, 28, 0.22),
+    0 4px 12px -6px rgba(10, 35, 28, 0.34);
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
