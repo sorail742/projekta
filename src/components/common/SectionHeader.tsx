@@ -192,13 +192,17 @@ export function SectionHeader({
     right: "text-right items-end ml-auto",
   }[align];
 
-  const filet = (
-    <span aria-hidden="true" className="pastilles-vivantes">
-      <span className="pastille pastille-verte" />
-      <span className="pastille pastille-bleue" />
-      <span className="pastille pastille-encre" />
-    </span>
-  );
+  /* Cycle 81 (animation, références de Sory : Active Theory,
+     Lusion, Rive, logiques adaptées, aucun design copié). Avant
+     (vu en ligne le 23 décembre 2026) : les trois points vert,
+     bleu et noir répétés sous chaque titre de section, sans
+     fonction lisible, plus deux points dans chaque badge. Après :
+     un seul marqueur vivant, pastille dégradée vert vers bleu de
+     la marque avec halo qui respire de façon élastique façon Rive,
+     badge à un seul point et écriture agrandie, sous-titre en
+     encre pleine. État de repos visible, reduced-motion coupe le
+     halo, rien inventé, aucun tiret décoratif. */
+  const filet = <span aria-hidden="true" className="relative inline-flex h-5 w-5 shrink-0"><span className="absolute inset-0 rounded-full bg-primary/35 motion-safe:animate-ping" /><span className="relative h-5 w-5 rounded-full bg-gradient-to-br from-[#5EE089] via-primary to-secondary shadow-[0_6px_18px_rgba(79,167,100,0.55)] ring-4 ring-primary/15" /></span>;
 
   const badgePill = badge ? (
     <div
@@ -207,11 +211,10 @@ export function SectionHeader({
         dark ? "bg-white border-white text-ink" : "bg-ink border-ink text-white"
       )}
     >
-      <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
-      <span className="tagline-label text-sm font-extrabold tracking-[0.18em] uppercase">
+      <span className="h-3 w-3 shrink-0 rounded-full bg-gradient-to-br from-[#5EE089] to-secondary" />
+      <span className="tagline-label text-base font-extrabold tracking-[0.16em] uppercase">
         {badge}
       </span>
-      <span className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
     </div>
   ) : null;
 
@@ -230,8 +233,8 @@ export function SectionHeader({
         {subtitle && (
           <p
             className={cn(
-              "mt-6 text-lg sm:text-xl leading-relaxed font-medium",
-              dark ? "text-white/80" : "text-ink-muted"
+              "mt-6 text-lg sm:text-xl leading-relaxed font-semibold",
+              dark ? "text-white/90" : "text-ink/85"
             )}
           >
             {subtitle}
@@ -257,8 +260,8 @@ export function SectionHeader({
           {subtitle && (
             <p
               className={cn(
-                "mt-6 text-lg sm:text-xl leading-relaxed font-medium",
-                dark ? "text-white/80" : "text-ink-muted"
+                "mt-6 text-lg sm:text-xl leading-relaxed font-semibold",
+                dark ? "text-white/90" : "text-ink/85"
               )}
             >
               {subtitle}
