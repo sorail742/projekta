@@ -31,7 +31,6 @@ export default function ContactPage() {
           L'image est une illustration du domaine, pas une réalisation. */}
       <header className="mx-auto mb-10 grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:mb-12 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <ScrollReveal className="lg:col-span-6">
-          <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
           <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
             Échange &amp; Prise de Contact
           </p>
@@ -130,26 +129,26 @@ export default function ContactPage() {
             </StaggerCard>
 
           <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/10 bg-surface-muted p-5 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-card sm:p-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary shadow-card transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               <Mail aria-hidden="true" className="h-6 w-6" />
             </span>
             <div className="min-w-0">
               <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">Adresse e-mail</h2>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="mt-1 inline-flex min-h-11 items-center break-all text-base font-extrabold text-ink underline-offset-4 transition hover:text-primary hover:underline sm:text-lg"
+                className="mt-1 inline-flex min-h-11 items-center break-all text-lg font-extrabold text-ink underline-offset-4 transition hover:text-primary hover:underline sm:text-xl"
               >
                 {COMPANY_INFO.email}
               </a>
-              <p className="mt-1 text-[15px] font-medium text-ink/70">{RESPONSE_TIME_TEXT}</p>
+              <p className="mt-1 text-base font-medium text-ink/85">{RESPONSE_TIME_TEXT}</p>
             </div>
           </article>
             </StaggerCard>
 
           <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/10 bg-surface-muted p-5 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-card sm:p-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-secondary shadow-card transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               <Phone aria-hidden="true" className="h-6 w-6" />
             </span>
             <div>
@@ -158,11 +157,11 @@ export default function ContactPage() {
               </h2>
               <a
                 href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-                className="mt-1 inline-flex min-h-11 items-center text-base font-extrabold text-ink underline-offset-4 transition hover:text-primary hover:underline sm:text-lg"
+                className="mt-1 inline-flex min-h-11 items-center text-lg font-extrabold text-ink underline-offset-4 transition hover:text-primary hover:underline sm:text-xl"
               >
                 {COMPANY_INFO.phone}
               </a>
-              <p className="mt-1 text-[15px] font-medium text-ink/70">
+              <p className="mt-1 text-base font-medium text-ink/85">
                 Échanges directs et prise en charge rapide.
               </p>
             </div>
@@ -170,18 +169,18 @@ export default function ContactPage() {
             </StaggerCard>
 
           <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/10 bg-surface-muted p-5 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-card sm:p-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-primary shadow-card transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               <MapPin aria-hidden="true" className="h-6 w-6" />
             </span>
             <div>
               <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
                 Localisation & Siège
               </h2>
-              <p className="mt-1 text-base font-extrabold text-ink sm:text-lg">
+              <p className="mt-1 text-lg font-extrabold text-ink sm:text-xl">
                 {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
               </p>
-              <p className="mt-1 text-[15px] font-medium leading-relaxed text-ink/70">
+              <p className="mt-1 text-base font-medium leading-relaxed text-ink/85">
                 Interventions en Guinée, dans la sous-région et à distance avec l&apos;international.
               </p>
             </div>
@@ -190,8 +189,8 @@ export default function ContactPage() {
 
           {COMPANY_INFO.socialLinks.facebook && (
             <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/10 bg-surface-muted p-5 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-card sm:p-6">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-secondary shadow-card transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -209,17 +208,34 @@ export default function ContactPage() {
                   href={COMPANY_INFO.socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-extrabold text-ink underline-offset-4 transition hover:text-secondary hover:underline sm:text-lg"
+                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-lg font-extrabold text-ink underline-offset-4 transition hover:text-secondary hover:underline sm:text-xl"
                 >
                   Page Facebook officielle <span aria-hidden="true">↗</span>
                 </a>
-                <p className="mt-1 text-[15px] font-medium text-ink/70">
+                <p className="mt-1 text-base font-medium text-ink/85">
                   Suivez nos actualités, publications et projets récents.
                 </p>
               </div>
             </article>
             </StaggerCard>
           )}
+
+          <StaggerCard>
+            <article className="group space-y-4 rounded-panel border-2 border-ink bg-ink p-6 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8">
+              <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-[1.7rem]">
+                {RESPONSE_TIME_TEXT}
+              </h2>
+              <p className="text-[17px] font-medium leading-relaxed text-white/85">
+                Décrivez votre besoin, nous étudions votre demande en toute confidentialité et nous revenons vers vous avec un devis gratuit, sans engagement.
+              </p>
+              <a
+                href="/devis"
+                className="cta-fill cta-fill-white group inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-base font-extrabold text-ink transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
+              >
+                <span>Demander un devis gratuit</span>
+              </a>
+            </article>
+          </StaggerCard>
         </aside>
         </StaggerGrid>
 
@@ -231,32 +247,54 @@ export default function ContactPage() {
 
       <section className="mx-auto mt-14 max-w-7xl border-t border-ink/10 px-4 pt-12 sm:px-6 lg:mt-16 lg:px-8">
         <ScrollReveal>
-          <header className="mb-10 max-w-4xl">
-          <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">Questions fréquentes</span>
-          <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
-            Tout ce que vous devez savoir avant de nous contacter
-          </h2>
+          <header className="mb-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">Questions fréquentes</span>
+              <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
+                Tout ce que vous devez savoir avant de nous contacter
+              </h2>
+              <p className="mt-5 max-w-[36rem] text-lg font-medium leading-relaxed text-ink/85">
+                Les réponses aux questions que nos clients nous posent le plus souvent, avant même le premier échange.
+              </p>
+            </div>
+            <div className="rounded-panel border-2 border-ink bg-ink p-7 text-white shadow-card sm:p-8 lg:col-span-5">
+              <p className="text-2xl font-extrabold leading-tight text-white">
+                {RESPONSE_TIME_TEXT}
+              </p>
+              <p className="mt-3 text-[17px] font-medium leading-relaxed text-white/85">
+                Votre question ne figure pas dans la liste ? Écrivez nous directement, un interlocuteur dédié vous répond.
+              </p>
+              <a
+                href={COMPANY_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-cta-primary mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
+              >
+                <MessageCircle aria-hidden="true" className="h-5 w-5" />
+                <span>Poser ma question sur WhatsApp</span>
+              </a>
+            </div>
           </header>
         </ScrollReveal>
 
         <StaggerGrid className="grid gap-3 md:grid-cols-2">
-          {FAQS_DATA.slice(0, 4).map((faq) => (
+          {FAQS_DATA.map((faq) => (
             <StaggerCard key={faq.question} className="h-full">
-            <details className="smooth-details group h-full rounded-card border-2 border-ink/10 bg-surface-muted px-6 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-ink/25 hover:shadow-card">
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 py-3 text-base font-extrabold text-ink focus-visible:outline sm:text-lg">
-                <span className="flex items-start gap-2.5">
+            <details className="smooth-details group h-full rounded-card border-2 border-ink/15 bg-white px-6 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none">
+              <summary className="flex min-h-20 cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-ink focus-visible:outline sm:text-xl">
+                <span className="flex items-start gap-3.5">
                   <HelpCircle
                     aria-hidden="true"
-                    className="mt-0.5 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                    className="mt-0.5 h-9 w-9 shrink-0 rounded-full bg-primary p-2 text-white shadow-[0_8px_22px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
                   />
                   {faq.question}
                 </span>
                 <ChevronDown
                   aria-hidden="true"
-                  className="h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180"
+                  className="h-10 w-10 shrink-0 rounded-full bg-ink p-2.5 text-white transition-transform duration-300 group-open:rotate-180"
                 />
               </summary>
-              <p className="pb-6 pl-9 text-[17px] font-medium leading-relaxed text-ink/80">
+              <p className="pb-7 pl-12 text-[17px] font-medium leading-relaxed text-ink/85">
                 {faq.answer}
               </p>
             </details>
