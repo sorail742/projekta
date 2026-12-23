@@ -11,6 +11,7 @@ import {
   ProjectItem,
 } from "@/data/projects";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { SERVICES_DATA } from "@/data/services";
 
 export default function RealisationsPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -148,7 +149,76 @@ export default function RealisationsPage() {
       {/* Contenu principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {authorizedProjects.length === 0 ? (
-          /* État d'attente élégant et transparent : aucune fausse réalisation */
+          <>
+          {/* Cycle 60 : les domaines reels en grandes cartes, aucune fausse realisation */}
+          <ScrollReveal>
+            <div className="mb-10 max-w-4xl">
+              <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
+              <h2 className="mt-5 text-[clamp(2.4rem,4.5vw,3.9rem)] font-extrabold leading-[1.0] tracking-[-0.025em] text-ink">
+                Ce que nous pouvons construire pour vous
+              </h2>
+              <p className="mt-5 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
+                En attendant la publication de nos premières réalisations
+                validées, voici nos cinq domaines d&apos;intervention, tels
+                qu&apos;ils sont présentés sur la page Services.
+              </p>
+            </div>
+          </ScrollReveal>
+          <div className="mb-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {SERVICES_DATA.map((service, index) => (
+              <ScrollReveal key={service.id} delay={index * 0.06} className="h-full">
+                <article className="group flex h-full flex-col rounded-panel border-2 border-ink/10 bg-white p-8 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-card-hover sm:p-9">
+                  <div className="flex items-start justify-between gap-4">
+                    <span aria-hidden="true" className="text-6xl font-extrabold leading-none tracking-[-0.03em] text-primary">
+                      {service.number}
+                    </span>
+                    <span aria-hidden="true" className="pastilles-vivantes mt-2"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
+                  </div>
+                  <h3 className="mt-6 text-[1.7rem] font-extrabold leading-[1.12] tracking-[-0.02em] text-ink">
+                    {service.title}
+                  </h3>
+                  <p className="mt-4 text-[17px] font-medium leading-relaxed text-ink/80">
+                    {service.shortDescription}
+                  </p>
+                  <ul className="mb-8 mt-6 space-y-3">
+                    {service.prestations.slice(0, 3).map((prestation) => (
+                      <li key={prestation} className="flex items-start gap-3 text-base font-bold leading-snug text-ink">
+                        <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                        <span>{prestation}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={`/services#${service.id}`}
+                    className="mt-auto inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97]"
+                  >
+                    <span>Voir ce domaine</span>
+                    <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </article>
+              </ScrollReveal>
+            ))}
+            <ScrollReveal delay={0.3} className="h-full">
+              <article className="group flex h-full flex-col rounded-panel bg-ink p-8 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover sm:p-9">
+                <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
+                <h3 className="mt-6 text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.02em]">
+                  Votre projet sera peut-être le premier publié ici
+                </h3>
+                <p className="mb-8 mt-4 text-[17px] font-medium leading-relaxed text-white/85">
+                  Site, application, identité visuelle, présence numérique
+                  ou formation : parlons de votre besoin, sans engagement.
+                </p>
+                <Link
+                  href="/devis"
+                  className="hero-cta-primary group/btn mt-auto inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-8 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
+                >
+                  <span>Demander un devis gratuit</span>
+                  <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                </Link>
+              </article>
+            </ScrollReveal>
+          </div>
+          {/* État d'attente élégant et transparent : aucune fausse réalisation */}
           <ScrollReveal delay={0.1}>
             <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-14">
               <div className="lg:col-span-7">
@@ -180,6 +250,7 @@ export default function RealisationsPage() {
               </div>
             </div>
           </ScrollReveal>
+          </>
         ) : (
           /* Grille des réalisations réelles autorisées */
           <motion.div
