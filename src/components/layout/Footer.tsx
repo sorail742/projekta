@@ -122,7 +122,7 @@ export function Footer() {
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
               />
               Navigation
             </h3>
@@ -156,7 +156,7 @@ export function Footer() {
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
               />
               Nos 5 Expertises
             </h3>
@@ -181,7 +181,7 @@ export function Footer() {
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-8 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC]"
               />
               Contact Direct
             </h3>

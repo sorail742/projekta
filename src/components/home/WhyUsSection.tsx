@@ -32,7 +32,7 @@ import { RESPONSE_TIME_TEXT } from "@/data/company";
  */
 export function WhyUsSection() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-ink/5 relative overflow-hidden">
+    <section className="py-16 sm:py-14 lg:py-16 bg-white border-b border-ink/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <SectionHeader
@@ -132,7 +132,7 @@ export function WhyUsSection() {
                     Proximité & Conseil
                   </span>
                   <h3 className="text-2xl sm:text-[1.75rem] font-extrabold text-ink leading-[1.15] tracking-[-0.01em] [word-spacing:0.04em]">
-                    Accompagnement dédié pas-à-pas
+                    Accompagnement dédié pas à pas
                   </h3>
                   <p className="mt-3 text-base sm:text-[17px] text-ink-muted leading-relaxed font-medium">
                     Un interlocuteur unique et disponible vous guide de l&apos;expression initiale de vos besoins jusqu&apos;à la livraison finale et la formation de vos équipes.

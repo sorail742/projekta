@@ -94,7 +94,7 @@ export default function ServicesPage() {
   const [featured, ...poles] = SERVICES_DATA;
 
   return (
-    <div className="pb-24 pt-36 md:pb-32 md:pt-44">
+    <div className="pb-14 pt-28 md:pb-16 md:pt-32">
       {/* En-tête éditorial : filet vert, grand titre d'une pièce, sommaire numéroté */}
       <header className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -125,7 +125,7 @@ export default function ServicesPage() {
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
           <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
-            <span aria-hidden="true" className="h-1 w-8 shrink-0 rounded-full bg-[#5EE089]" />
+            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
             Cinq expertises, un seul partenaire
           </figcaption>
         </figure>
@@ -164,7 +164,7 @@ export default function ServicesPage() {
           >
             <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6 lg:p-14">
               <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.14em] text-primary">
-                <span aria-hidden="true" className="h-1 w-10 rounded-full bg-primary" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
                 Pôle {featured.number}
               </p>
               <h2 className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-white">
@@ -200,8 +200,8 @@ export default function ServicesPage() {
                 className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent"
               />
               <figcaption className="absolute bottom-5 left-6 flex items-center gap-3 text-base font-bold text-white">
-                <span aria-hidden="true" className="h-1 w-10 shrink-0 rounded-full bg-primary" />
-                Développement web et mobile — illustration du domaine
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                Développement web et mobile : illustration du domaine
               </figcaption>
             </figure>
           </article>
@@ -217,7 +217,7 @@ export default function ServicesPage() {
               <ScrollReveal key={service.id}>
                 <article
                   id={service.id}
-                  className="group grid scroll-mt-32 items-start gap-8 border-b border-ink/10 py-10 last:border-b-0 lg:grid-cols-12 lg:gap-14 lg:py-14"
+                  className="group grid scroll-mt-32 items-start gap-8 border-b border-ink/10 py-8 last:border-b-0 lg:grid-cols-12 lg:gap-14 lg:py-10"
                 >
                   <figure
                     className={`relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:sticky lg:top-32 lg:col-span-5 lg:aspect-auto lg:h-[540px] ${
@@ -242,9 +242,9 @@ export default function ServicesPage() {
                       {service.number}
                     </span>
                     <figcaption className="absolute bottom-5 left-6 right-6 flex items-center gap-3 text-base font-bold text-white">
-                      <span aria-hidden="true" className="h-1 w-10 shrink-0 rounded-full bg-primary" />
+                      <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
                       <span>
-                        {service.title} — illustration du domaine
+                        {service.title} : illustration du domaine
                       </span>
                     </figcaption>
                   </figure>
@@ -254,7 +254,7 @@ export default function ServicesPage() {
                     }`}
                   >
                     <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.14em] text-primary-700">
-                      <span aria-hidden="true" className="h-1 w-10 rounded-full bg-primary" />
+                      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
                       Pôle {service.number}
                     </p>
                     <h2 className="mt-5 max-w-2xl text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
@@ -287,7 +287,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section data-hide-floating-actions className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:mt-20 lg:px-8">
+      <section data-hide-floating-actions className="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:mt-14 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary">

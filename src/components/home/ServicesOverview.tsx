@@ -55,7 +55,7 @@ export function ServicesOverview() {
               className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"
             />
             <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
-              <span aria-hidden="true" className="h-1 w-8 shrink-0 rounded-full bg-[#5EE089]" />
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
               Présence numérique et services en ligne
             </figcaption>
           </figure>
@@ -83,7 +83,7 @@ export function ServicesOverview() {
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-primary/20 text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
                   <Code2 aria-hidden="true" className="h-7 w-7" strokeWidth={1.8} />
                 </span>
-                <span className="h-1 w-10 shrink-0 rounded-full bg-[#5EE089]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" aria-hidden="true" />
                 <span className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
                   Pôle {featured.number} · Cœur de métier
                 </span>
@@ -97,7 +97,7 @@ export function ServicesOverview() {
               </p>
 
               <ul className="relative mt-7 grid gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-[15px] font-medium leading-relaxed text-white/90 sm:grid-cols-2 sm:text-base">
-                {featured.prestations.slice(0, 4).map((item) => (
+                {featured.prestations.slice(0, 6).map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"

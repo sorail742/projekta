@@ -31,7 +31,7 @@ export default function PolitiqueConfidentialitePage() {
       titleLines={["Politique de", "Confidentialité"]}
       imageSrc="/images/securite-interface.svg"
       imageAlt="Jeune professionnelle africaine ouvrant son ordinateur portable près d'une fenêtre lumineuse"
-      imageCaption="Illustration — protection des données"
+      imageCaption="Illustration : protection des données"
       otherPageHref="/mentions-legales"
       otherPageLabel="Mentions légales"
     >

@@ -39,7 +39,7 @@ export function LegalPageShell({
   children,
 }: LegalPageShellProps) {
   return (
-    <div className="pb-24 pt-32 md:pb-32 md:pt-40">
+    <div className="pb-14 pt-28 md:pb-16 md:pt-32">
       {/* En-tête éditorial : titre massif à gauche, grande image à droite */}
       <div className="mx-auto mb-14 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -100,7 +100,7 @@ export function LegalPageShell({
                 className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent"
               />
               <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/60 px-4 py-2 text-[15px] font-bold text-white backdrop-blur-sm sm:left-5 sm:text-base">
-                <span aria-hidden="true" className="h-px w-8 bg-primary" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 bg-primary" />
                 {imageCaption}
               </p>
             </div>

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 /** Manifeste web (cycle 56) : identité PROJEKTA claire pour les navigateurs. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "PROJEKTA — Innovation • Technology • Projects",
+    name: "PROJEKTA : Innovation • Technology • Projects",
     short_name: "PROJEKTA",
     description:
       "PROJEKTA, entreprise numérique à Conakry : développement web et mobile, design, réseaux sociaux et formation informatique en Guinée.",

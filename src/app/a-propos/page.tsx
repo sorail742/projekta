@@ -29,7 +29,7 @@ export default function AProposPage() {
   // TODO: Remplacer cette illustration par une photo authentique de PROJEKTA lorsqu'elle sera disponible.
   // TODO: Ajouter une photo et une présentation du fondateur après réception des éléments authentiques.
   return (
-    <div className="pt-36 pb-24 md:pt-44 md:pb-32">
+    <div className="pt-28 pb-14 md:pt-32 md:pb-16">
       {/* En-tête de page aéré */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14 lg:mb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -58,7 +58,7 @@ export default function AProposPage() {
             />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
             <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
-              <span aria-hidden="true" className="h-1 w-8 shrink-0 rounded-full bg-[#5EE089]" />
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
               Illustration de nos domaines d&apos;intervention
             </figcaption>
           </figure>
@@ -66,7 +66,7 @@ export default function AProposPage() {
       </div>
 
       {/* Histoire & Origine */}
-      <section className="bg-surface-muted/60 py-20 lg:py-28 border-y border-ink/5">
+      <section className="bg-surface-muted/60 py-14 lg:py-16 border-y border-ink/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <ScrollReveal className="lg:col-span-6 space-y-6">
@@ -88,7 +88,7 @@ export default function AProposPage() {
                     className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
                   />
                   <p className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-base font-bold text-white sm:p-7 sm:text-lg">
-                    <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
+                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-primary" />
                     Web &amp; mobile · Identité visuelle · Formations pratiques
                   </p>
                 </div>
@@ -96,7 +96,7 @@ export default function AProposPage() {
                   <span className="font-semibold text-ink">
                     Le métier, en vrai : concevoir et coder.
                   </span>{" "}
-                  Illustration libre de droits — pas une photo de
+                  Illustration libre de droits, pas une photo de
                   l&apos;équipe PROJEKTA.
                 </figcaption>
               </figure>
@@ -168,7 +168,7 @@ export default function AProposPage() {
       </section>
 
       {/* Valeurs fondamentales */}
-      <section className="py-16 lg:py-20 bg-white border-b border-ink/5">
+      <section className="py-12 lg:py-16 bg-white border-b border-ink/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12 lg:gap-14">
@@ -243,7 +243,7 @@ export default function AProposPage() {
       </section>
 
       {/* Engagement client & Approche */}
-      <section className="py-20 lg:py-24 bg-surface-muted/40">
+      <section className="py-14 lg:py-16 bg-surface-muted/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="p-8 sm:p-14 rounded-3xl bg-ink text-white shadow-card border border-white/10">
