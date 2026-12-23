@@ -177,7 +177,7 @@ export function HeroSection() {
 
           <div className="hero-response-card group flex flex-1 flex-col justify-between gap-4 rounded-card bg-white p-6 text-[#07151C] shadow-card ring-1 ring-white/40 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 sm:p-7">
             <div className="flex items-start justify-between gap-4">
-              <p className="text-[clamp(2.6rem,4vw,3.6rem)] font-extrabold leading-none tracking-tight">
+              <p className="whitespace-nowrap text-[clamp(2.4rem,3.4vw,3.4rem)] font-extrabold leading-none tracking-tight">
                 24–48<span className="text-[#2E7D46]"> h</span>
               </p>
               <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C]">
@@ -188,7 +188,7 @@ export function HeroSection() {
             <p className="text-lg font-extrabold leading-snug">{RESPONSE_TIME_TEXT}</p>
             <Link
               href="/devis"
-              className="hero-cta-primary inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#5EE089] px-7 py-3.5 text-base font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
+              className="hero-cta-primary inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#5EE089] px-6 py-3.5 text-base font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
             >
               <span>Demander un devis</span>
               <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />

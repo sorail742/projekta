@@ -19,6 +19,15 @@ const NAV_LINKS = [
 ];
 
 /**
+ * Cycle 52 (animation, références de Sory : Active Theory, Lusion,
+ * Rive — logiques adaptées, aucun design copié) : l'en-tête passe
+ * enfin à l'échelle du reste du site. Avant : logo fin peu lisible,
+ * liens 15 px, boutons 52 px, WhatsApp en contour fin presque vide.
+ * Après : logo agrandi qui réagit en ressort au survol, liens 16 px
+ * très gras sur 56 px, WhatsApp plein (blanc sur hero sombre, encre
+ * sur fond clair), bouton devis vert 56 px texte 16 px, actions
+ * mobiles 56 px. Textes et liens inchangés.
+ *
  * Cycle 36 (animation, références de Sory : Active Theory, Lusion,
  * Rive — logiques adaptées, aucun design copié) : la navigation
  * devient vivante et lisible d'un coup d'œil. Logo agrandi, liens
@@ -95,7 +104,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "nav-link group relative inline-flex min-h-12 items-center rounded-full px-3.5 py-2.5 text-[15px] font-bold tracking-tight transition-colors duration-250",
+                    "nav-link group relative inline-flex min-h-14 items-center rounded-full px-4 py-3 text-base font-extrabold tracking-tight transition-colors duration-250",
                     isDarkHero ? "nav-link-dark" : "nav-link-light",
                     isDarkHero
                       ? isActive
@@ -134,10 +143,10 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "group hidden min-h-[52px] items-center gap-2 rounded-full border-2 px-5 text-sm font-extrabold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] 2xl:inline-flex",
+                "group hidden min-h-14 items-center gap-2.5 rounded-full px-6 text-base font-extrabold shadow-card transition duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] 2xl:inline-flex",
                 isDarkHero
-                  ? "border-white/35 bg-white/10 text-white hover:border-white hover:bg-white/20"
-                  : "border-ink/15 bg-white text-ink hover:border-primary hover:text-primary-700"
+                  ? "bg-white text-ink hover:bg-[#E8F7EE]"
+                  : "bg-ink text-white hover:bg-[#0E281C]"
               )}
               title="Discuter directement sur WhatsApp"
             >
@@ -154,7 +163,7 @@ export function Navbar() {
             <Link
               href="/devis"
               className={cn(
-                "nav-cta group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#5EE089] px-7 text-[15px] font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_16px_40px_rgba(94,224,137,0.5)] active:translate-y-0 active:scale-[0.97]"
+                "nav-cta group inline-flex min-h-14 items-center gap-2.5 rounded-full bg-[#5EE089] px-8 text-base font-extrabold text-[#0E281C] shadow-[0_14px_38px_rgba(94,224,137,0.45)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_20px_48px_rgba(94,224,137,0.55)] active:translate-y-0 active:scale-[0.97]"
               )}
             >
               <span>Demander un devis</span>
@@ -170,7 +179,7 @@ export function Navbar() {
             <Link
               href="/devis"
               className={cn(
-                "nav-cta inline-flex min-h-[52px] min-w-[76px] items-center justify-center rounded-full bg-[#5EE089] px-5 text-sm font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.4)] transition duration-300 active:scale-[0.97]"
+                "nav-cta inline-flex min-h-14 min-w-[84px] items-center justify-center rounded-full bg-[#5EE089] px-6 text-base font-extrabold text-[#0E281C] shadow-[0_14px_38px_rgba(94,224,137,0.45)] transition duration-300 active:scale-[0.97]"
               )}
             >
               Devis
@@ -179,7 +188,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={cn(
-                "flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full border-2 p-3 transition duration-300 active:scale-[0.94]",
+                "flex min-h-14 min-w-14 items-center justify-center rounded-full border-2 p-3 transition duration-300 active:scale-[0.94]",
                 isDarkHero
                   ? "border-white/35 text-white hover:bg-white/10"
                   : "border-ink/15 text-ink hover:bg-surface-muted"
@@ -229,7 +238,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full border-2 border-ink/15 text-ink transition duration-300 hover:bg-surface-muted active:scale-[0.94]"
+              className="flex min-h-14 min-w-14 items-center justify-center rounded-full border-2 border-ink/15 text-ink transition duration-300 hover:bg-surface-muted active:scale-[0.94]"
               aria-label="Fermer le menu de navigation"
               autoFocus
             >
