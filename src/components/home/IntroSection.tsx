@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Layers, Palette } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
@@ -14,72 +15,138 @@ const COMMITMENTS = [
     description:
       "Des solutions techniques qui s'adaptent à vos besoins réels, sans complexité superflue.",
     icon: Layers,
+    iconClassName: "bg-[#2E7D46]",
   },
   {
     title: "Valorisation de marque",
     description:
       "Une image de prestige pour gagner la confiance immédiate de vos partenaires et clients.",
     icon: Palette,
+    iconClassName: "bg-[#3D74AC]",
   },
   {
     title: "Montée en compétences",
     description:
       "Des formations pragmatiques pour rendre le numérique accessible à tous les profils.",
     icon: GraduationCap,
+    iconClassName: "bg-[#2E7D46]",
   },
 ];
 
+/**
+ * Cycle 48 (design, page Accueil — références de Sory : Active
+ * Theory, Lusion, Rive, logiques adaptées, aucun design copié).
+ * Direction : la présentation de Projekta devient une couverture
+ * éditoriale, titre massif et grande photo du métier côte à côte.
+ * Avant, vu sur le site en ligne : aucune image dans la section,
+ * titre plafonné, trois petites cartes plates à icônes pâles de
+ * 44 px — la section la plus en retard de l'accueil. Après : titre
+ * très grand révélé mot à mot sous masque, filet dégradé de
+ * marque, grande photo qui se dévoile et zoome au survol avec
+ * légende honnête, bouton vert plein de 56 px, et les trois
+ * engagements en grandes cartes qui se soulèvent avec icônes
+ * pleines élastiques façon Rive. Textes et liens inchangés, rien
+ * d'inventé. La photo est l'illustration libre CC0 déjà hébergée
+ * dans le dépôt (cycle 25), pas une photo de l'équipe.
+ */
 export function IntroSection() {
   return (
-    <section className="py-section bg-white border-b border-ink/5">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
-          <div className="mb-6 inline-flex items-center gap-3 rounded-full border-2 border-ink bg-ink px-5 py-2.5 text-white shadow-card">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
-            <span className="tagline-label text-sm font-extrabold tracking-[0.18em]">
-              À propos de PROJEKTA
-            </span>
-          </div>
+    <section className="relative overflow-hidden border-b border-ink/5 bg-white py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <ScrollReveal className="lg:col-span-6">
+            <div className="mb-7 inline-flex items-center gap-3 rounded-full border-2 border-ink bg-ink px-5 py-2.5 text-white shadow-card">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
+              <span className="tagline-label text-[15px] font-extrabold tracking-[0.18em] sm:text-base">
+                À propos de PROJEKTA
+              </span>
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
+            </div>
 
-          <MaskedTitle
-            text="L'allié stratégique de votre réussite à l'ère du numérique"
-            accentWords={["numérique"]}
-            className="text-[2rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
-          />
-          <p className="mt-6 text-lg font-medium leading-relaxed text-ink-muted sm:text-xl">
-            {COMPANY_INFO.fullBio}
-          </p>
+            <MaskedTitle
+              text="L'allié stratégique de votre réussite à l'ère du numérique"
+              accentWords={["numérique"]}
+              className="text-[clamp(2.6rem,5vw,4.3rem)] font-extrabold leading-[1.0] tracking-[-0.02em] text-ink"
+            />
+            <span
+              aria-hidden="true"
+              className="mt-7 block h-1.5 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC]"
+            />
+            <p className="mt-7 max-w-2xl text-lg font-medium leading-[1.75] text-ink/80 sm:text-xl">
+              {COMPANY_INFO.fullBio}
+            </p>
 
-          <Link
-            href="/a-propos"
-            className="group mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-800 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
-          >
-            <span>En savoir plus sur notre histoire et notre vision</span>
-            <ArrowRight strokeWidth={2.5} className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
-          </Link>
-        </ScrollReveal>
+            <Link
+              href="/a-propos"
+              className="hero-cta-primary group mt-9 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_18px_44px_rgba(94,224,137,0.45)] active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 sm:w-auto"
+            >
+              <span>En savoir plus sur notre histoire et notre vision</span>
+              <ArrowRight
+                aria-hidden="true"
+                strokeWidth={2.5}
+                className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
+              />
+            </Link>
+          </ScrollReveal>
 
-        {/* Cycle 18 : les trois engagements arrivent en cascade,
-            comme les cartes des autres sections de l'accueil. */}
-        <StaggerGrid
-          as="ul"
-          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1"
-        >
-          {COMMITMENTS.map(({ title, description, icon: Icon }) => (
+          <ScrollReveal className="lg:col-span-6">
+            <figure className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-gradient-to-br from-[#2E7D46] to-[#3D74AC]"
+              />
+              <div className="photo-reveal group relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card ring-1 ring-ink/10 sm:aspect-[16/11]">
+                <Image
+                  src="/images/developpement-code.svg"
+                  alt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
+                  fill
+                  sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#07151C]/70 via-transparent to-transparent"
+                />
+                <span className="absolute left-5 top-5 inline-flex items-center gap-2.5 rounded-full bg-[#07151C]/90 px-4 py-2 text-[13px] font-extrabold tracking-[0.14em] text-white ring-1 ring-white/25 sm:left-6 sm:top-6 sm:text-sm">
+                  INNOVATION • TECHNOLOGY • PROJECTS
+                </span>
+                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                  <span className="inline-flex max-w-full flex-col gap-0.5 rounded-3xl bg-[#07151C]/90 px-5 py-3.5 text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:rounded-full sm:px-6">
+                    <span className="text-base font-extrabold leading-snug sm:text-lg">
+                      Concevoir, coder, former : le métier Projekta
+                    </span>
+                    <span className="text-[13px] font-semibold text-white/80 sm:text-sm">
+                      Illustration libre de droits (CC0), pas une photo de l&apos;équipe
+                    </span>
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          </ScrollReveal>
+        </div>
+
+        <StaggerGrid as="ul" className="mt-16 grid gap-6 md:grid-cols-3 lg:mt-20">
+          {COMMITMENTS.map(({ title, description, icon: Icon, iconClassName }) => (
             <StaggerCard
               as="li"
               key={title}
-              className="flex items-start gap-4 rounded-card border border-ink/[0.08] bg-surface-muted p-5 transition-colors hover:border-primary/40 sm:p-6"
+              className="group h-full rounded-[1.75rem] border-2 border-ink/10 bg-[#F7F8FA] p-8 shadow-soft transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_24px_48px_-20px_rgba(24,24,24,0.35)] sm:p-9"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary shadow-soft">
-                <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
+              <span
+                className={`flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 ${iconClassName}`}
+              >
+                <Icon aria-hidden="true" className="h-8 w-8" strokeWidth={2} />
               </span>
-              <span>
-                <span className="block text-base font-bold text-ink">{title}</span>
-                <span className="mt-1.5 block text-base leading-relaxed text-ink-muted">
-                  {description}
-                </span>
+              <span className="mt-6 block text-[1.375rem] font-extrabold leading-snug tracking-tight text-ink sm:text-2xl">
+                {title}
               </span>
+              <span className="mt-3 block text-[17px] font-medium leading-relaxed text-ink/75">
+                {description}
+              </span>
+              <span
+                aria-hidden="true"
+                className="mt-6 block h-1.5 w-14 origin-left rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC] transition-transform duration-500 group-hover:scale-x-[2.2]"
+              />
             </StaggerCard>
           ))}
         </StaggerGrid>
