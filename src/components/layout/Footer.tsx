@@ -12,6 +12,17 @@ import { COMPANY_INFO } from "@/data/company";
 import { SERVICES_DATA } from "@/data/services";
 
 /**
+ * Cycle 68 (design, références de Sory : Active Theory, Lusion, Rive,
+ * logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 23 décembre 2026, 1920 px) : colonnes inégales, grand vide noir sous
+ * la Navigation, mot PROJEKTA géant pâle et centré après la ligne
+ * légale, bouton WhatsApp en contour peu visible. Après : chaque
+ * colonne se ferme en bas par une carte pleine reprise des textes du
+ * site, lien Devis ajouté à la Navigation, bouton WhatsApp blanc
+ * plein, mot PROJEKTA en pleine largeur et en dégradé vert vers bleu
+ * bien visible avant la barre légale qui ferme la page. État de repos
+ * visible, reduced-motion coupe tout, rien inventé.
+ *
  * Cycle 57 (animation, références de Sory : Active Theory, Lusion,
  * Rive — logiques adaptées, aucun design copié). Avant (vu en ligne
  * le 23 décembre 2026, 1920 px) : pied de page plus haut qu'un écran,
@@ -118,7 +129,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="footer-col footer-col-2 flex flex-col space-y-4 lg:col-span-2">
+          <div className="footer-col footer-col-2 flex flex-col gap-4 lg:col-span-2">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -133,6 +144,7 @@ export function Footer() {
                 { href: "/services", label: "Nos Services" },
                 { href: "/realisations", label: "Réalisations" },
                 { href: "/formations", label: "Formations" },
+                { href: "/devis", label: "Devis" },
                 { href: "/contact", label: "Contact" },
               ].map((item) => (
                 <li key={item.href}>
@@ -150,9 +162,21 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="mt-auto rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+              <span
+                aria-hidden="true"
+                className="block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary"
+              />
+              <p className="mt-3 text-[17px] font-extrabold leading-snug text-white">
+                Réponse sous 24h à 48h ouvrées.
+              </p>
+              <p className="mt-1.5 text-[15px] font-semibold leading-relaxed text-white/80">
+                Étude confidentielle sans engagement.
+              </p>
+            </div>
           </div>
 
-          <div className="footer-col footer-col-3 flex flex-col space-y-4 lg:col-span-3">
+          <div className="footer-col footer-col-3 flex flex-col gap-4 lg:col-span-3">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -175,6 +199,19 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="mt-auto rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+              <span
+                aria-hidden="true"
+                className="block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary"
+              />
+              <p className="mt-3 text-[17px] font-extrabold leading-snug text-white">
+                Un seul interlocuteur dédié.
+              </p>
+              <p className="mt-1.5 text-[15px] font-semibold leading-relaxed text-white/80">
+                De la première idée jusqu&apos;au déploiement de votre
+                solution.
+              </p>
+            </div>
           </div>
 
           <div className="footer-col footer-col-4 flex flex-col space-y-4 lg:col-span-3">
@@ -233,7 +270,7 @@ export function Footer() {
                 href={COMPANY_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border-2 border-[#5EE089]/70 px-8 py-3.5 text-[17px] font-extrabold text-[#5EE089] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_0_28px_rgba(94,224,137,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border-2 border-white bg-white px-8 py-3.5 text-[17px] font-extrabold text-[#0E281C] shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5EE089] hover:bg-[#5EE089] hover:shadow-[0_0_28px_rgba(94,224,137,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 active:translate-y-0 active:scale-[0.97] sm:w-auto"
               >
                 <MessageCircle
                   strokeWidth={2.5}
@@ -244,8 +281,24 @@ export function Footer() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="flex flex-col items-center justify-between gap-2 pt-5 text-[15px] font-semibold text-white/85 sm:flex-row">
+      <div
+        aria-hidden="true"
+        className="footer-wordmark pointer-events-none relative z-0 mt-4 select-none overflow-hidden px-2 text-center font-heading text-[clamp(3.6rem,13.2vw,12.5rem)] font-extrabold leading-[0.88] tracking-tight"
+      >
+        {"PROJEKTA".split("").map((letter, index) => (
+          <span
+            key={`${letter}-${index}`}
+            className="footer-letter bg-gradient-to-b from-[#5EE089] via-white to-[#7FB3E0] bg-clip-text text-transparent drop-shadow-[0_14px_36px_rgba(94,224,137,0.35)]"
+          >
+            {letter}
+          </span>
+        ))}
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/15 py-5 text-[15px] font-semibold text-white/85 sm:flex-row">
           <p className="font-bold text-white">
             © {currentYear} PROJEKTA. Tous droits réservés.
           </p>
@@ -264,20 +317,6 @@ export function Footer() {
             </Link>
           </div>
         </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="footer-wordmark pointer-events-none relative z-0 mt-2 select-none overflow-hidden pb-3 text-center font-heading text-[clamp(3.4rem,11vw,9.5rem)] font-extrabold leading-[0.95] tracking-tight"
-      >
-        {"PROJEKTA".split("").map((letter, index) => (
-          <span
-            key={`${letter}-${index}`}
-            className="footer-letter bg-gradient-to-b from-[#5EE089]/35 via-white/15 to-[#3D74AC]/30 bg-clip-text text-transparent"
-          >
-            {letter}
-          </span>
-        ))}
       </div>
     </footer>
   );

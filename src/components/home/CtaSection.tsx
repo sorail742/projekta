@@ -153,7 +153,7 @@ export function CtaSection() {
 
             <p className="mt-8 flex items-center gap-3 text-base font-bold text-white sm:text-lg">
               <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary" />
-              {RESPONSE_TIME_TEXT} Étude confidentielle sans engagement.
+              {RESPONSE_TIME_TEXT}{" "}Étude confidentielle sans engagement.
             </p>
           </ScrollReveal>
 
