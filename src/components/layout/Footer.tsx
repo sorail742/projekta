@@ -12,6 +12,16 @@ import { COMPANY_INFO } from "@/data/company";
 import { SERVICES_DATA } from "@/data/services";
 
 /**
+ * Cycle 57 (animation, références de Sory : Active Theory, Lusion,
+ * Rive — logiques adaptées, aucun design copié). Avant (vu en ligne
+ * le 23 décembre 2026, 1920 px) : pied de page plus haut qu'un écran,
+ * colonnes déséquilibrées, grand vide sous le bouton Contact, nom
+ * PROJEKTA géant coupé en bas. Après : pied de page resserré et
+ * équilibré, colonnes qui montent en cascade au défilement, bouton
+ * WhatsApp plein qui remplit la colonne Contact, lettres PROJEKTA
+ * qui se lèvent une à une en dégradé vert vers bleu, entièrement
+ * visibles. Textes et liens inchangés, rien inventé.
+ *
  * Cycle 35 (design, références de Sory : Active Theory, Lusion, Rive —
  * logiques adaptées, aucun design copié).
  *
@@ -31,7 +41,7 @@ export function Footer() {
   return (
     <footer
       data-hide-floating-actions
-      className="relative overflow-hidden border-t border-white/10 bg-[#121212] pb-0 pt-16 text-white lg:pt-20"
+      className="relative overflow-hidden border-t border-white/10 bg-[#121212] pb-0 pt-12 text-white lg:pt-14"
     >
       <div
         aria-hidden="true"
@@ -47,8 +57,8 @@ export function Footer() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-14 border-b border-white/15 pb-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col space-y-6 lg:col-span-4">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="footer-col flex flex-col space-y-5 lg:col-span-4">
             <div>
               <Logo variant="footer" size="lg" />
             </div>
@@ -108,7 +118,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col space-y-5 lg:col-span-2">
+          <div className="footer-col footer-col-2 flex flex-col space-y-4 lg:col-span-2">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -128,7 +138,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="footer-link group flex min-h-[48px] items-center gap-2 px-1 py-2 transition-colors duration-200 hover:text-white"
+                    className="footer-link group flex min-h-[44px] items-center gap-2 px-1 py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
@@ -142,7 +152,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="flex flex-col space-y-5 lg:col-span-3">
+          <div className="footer-col footer-col-3 flex flex-col space-y-4 lg:col-span-3">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -155,7 +165,7 @@ export function Footer() {
                 <li key={service.id}>
                   <Link
                     href={`/services#${service.id}`}
-                    className="footer-link group flex min-h-[48px] items-center gap-3 px-1 py-2 transition-colors duration-200 hover:text-white"
+                    className="footer-link group flex min-h-[44px] items-center gap-3 px-1 py-1.5 transition-colors duration-200 hover:text-white"
                   >
                     <span className="text-base font-extrabold text-[#5EE089]">
                       {service.number}
@@ -167,7 +177,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="flex flex-col space-y-5 lg:col-span-3">
+          <div className="footer-col footer-col-4 flex flex-col space-y-4 lg:col-span-3">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -208,7 +218,7 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="pt-3">
+            <div className="flex flex-col gap-3 pt-2">
               <Link
                 href="/devis"
                 className="hero-cta-primary group inline-flex min-h-[60px] w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-8 py-4 text-[17px] font-extrabold text-[#0E281C] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_32px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
@@ -219,11 +229,23 @@ export function Footer() {
                   className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
+              <a
+                href={COMPANY_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border-2 border-[#5EE089]/70 px-8 py-3.5 text-[17px] font-extrabold text-[#5EE089] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_0_28px_rgba(94,224,137,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+              >
+                <MessageCircle
+                  strokeWidth={2.5}
+                  className="h-6 w-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                />
+                <span>Discuter sur WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 pt-8 text-[15px] font-semibold text-white/85 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-2 pt-5 text-[15px] font-semibold text-white/85 sm:flex-row">
           <p className="font-bold text-white">
             © {currentYear} PROJEKTA. Tous droits réservés.
           </p>
@@ -246,9 +268,16 @@ export function Footer() {
 
       <div
         aria-hidden="true"
-        className="footer-wordmark pointer-events-none relative z-0 mt-4 select-none text-center font-heading text-[clamp(3.8rem,13.5vw,11.5rem)] font-extrabold leading-[0.82] tracking-tight text-white/[0.07]"
+        className="footer-wordmark pointer-events-none relative z-0 mt-2 select-none overflow-hidden pb-3 text-center font-heading text-[clamp(3.4rem,11vw,9.5rem)] font-extrabold leading-[0.95] tracking-tight"
       >
-        PROJEKTA
+        {"PROJEKTA".split("").map((letter, index) => (
+          <span
+            key={`${letter}-${index}`}
+            className="footer-letter bg-gradient-to-b from-[#5EE089]/35 via-white/15 to-[#3D74AC]/30 bg-clip-text text-transparent"
+          >
+            {letter}
+          </span>
+        ))}
       </div>
     </footer>
   );
