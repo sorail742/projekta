@@ -35,7 +35,7 @@ export default function MentionsLegalesPage() {
       titleLines={["Mentions", "Légales"]}
       imageSrc="/images/securite-code-vert.svg"
       imageAlt="Professionnelle africaine travaillant sur son ordinateur dans un bureau lumineux"
-      imageCaption="Illustration — sécurité numérique"
+      imageCaption="Illustration : sécurité numérique"
       otherPageHref="/politique-de-confidentialite"
       otherPageLabel="Politique de confidentialité"
     >

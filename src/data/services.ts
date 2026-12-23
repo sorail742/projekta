@@ -182,7 +182,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Apprentissage des bases du frontend (HTML, CSS, JavaScript) et backend",
       "Découverte des technologies de développement contemporaines",
       "Accompagnement sur mesure des grands débutants",
-      "Exercices pratiques et réalisation pas-à-pas de petits projets",
+      "Exercices pratiques et réalisation pas à pas de petits projets",
       "Initiation aux outils numériques et à la productivité informatique",
     ],
     benefits: [

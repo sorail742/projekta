@@ -33,7 +33,7 @@ import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
  */
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#07151C] pb-20 pt-32 text-white sm:pt-40 lg:pb-28 lg:pt-44">
+    <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#07151C] pb-14 pt-28 text-white sm:pt-32 lg:pb-16 lg:pt-36">
       {/* Ambiance : halos vert et bleu très discrets, palette du logo */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-primary/15 blur-3xl" />
@@ -45,7 +45,7 @@ export function HeroSection() {
         {/* Colonne texte */}
         <div className="flex max-w-[40rem] flex-col space-y-8 text-left sm:space-y-9 lg:col-span-6">
           <div className="hero-enter hero-enter-1 flex items-center gap-4">
-            <span aria-hidden="true" className="hero-rule h-[3px] w-12 shrink-0 rounded-full bg-[#5EE089]" />
+            <span aria-hidden="true" className="hero-rule h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
             <span className="tagline-label text-[13px] font-extrabold uppercase tracking-[0.22em] text-white sm:text-sm">
               INNOVATION · TECHNOLOGY · PROJECTS
             </span>
@@ -142,7 +142,7 @@ export function HeroSection() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-5 pb-20 sm:p-7 sm:pb-24">
                 <span className="inline-flex max-w-full items-center gap-3 rounded-full bg-[#07151C]/90 px-5 py-3 text-base font-extrabold text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:text-lg">
-                  <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-[#5EE089]" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
                   Intelligence artificielle et numérique
                 </span>
               </figcaption>
@@ -170,7 +170,7 @@ export function HeroSection() {
               />
             </div>
             <figcaption className="mt-3 flex items-center gap-3 text-base font-extrabold text-white sm:text-lg">
-              <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-[#7AB4E8]" />
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
               Formations et accompagnement
             </figcaption>
           </figure>

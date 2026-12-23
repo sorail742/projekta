@@ -27,7 +27,7 @@ const ATOUTS = [
 
 export default function DevisPage() {
   return (
-    <div className="pb-24 pt-36 md:pb-32 md:pt-44">
+    <div className="pb-14 pt-28 md:pb-16 md:pt-32">
       {/* Cycle 27 (design) — Devis en couverture éditoriale, références de
           Sory du 22 décembre au soir (écritures et boutons qui ressortent,
           bonnes images téléchargées). Avant : titre léger, aucune image,
@@ -96,12 +96,12 @@ export default function DevisPage() {
                 className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
               />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-base font-bold text-white sm:p-7 sm:text-lg">
-                <span aria-hidden="true" className="h-px w-10 shrink-0 bg-primary" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-primary" />
                 Le cadrage de votre projet, avant l&apos;estimation
               </figcaption>
             </div>
             <p className="mt-5 text-right text-sm font-semibold text-ink-muted">
-              Illustration libre de droits (CC0) — pas une photo d&apos;équipe PROJEKTA
+              Illustration libre de droits (CC0), pas une photo d&apos;équipe PROJEKTA
             </p>
           </figure>
         </ScrollReveal>

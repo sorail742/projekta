@@ -70,7 +70,7 @@ export const FORMATIONS_DATA: FormationItem[] = [
           "Découper un problème complexe en petites tâches réutilisables et autonomes.",
       },
       {
-        module: "Module 4 : Gestion des erreurs et mini-projets",
+        module: "Module 4 : Gestion des erreurs et mini projets",
         description:
           "Déboguer son code calmement et concevoir des scripts utilitaires interactifs.",
       },

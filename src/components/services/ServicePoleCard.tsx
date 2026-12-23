@@ -137,7 +137,7 @@ export function ServicePoleCard({
       </p>
 
       <div className="mt-5 border-t border-ink/10 pt-4">
-        <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-primary-700"><span aria-hidden="true" className="h-1 w-8 rounded-full bg-gradient-to-r from-primary to-secondary" />
+        <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-primary-700"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" />
           Prestations clés
         </h3>
         <div className="mt-3">

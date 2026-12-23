@@ -21,7 +21,7 @@ import { FAQS_DATA } from "@/data/faqs";
 
 export default function ContactPage() {
   return (
-    <div className="pb-24 pt-36 md:pb-32 md:pt-44">
+    <div className="pb-14 pt-28 md:pb-16 md:pt-32">
       {/* Cycle 23 (design) — Contact en couverture éditoriale, références
           de Sory du 22 décembre au soir (écritures et boutons qui
           ressortent, niveau Active Theory / Lusion / Rive adapté).
@@ -29,7 +29,7 @@ export default function ContactPage() {
           Après : titre énorme et gras à gauche, grande image des
           domaines à droite, deux boutons très visibles dès l'arrivée.
           L'image est une illustration du domaine, pas une réalisation. */}
-      <header className="mx-auto mb-14 grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:mb-20 lg:grid-cols-12 lg:gap-14 lg:px-8">
+      <header className="mx-auto mb-10 grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:mb-12 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <ScrollReveal className="lg:col-span-6">
           <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
           <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
@@ -86,7 +86,7 @@ export default function ContactPage() {
                 className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
               />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-base font-extrabold text-white sm:p-7 sm:text-lg">
-                <span aria-hidden="true" className="h-1 w-10 shrink-0 rounded-full bg-primary" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
                 Présence numérique et services en ligne
               </figcaption>
             </div>

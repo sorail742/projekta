@@ -19,7 +19,7 @@ const LEARNING_PILLARS = [
   {
     title: "Axé sur la pratique",
     description:
-      "Moins de théorie abstraite, plus de code et de mini-projets concrets dès la première séance.",
+      "Moins de théorie abstraite, plus de code et de mini projets concrets dès la première séance.",
     icon: Target,
   },
   {
@@ -44,14 +44,14 @@ export default function FormationsPage() {
   );
 
   return (
-    <div className="pb-24 pt-36 md:pb-32 md:pt-44">
+    <div className="pb-14 pt-28 md:pb-16 md:pt-32">
       {/* Cycle 25 (design, demande de Sory du 22 décembre au soir :
           télécharger de bonnes images et les inclure). Avant : page
           100 % texte, grand vide à droite du titre, aucune image.
           Après : en-tête éditorial scindé, titre très grand et gras,
           boutons grands et visibles, grande photo téléchargée libre
           de droits (CC0, voir légende) qui se dévoile en douceur. */}
-      <header className="mx-auto mb-14 grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:mb-16 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <header className="mx-auto mb-10 grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:mb-16 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <ScrollReveal>
           <Badge variant="primary" className="mb-5">
             Pôle Formation & Mentoring
@@ -107,7 +107,7 @@ export default function FormationsPage() {
                 Apprendre en pratiquant, ensemble.
               </span>{" "}
               Illustration libre de droits de l&apos;apprentissage de
-              l&apos;informatique en Afrique de l&apos;Ouest — pas une photo
+              l&apos;informatique en Afrique de l&apos;Ouest, pas une photo
               d&apos;une session PROJEKTA.
             </figcaption>
           </figure>
@@ -155,7 +155,7 @@ export default function FormationsPage() {
                 className="h-1.5 w-28 rounded-full bg-gradient-to-r from-primary to-secondary"
               />
               <p className="mt-6 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
-                Moins de théorie abstraite, plus de code et de mini-projets
+                Moins de théorie abstraite, plus de code et de mini projets
                 concrets dès la première séance.
               </p>
             </div>

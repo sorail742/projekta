@@ -53,7 +53,7 @@ export function FeaturedProjects() {
             >
               <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6 lg:p-16">
                 <p className="flex items-center gap-3 text-base font-bold text-primary-300">
-                  <span aria-hidden="true" className="h-[3px] w-10 rounded-full bg-primary" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
                   Transparence &amp; Rigueur
                 </p>
                 <h3 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.01em] [word-spacing:0.06em] sm:text-5xl">
@@ -96,8 +96,8 @@ export function FeaturedProjects() {
                   className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 to-transparent"
                 />
                 <figcaption className="absolute bottom-5 left-5 right-5 flex w-fit max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-[15px] font-semibold leading-snug text-white sm:left-6 sm:right-auto">
-                  <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-primary" />
-                  Intelligence artificielle — illustration de nos domaines d&apos;intervention
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                  Intelligence artificielle : illustration de nos domaines d&apos;intervention
                 </figcaption>
               </figure>
             </div>
