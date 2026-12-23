@@ -104,7 +104,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "nav-link group relative inline-flex min-h-14 items-center rounded-full px-4 py-3 text-base font-extrabold tracking-tight transition-colors duration-250",
+                    "nav-link group relative inline-flex min-h-14 shrink-0 items-center whitespace-nowrap rounded-full px-4 py-3 text-base font-extrabold tracking-tight transition-colors duration-250",
                     isDarkHero ? "nav-link-dark" : "nav-link-light",
                     isDarkHero
                       ? isActive
@@ -163,7 +163,7 @@ export function Navbar() {
             <Link
               href="/devis"
               className={cn(
-                "nav-cta group inline-flex min-h-14 items-center gap-2.5 rounded-full bg-[#5EE089] px-8 text-base font-extrabold text-[#0E281C] shadow-[0_14px_38px_rgba(94,224,137,0.45)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_20px_48px_rgba(94,224,137,0.55)] active:translate-y-0 active:scale-[0.97]"
+                "nav-cta group inline-flex min-h-14 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-[#5EE089] px-8 text-base font-extrabold text-[#0E281C] shadow-[0_14px_38px_rgba(94,224,137,0.45)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_20px_48px_rgba(94,224,137,0.55)] active:translate-y-0 active:scale-[0.97]"
               )}
             >
               <span>Demander un devis</span>

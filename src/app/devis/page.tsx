@@ -59,7 +59,7 @@ export default function DevisPage() {
           <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4">
             <a
               href="#formulaire-devis"
-              className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 active:scale-[0.97]"
+              className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-2.5 max-w-full text-center rounded-full bg-primary px-6 sm:px-8 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 active:scale-[0.97]"
             >
               <span>Commencer ma demande</span>
               <ArrowDown
@@ -69,7 +69,7 @@ export default function DevisPage() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(7,21,28,0.35)] active:translate-y-0 active:scale-[0.97]"
+              className="inline-flex min-h-14 items-center justify-center gap-2.5 max-w-full text-center rounded-full bg-ink px-6 sm:px-8 py-4 text-base font-extrabold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(7,21,28,0.35)] active:translate-y-0 active:scale-[0.97]"
             >
               Nous contacter directement
             </Link>
