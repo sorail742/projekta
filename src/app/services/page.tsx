@@ -13,7 +13,7 @@ function PrestationsList({
 }) {
   return (
     <ul
-      className={`grid gap-x-8 gap-y-2.5 text-sm leading-relaxed sm:grid-cols-2 ${
+      className={`grid gap-x-8 gap-y-3 text-[17px] font-medium leading-relaxed sm:grid-cols-2 ${
         dark ? "text-white/85" : "text-ink-muted"
       }`}
     >
@@ -21,8 +21,8 @@ function PrestationsList({
         <li key={item} className="flex items-start gap-2.5">
           <Check
             aria-hidden="true"
-            strokeWidth={2}
-            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+            strokeWidth={2.4}
+            className="mt-1 h-5 w-5 shrink-0 text-primary"
           />
           <span>{item}</span>
         </li>
@@ -34,13 +34,13 @@ function PrestationsList({
 function DetailBlock({ title, items }: { title: string; items: string[] }) {
   return (
     <section>
-      <h3 className="mb-2 text-sm font-semibold text-ink">{title}</h3>
-      <ul className="space-y-1.5 text-sm leading-relaxed text-ink-muted">
+      <h3 className="mb-3 text-[17px] font-extrabold text-ink">{title}</h3>
+      <ul className="space-y-2.5 text-base font-medium leading-relaxed text-ink/80">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2">
             <span
               aria-hidden="true"
-              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+              className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary"
             />
             <span>{item}</span>
           </li>
@@ -53,12 +53,11 @@ function DetailBlock({ title, items }: { title: string; items: string[] }) {
 function PoleDetails({ service }: { service: ServiceItem }) {
   return (
     <details className="smooth-details group mt-6 border-t border-ink/[0.08] pt-2">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink focus-visible:outline">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-base font-extrabold text-ink focus-visible:outline">
         <span>Tout le détail du pôle</span>
-        <ChevronDown
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
-        />
+        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-open:rotate-180">
+          <ChevronDown className="h-5 w-5" strokeWidth={2.4} />
+        </span>
       </summary>
       <div className="grid gap-6 pb-2 pt-4 sm:grid-cols-2">
         <DetailBlock title="Autres prestations" items={service.prestations.slice(4)} />
@@ -98,14 +97,16 @@ export default function ServicesPage() {
     <div className="pb-24 pt-36 md:pb-32 md:pt-44">
       {/* En-tête éditorial : filet vert, grand titre d'une pièce, sommaire numéroté */}
       <header className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <span aria-hidden="true" className="block h-[3px] w-12 rounded-full bg-primary" />
-        <p className="mt-5 text-sm font-semibold text-primary">
+        <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+        <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
           Catalogue des prestations
         </p>
-        <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-          5 pôles d&apos;expertise pour tous vos défis numériques.
+        <h1 className="mt-4 max-w-5xl text-[clamp(2.9rem,5vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+          <span className="hero-line-mask"><span className="hero-line hero-line-1">5 pôles d&apos;expertise</span></span>
+          <span className="hero-line-mask"><span className="hero-line hero-line-2">pour tous vos défis</span></span>
+          <span className="hero-line-mask"><span className="hero-line hero-line-3">numériques.</span></span>
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+        <p className="mt-6 max-w-3xl text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
           De l&apos;ingénierie web à la création visuelle en passant par le
           community management et la formation, découvrez nos solutions
           d&apos;accompagnement complètes et sur mesure.
@@ -113,18 +114,18 @@ export default function ServicesPage() {
 
         <nav
           aria-label="Accès rapide aux pôles de services"
-          className="mt-10 grid border-t border-ink/10 sm:grid-cols-2 lg:grid-cols-5"
+          className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
         >
           {SERVICES_DATA.map((service) => (
             <a
               key={service.id}
               href={`#${service.id}`}
-              className="group flex min-h-11 items-baseline gap-3 border-b border-ink/10 py-3.5 pr-4 transition-colors duration-200 hover:text-primary sm:border-b-0 lg:border-r lg:px-4 lg:first:pl-0 lg:last:border-r-0"
+              className="group flex min-h-14 items-center gap-3 rounded-2xl border-2 border-ink/10 bg-white px-4 py-3 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-primary hover:shadow-card active:scale-[0.98]"
             >
-              <span aria-hidden="true" className="text-sm font-semibold text-primary">
+              <span aria-hidden="true" className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-[28px] font-extrabold leading-none tracking-tight text-transparent">
                 {service.number}
               </span>
-              <span className="text-sm font-medium leading-snug text-ink transition-colors duration-200 group-hover:text-primary">
+              <span className="text-base font-extrabold leading-snug text-ink transition-colors duration-200 group-hover:text-primary-700">
                 {service.title}
               </span>
             </a>
@@ -143,14 +144,14 @@ export default function ServicesPage() {
             className="group grid scroll-mt-32 overflow-hidden rounded-panel bg-ink text-white shadow-card lg:grid-cols-12"
           >
             <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6 lg:p-14">
-              <p className="flex items-center gap-3 text-sm font-semibold text-primary">
-                <span aria-hidden="true" className="h-px w-8 bg-primary" />
+              <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.14em] text-primary">
+                <span aria-hidden="true" className="h-1 w-10 rounded-full bg-primary" />
                 Pôle {featured.number}
               </p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-white">
                 {featured.title}
               </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70">
+              <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85">
                 {featured.fullDescription}
               </p>
               <div className="mt-7">
@@ -160,10 +161,10 @@ export default function ServicesPage() {
                 <Link
                   href={`/devis?service=${featured.id}`}
                   aria-label={`Demander un accompagnement pour ${featured.title}`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98]"
+                  className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Demander un accompagnement</span>
-                  <ArrowRight aria-hidden="true" strokeWidth={1.5} className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
                 </Link>
               </div>
             </div>
@@ -179,8 +180,8 @@ export default function ServicesPage() {
                 aria-hidden="true"
                 className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-6 flex items-center gap-3 text-sm font-medium text-white">
-                <span aria-hidden="true" className="h-px w-8 bg-primary" />
+              <figcaption className="absolute bottom-5 left-6 flex items-center gap-3 text-base font-bold text-white">
+                <span aria-hidden="true" className="h-1 w-10 shrink-0 rounded-full bg-primary" />
                 Développement web et mobile — illustration du domaine
               </figcaption>
             </figure>
@@ -217,12 +218,12 @@ export default function ServicesPage() {
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute left-6 top-5 text-6xl font-light tracking-tight text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] lg:text-7xl"
+                      className="absolute left-6 top-5 text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] lg:text-8xl"
                     >
                       {service.number}
                     </span>
-                    <figcaption className="absolute bottom-5 left-6 right-6 flex items-center gap-3 text-sm font-medium text-white">
-                      <span aria-hidden="true" className="h-px w-8 shrink-0 bg-primary" />
+                    <figcaption className="absolute bottom-5 left-6 right-6 flex items-center gap-3 text-base font-bold text-white">
+                      <span aria-hidden="true" className="h-1 w-10 shrink-0 rounded-full bg-primary" />
                       <span>
                         {service.title} — illustration du domaine
                       </span>
@@ -233,14 +234,14 @@ export default function ServicesPage() {
                       imageFirst ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <p className="flex items-center gap-3 text-sm font-semibold text-primary">
-                      <span aria-hidden="true" className="h-px w-8 bg-primary" />
+                    <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.14em] text-primary-700">
+                      <span aria-hidden="true" className="h-1 w-10 rounded-full bg-primary" />
                       Pôle {service.number}
                     </p>
-                    <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+                    <h2 className="mt-5 max-w-2xl text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
                       {service.title}
                     </h2>
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                    <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-ink/80">
                       {service.fullDescription}
                     </p>
                     <div className="mt-7">
@@ -250,13 +251,13 @@ export default function ServicesPage() {
                     <Link
                       href={`/devis?service=${service.id}`}
                       aria-label={`Demander un accompagnement pour ${service.title}`}
-                      className="group/link mt-8 inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink/15 px-7 text-sm font-semibold text-ink transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+                      className="cta-fill cta-fill-ink group/link mt-9 inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full border-2 border-ink bg-white px-9 py-4 text-base font-extrabold text-ink transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.97]"
                     >
                       <span>Demander un accompagnement</span>
                       <ArrowUpRight
                         aria-hidden="true"
                         strokeWidth={1.5}
-                        className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        className="h-5 w-5 transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
                       />
                     </Link>
                   </div>
@@ -268,25 +269,25 @@ export default function ServicesPage() {
       </section>
 
       <section data-hide-floating-actions className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:mt-20 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-panel bg-ink p-7 text-white shadow-card sm:p-10 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <span className="tagline-label text-xs text-primary">
+            <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary">
               Votre projet sur mesure
             </span>
-            <h2 className="mt-2 text-2xl font-light leading-snug text-white sm:text-3xl">
+            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Une idée à modéliser ou un défi spécifique ?
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">
+            <p className="mt-4 text-[17px] font-medium leading-relaxed text-white/85">
               Consultez nos experts pour une séance de cadrage sans engagement et obtenez un devis précis adapté à votre feuille de route.
             </p>
           </div>
 
           <Link
             href="/devis"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 text-xs font-semibold uppercase tracking-wider text-ink transition-colors duration-200 hover:bg-primary hover:text-white active:scale-[0.98] sm:w-auto"
+            className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97] sm:w-auto"
           >
             <span>Demander un devis</span>
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <ArrowRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </div>
       </section>
