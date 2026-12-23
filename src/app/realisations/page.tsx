@@ -4,15 +4,20 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import {
+  ExternalLink,
+  ArrowRight,
+  ShieldCheck,
+  Camera,
+  BadgeCheck,
+  Eye,
+} from "lucide-react";
 import {
   PROJECTS_DATA,
   CATEGORIES_LIST,
   ProjectItem,
 } from "@/data/projects";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
-import { SERVICES_DATA } from "@/data/services";
-import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 export default function RealisationsPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -151,181 +156,161 @@ export default function RealisationsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {authorizedProjects.length === 0 ? (
           <>
-          {/* Cycle 60 : les domaines reels en grandes cartes, aucune fausse realisation */}
+          {/* Cycle 82 (design, directive de Sory du 23 decembre 2026 :
+              aucune repetition entre les pages. References Active
+              Theory, Lusion, Rive, logiques adaptees, aucun design
+              copie). Avant, vu en ligne : cette page recopiait les
+              cinq cartes domaines de Services et de l'accueil, les
+              trois etapes devis de Services, le bloc transparence de
+              l'accueil, la paire de boutons du hero et le delai de
+              reponse trois fois. Apres : le contenu propre a cette
+              page seulement, la regle de publication reelle et le
+              format de chaque cas publie. Les domaines sont resumes
+              en un lien vers Services, jamais recopies. Ecritures
+              pleines agrandies, cartes qui se soulevent de facon
+              elastique facon Rive, etat de repos visible,
+              reduced-motion coupe tout, rien invente, aucun delai ni
+              appel repete, aucun tiret decoratif. */}
           <ScrollReveal>
             <div className="mb-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-7">
                 <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
                   <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
-                  Nos cinq domaines
+                  Notre règle de publication
                 </p>
                 <h2 className="mt-5 text-[clamp(2.4rem,4.5vw,3.9rem)] font-extrabold leading-[1.0] tracking-[-0.025em] text-ink">
-                  Ce que nous pouvons construire pour vous
+                  Ici, uniquement du réel.
                 </h2>
                 <p className="mt-5 max-w-[36rem] text-lg font-medium leading-relaxed text-ink/85 sm:text-xl">
-                  En attendant la publication de nos premières réalisations
-                  validées, voici nos cinq domaines d&apos;intervention, tels
-                  qu&apos;ils sont présentés sur la page Services.
+                  Aucun faux client, aucune capture inventée, aucun
+                  résultat fabriqué. Un projet ne paraît sur cette page
+                  que lorsqu&apos;il existe vraiment et que sa
+                  publication est validée.
                 </p>
               </div>
-              <div className="rounded-panel border-2 border-ink bg-ink p-7 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8 lg:col-span-5">
-                <p className="text-2xl font-extrabold leading-tight text-white">
-                  Votre projet démarre par un échange simple
+              <div className="rounded-panel border-2 border-ink/10 bg-white p-7 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8 lg:col-span-5">
+                <p className="text-2xl font-extrabold leading-tight text-ink">
+                  Vous cherchez ce que nous savons construire ?
                 </p>
-                <ul className="pole-pop-list mt-6 space-y-3">
-                  <li className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
-                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none text-[#5EE089]">5</span>
-                    <span className="text-base font-extrabold leading-snug text-white">domaines, du site web à la formation</span>
-                  </li>
-                  <li className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
-                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none text-[#7AB4E8]">24h</span>
-                    <span className="text-base font-extrabold leading-snug text-white">{RESPONSE_TIME_TEXT}</span>
-                  </li>
-                  <li className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
-                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none text-[#5EE089]">0</span>
-                    <span className="text-base font-extrabold leading-snug text-white">engagement, devis gratuit et confidentiel</span>
-                  </li>
-                </ul>
+                <p className="mt-3 text-[17px] font-medium leading-relaxed text-ink/80">
+                  Nos cinq domaines sont détaillés sur la page Services,
+                  avec leurs prestations et leurs livrables. Cette page
+                  ci garde une seule mission : montrer les projets réels.
+                </p>
+                <Link
+                  href="/services"
+                  className="group mt-6 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
+                >
+                  <span>Voir les cinq domaines</span>
+                  <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
               </div>
             </div>
           </ScrollReveal>
-          <div className="mb-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {SERVICES_DATA.map((service, index) => (
-              <ScrollReveal key={service.id} delay={index * 0.06} className="h-full">
+
+          <div className="mb-12 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                Icon: ShieldCheck,
+                title: "Autorisation expresse",
+                text: "Le client accepte que son projet soit montré publiquement, avec son nom et ses visuels.",
+                chip: "bg-ink text-[#5EE089]",
+              },
+              {
+                Icon: Camera,
+                title: "Captures réelles",
+                text: "Les images viennent du produit livré, jamais d'une maquette présentée comme un résultat.",
+                chip: "bg-primary-700 text-white",
+              },
+              {
+                Icon: BadgeCheck,
+                title: "Validation avant publication",
+                text: "Chaque cas est relu et validé avant de paraître ici, pour ne montrer que du vérifiable.",
+                chip: "bg-secondary-700 text-white",
+              },
+            ].map(({ Icon, title, text: cardText, chip }, index) => (
+              <ScrollReveal key={title} delay={index * 0.08} className="h-full">
                 <article className="group flex h-full flex-col rounded-panel border-2 border-ink/15 bg-white p-8 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-9">
-                  <span aria-hidden="true" className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-ink text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transition-none">
-                    {service.number}
+                  <span aria-hidden="true" className={`inline-flex h-16 w-16 items-center justify-center rounded-2xl shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transition-none ${chip}`}>
+                    <Icon strokeWidth={2} className="h-8 w-8" />
                   </span>
                   <h3 className="mt-6 text-[1.7rem] font-extrabold leading-[1.12] tracking-[-0.02em] text-ink">
-                    {service.title}
+                    {title}
                   </h3>
                   <p className="mt-4 text-[17px] font-medium leading-relaxed text-ink/80">
-                    {service.shortDescription}
+                    {cardText}
                   </p>
-                  <ul className="pole-pop-list mb-8 mt-6 space-y-3">
-                    {service.prestations.slice(0, 3).map((prestation) => (
-                      <li key={prestation} className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-surface-muted px-4 py-3.5 text-base font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
-                        <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
-                        <span>{prestation}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={`/services#${service.id}`}
-                    className="mt-auto inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
-                  >
-                    <span>Voir ce domaine</span>
-                    <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
                 </article>
               </ScrollReveal>
             ))}
-            <ScrollReveal delay={0.3} className="h-full">
-              <article className="group flex h-full flex-col rounded-panel bg-ink p-8 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover sm:p-9">
-                <span aria-hidden="true" className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#5EE089] text-3xl font-extrabold leading-none text-[#0E281C] shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-3 group-hover:scale-110 motion-reduce:transition-none">06</span>
-                <h3 className="mt-6 text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.02em]">
-                  Votre projet sera peut-être le premier publié ici
-                </h3>
-                <p className="mt-4 text-[17px] font-medium leading-relaxed text-white/85">
-                  Site, application, identité visuelle, présence numérique
-                  ou formation : parlons de votre besoin, sans engagement.
-                </p>
-                {/* Cycle 63 (animation, références de Sory : Active
-                    Theory, Lusion, Rive, logiques adaptées, aucun design
-                    copié) : la carte devis était courte face aux cartes
-                    domaines, grand noir vide au centre vu en ligne le
-                    23 décembre 2026. Les trois étapes réelles de la
-                    demande de devis la remplissent maintenant en lignes
-                    translucides qui pop en cascade élastique façon Rive
-                    (pole-pop-list, cycle 61), numéro plein vert,
-                    soulèvement au survol, état de repos visible,
-                    reduced-motion coupe tout. Rien d'inventé : délai et
-                    devis sans engagement viennent des données du dépôt. */}
-                <ul className="pole-pop-list mb-8 mt-7 space-y-3">
-                  <li className="group/row flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5">
-                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110">
-                      01
-                    </span>
-                    <span>
-                      <span className="block text-base font-extrabold leading-snug text-white">
-                        Vous décrivez votre besoin
-                      </span>
-                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
-                        En quelques minutes, sur la page devis.
-                      </span>
-                    </span>
-                    <span aria-hidden="true" className="ml-auto mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
-                  </li>
-                  <li className="group/row flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5">
-                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110">
-                      02
-                    </span>
-                    <span>
-                      <span className="block text-base font-extrabold leading-snug text-white">
-                        Nous étudions votre projet
-                      </span>
-                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
-                        {RESPONSE_TIME_TEXT} Étude confidentielle.
-                      </span>
-                    </span>
-                    <span aria-hidden="true" className="ml-auto mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
-                  </li>
-                  <li className="group/row flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5">
-                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110">
-                      03
-                    </span>
-                    <span>
-                      <span className="block text-base font-extrabold leading-snug text-white">
-                        Vous recevez votre devis
-                      </span>
-                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
-                        Devis personnalisé, gratuit et sans engagement.
-                      </span>
-                    </span>
-                    <span aria-hidden="true" className="ml-auto mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
-                  </li>
-                </ul>
-                <Link
-                  href="/devis"
-                  className="hero-cta-primary group/btn mt-auto inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-8 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
-                >
-                  <span>Demander un devis gratuit</span>
-                  <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                </Link>
-              </article>
-            </ScrollReveal>
           </div>
-          {/* État d'attente élégant et transparent : aucune fausse réalisation */}
-          <ScrollReveal delay={0.1}>
-            <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-14">
-              <div className="lg:col-span-7">
+
+          <ScrollReveal delay={0.08}>
+            <div className="mb-12 grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-14">
+              <div className="lg:col-span-6">
                 <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-primary-300">
                   <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
-                  Transparence &amp; Rigueur
+                  Le format de chaque cas
                 </p>
-                <h2 className="mt-5 text-[clamp(2.4rem,4.5vw,3.9rem)] font-extrabold leading-[1.0] tracking-[-0.025em]">
-                  Nos premières réalisations arrivent bientôt
+                <h2 className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
+                  Ce que vous verrez dans chaque projet publié
                 </h2>
                 <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85 sm:text-xl">
-                  Seules les réalisations réelles validées pour publication seront présentées ici.
+                  Pas une simple galerie d&apos;images : chaque
+                  réalisation racontera le besoin de départ et la réponse
+                  construite, pour que vous puissiez juger le travail.
                 </p>
               </div>
-              <div className="flex flex-col items-stretch gap-3 lg:col-span-5 lg:items-end">
+              <ul className="pole-pop-list space-y-3 lg:col-span-6">
+                {[
+                  ["Le contexte", "Qui est le client et dans quel cadre le projet est né."],
+                  ["Le problème", "Ce qui ne fonctionnait pas et ce qu'il fallait changer."],
+                  ["La réponse construite", "Ce que PROJEKTA a conçu, développé ou formé, concrètement."],
+                  ["Les preuves visuelles", "Captures réelles du produit livré et lien public quand il existe."],
+                ].map(([title, line]) => (
+                  <li key={title} className="group/row flex items-start gap-4 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
+                    <span aria-hidden="true" className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110 motion-reduce:transition-none">
+                      <Eye strokeWidth={2.25} className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-base font-extrabold leading-snug text-white">
+                        {title}
+                      </span>
+                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
+                        {line}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.08}>
+            <div className="grid items-center gap-8 rounded-panel border-2 border-primary/40 bg-primary-50 p-8 shadow-card sm:p-12 lg:grid-cols-12 lg:p-14">
+              <div className="lg:col-span-8">
+                <h2 className="text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
+                  Votre projet peut ouvrir cette page.
+                </h2>
+                <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink/85 sm:text-xl">
+                  Présentez nous votre besoin : si le projet aboutit et
+                  que vous l&apos;autorisez, il pourra devenir la
+                  première réalisation publiée ici.
+                </p>
+              </div>
+              <div className="lg:col-span-4">
                 <Link
                   href="/devis"
-                  className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
+                  className="hero-cta-primary group inline-flex min-h-16 w-full items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 text-lg font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
                 >
-                  <span>Démarrer un projet</span>
-                  <ArrowRight aria-hidden="true" strokeWidth={2} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span>Présenter mon projet</span>
+                  <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
-                <Link
-                  href="/contact"
-                  className="cta-fill cta-fill-white inline-flex min-h-14 w-full items-center justify-center rounded-full bg-white px-9 py-4 text-base font-extrabold text-ink shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
-                >
-                  Nous contacter directement
-                </Link>
-                <p className="rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-4 text-center text-base font-extrabold leading-snug text-white">
-                  {RESPONSE_TIME_TEXT} Devis gratuit, sans engagement.
+                <p className="mt-4 text-center text-base font-bold text-ink/80">
+                  Vous préférez échanger d&apos;abord ?{" "}
+                  <Link href="/contact" className="font-extrabold text-primary-700 underline decoration-2 underline-offset-4 hover:text-primary-800">
+                    Écrivez nous
+                  </Link>
                 </p>
               </div>
             </div>
