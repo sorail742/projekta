@@ -143,16 +143,22 @@ export default function FormationsPage() {
         className="mx-auto grid max-w-7xl scroll-mt-32 gap-6 px-4 sm:px-6 lg:px-8"
       >
         <ScrollReveal>
-          <div className="mb-2 mt-6">
-            <h2 className="text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+          <div className="mb-2 mt-6 grid items-end gap-8 lg:grid-cols-12 lg:gap-14">
+            <h2 className="text-[clamp(2.6rem,5vw,4.4rem)] font-extrabold leading-[1.0] tracking-[-0.02em] text-ink lg:col-span-7">
               Quatre parcours,
               <br />
               un projet à la clé.
             </h2>
-            <div
-              aria-hidden="true"
-              className="mt-5 h-1.5 w-28 rounded-full bg-gradient-to-r from-primary to-secondary"
-            />
+            <div className="lg:col-span-5 lg:pb-2">
+              <div
+                aria-hidden="true"
+                className="h-1.5 w-28 rounded-full bg-gradient-to-r from-primary to-secondary"
+              />
+              <p className="mt-6 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
+                Moins de théorie abstraite, plus de code et de mini-projets
+                concrets dès la première séance.
+              </p>
+            </div>
           </div>
         </ScrollReveal>
         {FORMATIONS_DATA.map((formation, index) => (
@@ -163,13 +169,13 @@ export default function FormationsPage() {
       </section>
 
       <ScrollReveal>
-      <section data-hide-floating-actions className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:mt-20 lg:px-8">
-        <div className="rounded-panel bg-ink p-7 text-center shadow-card sm:p-12">
-          <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.08] tracking-tight text-white">
+      <section data-hide-floating-actions className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:mt-16 lg:px-8">
+        <div className="rounded-panel bg-ink p-7 shadow-card sm:p-12 lg:p-14">
+          <h2 className="max-w-4xl text-[clamp(2.4rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-tight text-white">
             Modalités d&apos;inscription et{" "}
             sessions à venir
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[17px] leading-[1.7] text-white/85 sm:text-lg">
+          <p className="mt-5 max-w-3xl text-[17px] leading-[1.7] text-white/85 sm:text-lg">
             Les sessions de formation sont organisées par cohortes régulières en présentiel à Conakry et en sessions interactives en ligne. Contactez notre équipe pour connaître les dates de la prochaine rentrée et réserver votre place.
           </p>
 

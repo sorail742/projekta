@@ -150,7 +150,7 @@ export default function RealisationsPage() {
         {authorizedProjects.length === 0 ? (
           /* État d'attente élégant et transparent : aucune fausse réalisation */
           <ScrollReveal delay={0.1}>
-            <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-16">
+            <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-14">
               <div className="lg:col-span-7">
                 <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-primary-300">
                   <span aria-hidden="true" className="h-px w-8 bg-primary" />

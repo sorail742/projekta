@@ -51,7 +51,7 @@ const COMMITMENTS = [
  */
 export function IntroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-ink/5 bg-white py-20 sm:py-24 lg:py-32">
+    <section className="relative overflow-hidden border-b border-ink/5 bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <ScrollReveal className="lg:col-span-6">
@@ -125,7 +125,7 @@ export function IntroSection() {
           </ScrollReveal>
         </div>
 
-        <StaggerGrid as="ul" className="mt-16 grid gap-6 md:grid-cols-3 lg:mt-20">
+        <StaggerGrid as="ul" className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
           {COMMITMENTS.map(({ title, description, icon: Icon, iconClassName }) => (
             <StaggerCard
               as="li"

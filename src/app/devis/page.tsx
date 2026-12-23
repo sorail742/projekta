@@ -129,7 +129,7 @@ export default function DevisPage() {
       {/* Conteneur principal du formulaire */}
       <div
         id="formulaire-devis"
-        className="mx-auto mt-14 max-w-5xl scroll-mt-32 px-4 sm:px-6 lg:px-8"
+        className="mx-auto mt-14 max-w-7xl scroll-mt-32 px-4 sm:px-6 lg:px-8"
       >
         <ScrollReveal delay={0.15}>
           <DevisForm />
