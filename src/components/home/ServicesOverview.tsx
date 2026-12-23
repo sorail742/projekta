@@ -1,12 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Code2 } from "lucide-react";
+import { ArrowRight, Check, Code2, PackageCheck } from "lucide-react";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ServicePoleCard } from "@/components/services/ServicePoleCard";
 import { SERVICES_DATA } from "@/data/services";
 import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 72 (design, références de Sory : Active Theory, Lusion,
+ * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 23 décembre 2026, bureau 1920 px) : environ 140 à 150 px de noir
+ * totalement vide dans la grande carte Pôle 01, entre les atouts
+ * clés et le bouton aligné en bas, la carte étant étirée à la
+ * hauteur du Pôle 02 voisin. Après : le vide devient un bloc
+ * « Ce que vous recevez » avec les 4 livrables réels du pôle déjà
+ * présents dans les données du dépôt, en cartes translucides égales
+ * qui se soulèvent au survol de façon élastique façon Rive, écritures
+ * pleines et lisibles. État de repos visible, reduced-motion coupe
+ * tout, rien inventé, aucun tiret décoratif.
+ *
  * Cycle 71 (animation, références de Sory : Active Theory, Lusion,
  * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 23 décembre 2026) : la carte sommaire 05, seule pleine largeur sous
@@ -200,6 +212,29 @@ export function ServicesOverview() {
                         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C]"
                       >
                         <Check className="h-4 w-4" strokeWidth={3} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative mt-7">
+                <h4 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary" />
+                  Ce que vous recevez
+                </h4>
+                <ul className="pole-benefits mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {featured.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.07] px-4 py-3.5 text-[15px] font-semibold leading-relaxed text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-white"
+                      >
+                        <PackageCheck className="h-4 w-4" strokeWidth={2.4} />
                       </span>
                       <span>{item}</span>
                     </li>
