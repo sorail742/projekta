@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
+import {
+  cleanList,
+  cleanText,
+  EMAIL_REGEX,
+  readJsonBody,
+} from "@/lib/request-guard";
 import { sendNotificationEmail, DESTINATION_EMAIL } from "@/lib/mailer";
 import { RESPONSE_TIME_TEXT } from "@/data/company";
 
@@ -19,24 +25,26 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const {
-      serviceType,
-      projectNature,
-      mainNeeds,
-      features,
-      estimatedBudget,
-      timeline,
-      clientName,
-      clientEmail,
-      clientPhone,
-      clientCompany,
-      projectDescription,
-      _gotcha,
-    } = body;
+    // 2. Même origine, JSON, taille bornée (cycle 56)
+    const guarded = await readJsonBody(request);
+    if (!guarded.ok) return guarded.response;
+    const body = guarded.body;
 
-    // 2. Protection Anti-Spam (Honeypot)
-    if (_gotcha && String(_gotcha).trim().length > 0) {
+    const serviceType = cleanText(body.serviceType, 120, true);
+    const projectNature = cleanText(body.projectNature, 120, true);
+    const mainNeeds = cleanList(body.mainNeeds);
+    const features = cleanList(body.features);
+    const estimatedBudget = cleanText(body.estimatedBudget, 80, true);
+    const timeline = cleanText(body.timeline, 80, true);
+    const clientName = cleanText(body.clientName, 120, true);
+    const clientEmail = cleanText(body.clientEmail, 254, true).toLowerCase();
+    const clientPhone = cleanText(body.clientPhone, 40, true);
+    const clientCompany = cleanText(body.clientCompany, 160, true);
+    const projectDescription = cleanText(body.projectDescription, 5000);
+    const honeypot = cleanText(body._gotcha, 200, true);
+
+    // 3. Protection Anti-Spam (Honeypot)
+    if (honeypot.length > 0) {
       console.warn(`[Anti-Spam] Devis bot bloqué depuis l'IP ${clientIp}`);
       return NextResponse.json(
         { success: true, message: "Demande de devis enregistrée." },
@@ -44,16 +52,15 @@ export async function POST(request: Request) {
       );
     }
 
-    // 3. Validation stricte côté serveur
-    if (!clientName || String(clientName).trim().length < 2) {
+    // 4. Validation stricte côté serveur
+    if (clientName.length < 2) {
       return NextResponse.json(
         { error: "Veuillez renseigner votre nom complet (au moins 2 caractères)." },
         { status: 400 }
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!clientEmail || !emailRegex.test(String(clientEmail).trim())) {
+    if (!EMAIL_REGEX.test(clientEmail)) {
       return NextResponse.json(
         { error: "Veuillez renseigner une adresse email valide." },
         { status: 400 }
@@ -67,7 +74,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!projectDescription || String(projectDescription).trim().length < 10) {
+    if (projectDescription.length < 10) {
       return NextResponse.json(
         { error: "Veuillez décrire brièvement votre projet (au moins 10 caractères)." },
         { status: 400 }
@@ -77,10 +84,10 @@ export async function POST(request: Request) {
     const quoteDetails = `
 Demande de Devis PROJEKTA
 =========================
-Client : ${String(clientName).trim()}
-Organisation / Entreprise : ${clientCompany ? String(clientCompany).trim() : "Non précisé"}
-Email : ${String(clientEmail).trim()}
-Téléphone : ${clientPhone ? String(clientPhone).trim() : "Non précisé"}
+Client : ${clientName}
+Organisation / Entreprise : ${clientCompany || "Non précisé"}
+Email : ${clientEmail}
+Téléphone : ${clientPhone || "Non précisé"}
 
 Pôle de service : ${serviceType}
 Nature du projet : ${projectNature || "Non précisé"}
@@ -88,21 +95,21 @@ Budget indicatif : ${estimatedBudget || "À discuter"}
 Délai souhaité : ${timeline || "Dès que possible"}
 
 Besoins sélectionnés :
-${Array.isArray(mainNeeds) && mainNeeds.length ? mainNeeds.map((n) => `- ${n}`).join("\n") : "Aucun spécifié"}
+${mainNeeds.length ? mainNeeds.map((n) => `- ${n}`).join("\n") : "Aucun spécifié"}
 
 Fonctionnalités souhaitées :
-${Array.isArray(features) && features.length ? features.map((f) => `- ${f}`).join("\n") : "Aucune spécifiée"}
+${features.length ? features.map((f) => `- ${f}`).join("\n") : "Aucune spécifiée"}
 
 Description du projet :
-${String(projectDescription).trim()}
+${projectDescription}
     `.trim();
 
-    // 4. Envoi effectif vers l'e-mail professionnel
+    // 5. Envoi effectif vers l'e-mail professionnel
     const delivery = await sendNotificationEmail({
       subject: `Demande de Devis - ${serviceType}`,
-      senderName: String(clientName).trim(),
-      senderEmail: String(clientEmail).trim().toLowerCase(),
-      senderPhone: clientPhone ? String(clientPhone).trim() : undefined,
+      senderName: clientName,
+      senderEmail: clientEmail,
+      senderPhone: clientPhone || undefined,
       content: quoteDetails,
       metadata: {
         serviceType,

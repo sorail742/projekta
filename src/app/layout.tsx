@@ -36,11 +36,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "PROJEKTA | Innovation • Technology • Projects",
+    default:
+      "PROJEKTA Conakry | Développement web, mobile, design et formation en Guinée",
     template: "%s | PROJEKTA",
   },
   description:
-    "PROJEKTA vous accompagne dans le développement web et mobile, la création graphique, la communication digitale, les portfolios et la formation informatique en Guinée et à l'international.",
+    "PROJEKTA, entreprise numérique à Conakry : développement web et mobile, création graphique, gestion des réseaux sociaux, portfolios et formation informatique en Guinée et à l'international. Donnons vie à vos idées grâce au numérique.",
   keywords: [
     "PROJEKTA",
     "Développement web Guinée",
@@ -52,6 +53,9 @@ export const metadata: Metadata = {
     "Formation informatique Conakry",
     "Portfolio professionnel",
     "Transformation numérique Afrique",
+    "Gestion des réseaux sociaux Conakry",
+    "Design graphique Guinée",
+    "Entreprise numérique Conakry",
   ],
   authors: [{ name: "PROJEKTA" }],
   creator: "PROJEKTA",
@@ -99,6 +103,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -114,6 +125,8 @@ export default function RootLayout({
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#organization`,
         name: "PROJEKTA",
+        alternateName: "Projekta Conakry",
+        slogan: COMPANY_INFO.slogan,
         url: SITE_URL,
         logo: `${SITE_URL}/logo-full.webp`,
         image: `${SITE_URL}/opengraph-image`,
@@ -123,7 +136,32 @@ export default function RootLayout({
         address: {
           "@type": "PostalAddress",
           addressLocality: COMPANY_INFO.address.city,
-          addressCountry: COMPANY_INFO.address.country,
+          addressCountry: "GN",
+        },
+        areaServed: [
+          { "@type": "City", name: "Conakry" },
+          { "@type": "Country", name: "Guinée" },
+        ],
+        knowsAbout: [
+          "Développement web",
+          "Développement mobile",
+          "Création graphique et identité visuelle",
+          "Gestion des réseaux sociaux",
+          "Formation informatique",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Services PROJEKTA",
+          itemListElement: [
+            "Développement web et mobile",
+            "Création graphique et identité visuelle",
+            "Portfolios et présence numérique",
+            "Gestion des réseaux sociaux & communication digitale",
+            "Formations et accompagnement informatique",
+          ].map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
         },
         sameAs: [
           COMPANY_INFO.socialLinks.facebook,
@@ -134,6 +172,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: "PROJEKTA",
+        alternateName: "Projekta Conakry",
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
@@ -147,7 +186,9 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className={`${inter.variable} ${manrope.variable} min-h-screen flex flex-col bg-white text-ink font-sans antialiased selection:bg-primary-100 selection:text-ink`}>

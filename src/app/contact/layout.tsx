@@ -1,9 +1,10 @@
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata(
-  "Contacter PROJEKTA",
-  "Contactez PROJEKTA par téléphone, e-mail ou WhatsApp pour parler de votre besoin numérique.",
-  "/contact",
+  'Contact à Conakry : téléphone, e-mail, WhatsApp',
+  'Contactez PROJEKTA à Conakry par téléphone, e-mail ou WhatsApp pour parler de votre projet web, mobile, design, réseaux sociaux ou formation.',
+  '/contact',
+  ['contact agence web Conakry', 'devis site web Guinée', 'WhatsApp PROJEKTA'],
 );
 
 export default function ContactLayout({

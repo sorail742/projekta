@@ -33,8 +33,32 @@
   }
 
   img,
-  svg {
+  svg,
+  video {
     max-width: 100%;
+    height: auto;
+  }
+
+  /* Cycle 56 responsivité : aucun mot long (e-mail, URL, nom de domaine)
+     ne doit pousser la page hors de l'écran sur mobile. */
+  p,
+  li,
+  a,
+  span,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+
+  /* Champs à 16 px sur mobile : pas de zoom automatique iOS au toucher. */
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   /* Pas de couleur forcée ici : les titres héritent du contexte

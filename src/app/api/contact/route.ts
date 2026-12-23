@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
+import {
+  cleanText,
+  EMAIL_REGEX,
+  readJsonBody,
+} from "@/lib/request-guard";
 import { sendNotificationEmail, DESTINATION_EMAIL } from "@/lib/mailer";
 import { RESPONSE_TIME_TEXT } from "@/data/company";
 
@@ -19,11 +24,21 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const { name, email, phone, service, subject, message, _gotcha } = body;
+    // 2. Même origine, JSON, taille bornée (cycle 56)
+    const guarded = await readJsonBody(request);
+    if (!guarded.ok) return guarded.response;
+    const body = guarded.body;
 
-    // 2. Protection Anti-Spam (Honeypot) : si le champ caché est rempli, rejet silencieux
-    if (_gotcha && String(_gotcha).trim().length > 0) {
+    const name = cleanText(body.name, 120, true);
+    const email = cleanText(body.email, 254, true).toLowerCase();
+    const phone = cleanText(body.phone, 40, true);
+    const service = cleanText(body.service, 120, true);
+    const subject = cleanText(body.subject, 160, true);
+    const message = cleanText(body.message, 5000);
+    const honeypot = cleanText(body._gotcha, 200, true);
+
+    // 3. Protection Anti-Spam (Honeypot) : si le champ caché est rempli, rejet silencieux
+    if (honeypot.length > 0) {
       console.warn(`[Anti-Spam] Soumission bot bloquée depuis l'IP ${clientIp}`);
       return NextResponse.json(
         { success: true, message: "Votre message a été transmis avec succès." },
@@ -31,36 +46,35 @@ export async function POST(request: Request) {
       );
     }
 
-    // 3. Validation stricte côté serveur
-    if (!name || String(name).trim().length < 2) {
+    // 4. Validation stricte côté serveur
+    if (name.length < 2) {
       return NextResponse.json(
         { error: "Veuillez renseigner votre nom complet (au moins 2 caractères)." },
         { status: 400 }
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!email || !emailRegex.test(String(email).trim())) {
+    if (!EMAIL_REGEX.test(email)) {
       return NextResponse.json(
         { error: "Veuillez renseigner une adresse email valide." },
         { status: 400 }
       );
     }
 
-    if (!message || String(message).trim().length < 10) {
+    if (message.length < 10) {
       return NextResponse.json(
         { error: "Votre message est trop court (au moins 10 caractères requis)." },
         { status: 400 }
       );
     }
 
-    // 4. Envoi effectif vers l'e-mail professionnel
+    // 5. Envoi effectif vers l'e-mail professionnel
     const delivery = await sendNotificationEmail({
-      subject: subject ? String(subject).trim() : `Demande Contact - ${service || "Général"}`,
-      senderName: String(name).trim(),
-      senderEmail: String(email).trim().toLowerCase(),
-      senderPhone: phone ? String(phone).trim() : undefined,
-      content: String(message).trim(),
+      subject: subject || `Demande Contact - ${service || "Général"}`,
+      senderName: name,
+      senderEmail: email,
+      senderPhone: phone || undefined,
+      content: message,
       metadata: {
         service: service || "Non spécifié",
         ip: clientIp,

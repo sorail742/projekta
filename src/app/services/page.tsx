@@ -180,7 +180,7 @@ export default function ServicesPage() {
                 <Link
                   href={`/devis?service=${featured.id}`}
                   aria-label={`Demander un accompagnement pour ${featured.title}`}
-                  className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97]"
+                  className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 max-w-full text-center rounded-full bg-primary px-6 sm:px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Demander un accompagnement</span>
                   <ArrowRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -270,7 +270,7 @@ export default function ServicesPage() {
                     <Link
                       href={`/devis?service=${service.id}`}
                       aria-label={`Demander un accompagnement pour ${service.title}`}
-                      className="cta-fill cta-fill-ink group/link mt-9 inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full border-2 border-ink bg-white px-9 py-4 text-base font-extrabold text-ink transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.97]"
+                      className="cta-fill cta-fill-ink group/link mt-9 inline-flex min-h-14 items-center justify-center gap-3 max-w-full text-center rounded-full border-2 border-ink bg-white px-6 sm:px-9 py-4 text-base font-extrabold text-ink transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.97]"
                     >
                       <span>Demander un accompagnement</span>
                       <ArrowUpRight
@@ -303,7 +303,7 @@ export default function ServicesPage() {
 
           <Link
             href="/devis"
-            className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+            className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 max-w-full text-center rounded-full bg-primary px-6 sm:px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97] sm:w-auto"
           >
             <span>Demander un devis</span>
             <ArrowRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
