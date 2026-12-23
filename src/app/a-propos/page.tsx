@@ -34,7 +34,7 @@ export default function AProposPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14 lg:mb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
-            <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+            <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
             <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
               Notre Identité &amp; Vision
             </p>
@@ -88,7 +88,7 @@ export default function AProposPage() {
                     className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
                   />
                   <p className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-base font-bold text-white sm:p-7 sm:text-lg">
-                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-primary" />
+                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
                     Web &amp; mobile · Identité visuelle · Formations pratiques
                   </p>
                 </div>
@@ -173,7 +173,7 @@ export default function AProposPage() {
           <ScrollReveal>
             <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-7">
-                <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+                <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
                 <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
                   Ce qui nous guide
                 </p>

@@ -186,28 +186,18 @@ export function SectionHeader({
   dark = false,
   layout = "split",
 }: SectionHeaderProps) {
-  const shouldReduceMotion = useReducedMotion();
   const alignClass = {
     left: "text-left items-start",
     center: "text-center items-center mx-auto",
     right: "text-right items-end ml-auto",
   }[align];
 
-  const filet = shouldReduceMotion ? (
-    <span
-      aria-hidden="true"
-      className="block h-1.5 w-24 rounded-full bg-gradient-to-r from-primary to-secondary"
-    />
-  ) : (
-    <motion.span
-      aria-hidden="true"
-      className="block h-1.5 w-24 rounded-full bg-gradient-to-r from-primary to-secondary"
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.6, margin: "0px 0px 80px 0px" }}
-      transition={{ duration: 0.7, delay: 0.25, ease: EASE_PREMIUM }}
-      style={{ transformOrigin: "left center" }}
-    />
+  const filet = (
+    <span aria-hidden="true" className="pastilles-vivantes">
+      <span className="pastille pastille-verte" />
+      <span className="pastille pastille-bleue" />
+      <span className="pastille pastille-encre" />
+    </span>
   );
 
   const badgePill = badge ? (

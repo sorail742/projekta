@@ -96,7 +96,7 @@ export default function DevisPage() {
                 className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
               />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-base font-bold text-white sm:p-7 sm:text-lg">
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-primary" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
                 Le cadrage de votre projet, avant l&apos;estimation
               </figcaption>
             </div>

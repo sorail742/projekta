@@ -99,7 +99,7 @@ export default function ServicesPage() {
       <header className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
-        <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+        <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
         <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
           Catalogue des prestations
         </p>

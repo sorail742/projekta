@@ -122,10 +122,7 @@ export function ProcessSection() {
                 <p className="mt-3 text-base font-medium leading-relaxed text-ink/75">
                   {description}
                 </p>
-                <span
-                  aria-hidden="true"
-                  className="mt-6 block h-1.5 w-14 origin-left rounded-full bg-gradient-to-r from-[#4FA764] to-[#3D74AC] transition-transform duration-500 group-hover:scale-x-[2.2]"
-                />
+                <span aria-hidden="true" className="pastilles-vivantes mt-6"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
               </StaggerCard>
             ))}
           </StaggerGrid>
