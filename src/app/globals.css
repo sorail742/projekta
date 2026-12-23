@@ -528,6 +528,40 @@
   background: #181818;
 }
 
+/* Cycle 61 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : dans la grande
+   carte noire du pôle 01, les 8 prestations et les 4 atouts clés
+   pop en cascade élastique façon Rive quand la carte entre à
+   l'écran, au lieu d'un tiers de noir vide. Amélioration
+   progressive : sans animation-timeline, tout est simplement
+   visible (état de repos VISIBLE) ; transform/opacity uniquement,
+   le bloc reduced-motion ci-dessous coupe tout. */
+@keyframes pole-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  .pole-pop-list > li,
+  .pole-benefits > li {
+    animation: pole-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 10% entry 70%;
+  }
+
+  .pole-pop-list > li:nth-child(2) { animation-range: entry 14% entry 74%; }
+  .pole-pop-list > li:nth-child(3) { animation-range: entry 18% entry 78%; }
+  .pole-pop-list > li:nth-child(4) { animation-range: entry 22% entry 82%; }
+  .pole-pop-list > li:nth-child(5) { animation-range: entry 26% entry 86%; }
+  .pole-pop-list > li:nth-child(6) { animation-range: entry 30% entry 90%; }
+  .pole-pop-list > li:nth-child(7) { animation-range: entry 34% entry 94%; }
+  .pole-pop-list > li:nth-child(8) { animation-range: entry 38% entry 98%; }
+  .pole-benefits > li:nth-child(1) { animation-range: entry 42% cover 12%; }
+  .pole-benefits > li:nth-child(2) { animation-range: entry 46% cover 16%; }
+  .pole-benefits > li:nth-child(3) { animation-range: entry 50% cover 20%; }
+  .pole-benefits > li:nth-child(4) { animation-range: entry 54% cover 24%; }
+}
+
 /* Cycle 32 (animation, références de Sory : Active Theory, Lusion,
    Rive — logiques adaptées) : la grande photo des expertises se pose
    en douceur quand la section entre à l'écran (léger recul d'échelle,
