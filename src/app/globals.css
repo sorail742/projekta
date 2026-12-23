@@ -992,3 +992,20 @@ button.min-h-14:active {
     overflow: visible;
   }
 }
+
+/* Cycle 54 (animation, Devis) : coche de sélection élastique façon Rive,
+   elle pop en ressort quand un domaine est choisi. */
+@keyframes check-pop {
+  0% {
+    transform: scale(0.4) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.18) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
