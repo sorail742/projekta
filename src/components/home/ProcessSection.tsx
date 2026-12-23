@@ -61,7 +61,7 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section className="border-b border-ink/5 bg-white py-section">
+    <section className="border-b border-ink/10 bg-[#EEF5F0] py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Cycle 64 (design, références de Sory : Active Theory,
             Lusion, Rive — logiques adaptées, aucun design copié) :
@@ -95,15 +95,28 @@ export function ProcessSection() {
             par deux preuves concrètes reprises de sa description,
             titres et blocs résultat alignés à la même hauteur. État de
             repos visible, reduced-motion coupe tout. */}
+        {/* Cycle 80 (design, références de Sory : Active Theory,
+            Lusion, Rive, logiques adaptées, aucun design copié).
+            Avant (vu en ligne le 23 décembre 2026) : trois points
+            décoratifs répétés en bas des 5 cartes d'étape, encadré
+            « À la fin de cette étape » au fond menthe très pâle et
+            texte petit, preuves gris moyen, libellés du parcours
+            petits. Après : fond de section teinté, cartes blanches
+            pleines bordure nette et ombre portée, jauge de
+            progression en 5 segments remplis jusqu'à l'étape,
+            encadré résultat plein vert foncé ou bleu foncé texte
+            blanc agrandi, preuves teintées franches, parcours en
+            lignes plus grandes, gros bouton final avec délai réel.
+            Trois points décoratifs retirés. État de repos visible,
+            reduced-motion coupe tout, rien inventé. */}
         <ScrollReveal>
           <div className="mb-10 grid items-stretch gap-8 lg:mb-14 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col justify-center lg:col-span-7">
               <div className="inline-flex items-center gap-3 self-start rounded-full border-2 border-ink bg-ink px-5 py-2.5 shadow-card">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
-                <span className="tagline-label text-sm font-extrabold uppercase tracking-[0.18em] text-white">
+                <span className="tagline-label text-base font-extrabold uppercase tracking-[0.16em] text-white">
                   Méthodologie de travail
                 </span>
-                <span className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
               </div>
               <MaskedTitle
                 text="Un processus transparent en 5 étapes pour mener à bien votre projet"
@@ -119,24 +132,24 @@ export function ProcessSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl"
               />
-              <p className="relative text-sm font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
+              <p className="relative text-base font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
                 Votre parcours en un coup d&apos;œil
               </p>
               <ol className="pole-pop-list relative mt-5 flex flex-col gap-2.5">
                 {STEPS.map(({ step, title }, index) => (
                   <li
                     key={step}
-                    className="flex items-center gap-4 rounded-2xl bg-white/10 px-5 py-3.5"
+                    className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.12] px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-extrabold text-white ${
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white shadow-soft ${
                         index % 2 === 0 ? "bg-[#2E7D46]" : "bg-[#3D74AC]"
                       }`}
                     >
                       {step}
                     </span>
-                    <span className="text-lg font-extrabold leading-snug">{title}</span>
+                    <span className="text-xl font-extrabold leading-snug">{title}</span>
                   </li>
                 ))}
               </ol>
@@ -160,7 +173,7 @@ export function ProcessSection() {
               <StaggerCard
                 as="li"
                 key={step}
-                className={`group relative flex flex-col rounded-3xl border-2 border-ink/10 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_24px_48px_-20px_rgba(24,24,24,0.35)] sm:p-7 ${
+                className={`group relative flex flex-col rounded-3xl border-2 border-ink/15 bg-white p-6 shadow-[0_18px_40px_-18px_rgba(18,40,28,0.45)] transition-all duration-300 hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_28px_52px_-20px_rgba(18,40,28,0.5)] sm:p-7 ${
                   index === STEPS.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
                 }`}
               >
@@ -182,24 +195,24 @@ export function ProcessSection() {
                   </span>
                 </div>
                 <span
-                  className={`mt-6 text-[13px] font-extrabold uppercase tracking-[0.18em] ${
-                    index % 2 === 0 ? "text-[#2E7D46]" : "text-[#3D74AC]"
+                  className={`mt-6 inline-flex self-start rounded-full px-4 py-1.5 text-sm font-extrabold uppercase tracking-[0.14em] text-white ${
+                    index % 2 === 0 ? "bg-[#2E7D46]" : "bg-[#3D74AC]"
                   }`}
                 >
                   Étape {step} sur 05
                 </span>
-                <h3 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-ink lg:min-h-[3.5rem]">
+                <h3 className="mt-4 text-[22px] font-extrabold leading-snug tracking-tight text-ink lg:min-h-[3.5rem]">
                   {title}
                 </h3>
-                <p className="mt-3 text-base font-medium leading-relaxed text-ink/75">
+                <p className="mt-3 text-[17px] font-medium leading-relaxed text-ink/85">
                   {description}
                 </p>
                 <ul className="pole-pop-list mt-5 flex flex-col gap-2.5">
                   {proofs.map((proof) => (
                     <li
                       key={proof}
-                      className={`flex items-start gap-2.5 rounded-2xl px-4 py-3 text-[15px] font-bold leading-snug text-ink ${
-                        index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"
+                      className={`flex items-start gap-2.5 rounded-2xl px-4 py-3.5 text-base font-bold leading-snug text-ink ${
+                        index % 2 === 0 ? "bg-[#D8EFE0]" : "bg-[#D9E9F6]"
                       }`}
                     >
                       <span
@@ -213,12 +226,25 @@ export function ProcessSection() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-6">
-                  <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
-                  <div className={`rounded-2xl px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 lg:min-h-[10.5rem] ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}>
-                    <p className={`text-[13px] font-extrabold uppercase tracking-[0.16em] ${index % 2 === 0 ? "text-[#2E7D46]" : "text-[#3D74AC]"}`}>
+                  <div aria-hidden="true" className="mb-4 flex gap-1.5">
+                    {STEPS.map((segment, segmentIndex) => (
+                      <span
+                        key={segment.step}
+                        className={`h-2 flex-1 rounded-full transition-transform duration-300 group-hover:scale-y-125 ${
+                          segmentIndex <= index
+                            ? index % 2 === 0
+                              ? "bg-[#2E7D46]"
+                              : "bg-[#3D74AC]"
+                            : "bg-ink/15"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <div className={`rounded-2xl px-5 py-5 text-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 lg:min-h-[10.5rem] ${index % 2 === 0 ? "bg-[#1E5B34]" : "bg-[#2C5A86]"}`}>
+                    <p className={`text-sm font-extrabold uppercase tracking-[0.14em] ${index % 2 === 0 ? "text-[#BFF0CE]" : "text-[#CFE6F7]"}`}>
                       À la fin de cette étape
                     </p>
-                    <p className="mt-1.5 text-base font-bold leading-relaxed text-ink">
+                    <p className="mt-2 text-[17px] font-bold leading-relaxed">
                       {outcome}
                     </p>
                   </div>
@@ -228,18 +254,21 @@ export function ProcessSection() {
           </StaggerGrid>
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
           <Link
             href="/devis"
-            className="process-cta hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-10 py-4 text-base font-extrabold text-[#0E281C] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+            className="process-cta hero-cta-primary group inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-12 py-4 text-lg font-extrabold text-[#0E281C] shadow-[0_16px_36px_-12px_rgba(30,91,52,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_28px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
           >
             <span>Démarrer mon projet</span>
             <ArrowRight
               aria-hidden="true"
               strokeWidth={2.5}
-              className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5"
+              className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1.5"
             />
           </Link>
+          <p className="inline-flex min-h-16 w-full items-center justify-center rounded-full border-2 border-ink bg-white px-8 text-base font-extrabold text-ink shadow-card sm:w-auto">
+            Réponse sous 24h à 48h ouvrées
+          </p>
         </div>
       </div>
     </section>
