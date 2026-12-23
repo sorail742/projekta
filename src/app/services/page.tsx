@@ -97,6 +97,8 @@ export default function ServicesPage() {
     <div className="pb-24 pt-36 md:pb-32 md:pt-44">
       {/* En-tête éditorial : filet vert, grand titre d'une pièce, sommaire numéroté */}
       <header className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-7">
         <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
         <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
           Catalogue des prestations
@@ -106,11 +108,28 @@ export default function ServicesPage() {
           <span className="hero-line-mask"><span className="hero-line hero-line-2">pour tous vos défis</span></span>
           <span className="hero-line-mask"><span className="hero-line hero-line-3">numériques.</span></span>
         </h1>
-        <p className="mt-6 max-w-3xl text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
+        <p className="mt-6 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
           De l&apos;ingénierie web à la création visuelle en passant par le
           community management et la formation, découvrez nos solutions
           d&apos;accompagnement complètes et sur mesure.
         </p>
+        </div>
+        <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:col-span-5 lg:aspect-[4/5]">
+          <Image
+            src="/atelier-numerique-image.jpg"
+            alt="Atelier numérique : des professionnels travaillent sur leurs ordinateurs"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+          <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
+            <span aria-hidden="true" className="h-1 w-8 shrink-0 rounded-full bg-[#5EE089]" />
+            Cinq expertises, un seul partenaire
+          </figcaption>
+        </figure>
+        </div>
 
         <nav
           aria-label="Accès rapide aux pôles de services"
@@ -198,7 +217,7 @@ export default function ServicesPage() {
               <ScrollReveal key={service.id}>
                 <article
                   id={service.id}
-                  className="group grid scroll-mt-32 items-start gap-8 border-b border-ink/10 py-14 last:border-b-0 lg:grid-cols-12 lg:gap-14 lg:py-20"
+                  className="group grid scroll-mt-32 items-start gap-8 border-b border-ink/10 py-10 last:border-b-0 lg:grid-cols-12 lg:gap-14 lg:py-14"
                 >
                   <figure
                     className={`relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:sticky lg:top-32 lg:col-span-5 lg:aspect-auto lg:h-[540px] ${

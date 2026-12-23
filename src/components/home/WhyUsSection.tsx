@@ -32,7 +32,7 @@ import { RESPONSE_TIME_TEXT } from "@/data/company";
  */
 export function WhyUsSection() {
   return (
-    <section className="py-20 sm:py-24 lg:py-32 bg-white border-b border-ink/5 relative overflow-hidden">
+    <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-ink/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <SectionHeader
@@ -243,13 +243,13 @@ export function WhyUsSection() {
               {/* Liseré de filigrane discret */}
               <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
-              <div className="relative z-10 max-w-2xl">
+              <div className="relative z-10 max-w-3xl">
                 <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[#5EE089] tagline-label text-[13px] font-extrabold mb-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                   <span>La promesse PROJEKTA</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
                 </div>
-                <h3 className="text-3xl sm:text-[2.75rem] font-extrabold text-white leading-[1.12] tracking-[-0.01em] [word-spacing:0.04em]">
+                <h3 className="text-3xl sm:text-[3.2rem] font-extrabold text-white leading-[1.12] tracking-[-0.01em] [word-spacing:0.04em]">
                   « Faire du numérique un levier de croissance accessible, élégant et crédible. »
                 </h3>
                 <p className="mt-4 text-base sm:text-lg text-white/85 leading-relaxed font-medium">

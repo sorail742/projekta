@@ -39,9 +39,10 @@ export function ServicesOverview() {
             title="Nos 5 pôles de compétences numériques"
             subtitle="Découvrez nos expertises complètes pensées pour répondre à chacun de vos défis, de la conception logicielle à la communication de marque."
             align="left"
-            className="mb-0 lg:col-span-5"
+            layout="stack"
+            className="mb-0 lg:col-span-6"
           />
-          <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-7">
+          <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card sm:aspect-[16/10] lg:col-span-6">
             <Image
               src="/developpement-digital-defis.jpg"
               alt="Personne travaillant sur un ordinateur portable, entourée d'icônes de commerce et de services en ligne"

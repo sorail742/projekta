@@ -31,8 +31,9 @@ export default function AProposPage() {
   return (
     <div className="pt-36 pb-24 md:pt-44 md:pb-32">
       {/* En-tête de page aéré */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="max-w-5xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14 lg:mb-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-7">
             <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
             <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
               Notre Identité &amp; Vision
@@ -42,10 +43,26 @@ export default function AProposPage() {
               <span className="hero-line-mask"><span className="hero-line hero-line-2">transformation numérique</span></span>
               <span className="hero-line-mask"><span className="hero-line hero-line-3">avec rigueur et créativité.</span></span>
             </h1>
-            <p className="mt-7 max-w-3xl text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
+            <p className="mt-7 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
               PROJEKTA est née de la volonté d&apos;offrir aux entrepreneurs, aux entreprises et aux organisations des solutions numériques accessibles et adaptées à leurs besoins.
             </p>
           </div>
+          <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:col-span-5 lg:aspect-[4/5]">
+            <Image
+              src="/dev_web_et_mobile.webp"
+              alt="Développement web et mobile : écrans de travail sur un bureau"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+            <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
+              <span aria-hidden="true" className="h-1 w-8 shrink-0 rounded-full bg-[#5EE089]" />
+              Illustration de nos domaines d&apos;intervention
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       {/* Histoire & Origine */}
@@ -151,18 +168,20 @@ export default function AProposPage() {
       </section>
 
       {/* Valeurs fondamentales */}
-      <section className="py-24 bg-white border-b border-ink/5">
+      <section className="py-16 lg:py-20 bg-white border-b border-ink/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="mb-14 max-w-3xl">
-              <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
-              <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
-                Ce qui nous guide
-              </p>
-              <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
-                Nos valeurs fondamentales
-              </h2>
-              <p className="mt-5 text-lg font-medium leading-relaxed text-ink/80">
+            <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7">
+                <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+                <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
+                  Ce qui nous guide
+                </p>
+                <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.4rem)] font-extrabold leading-[1.0] tracking-[-0.02em] text-ink">
+                  Nos valeurs fondamentales
+                </h2>
+              </div>
+              <p className="text-lg font-medium leading-relaxed text-ink/80 sm:text-xl lg:col-span-5 lg:pb-2">
                 Ces principes forgent notre éthique de travail et dictent chacune de nos décisions au quotidien.
               </p>
             </div>
@@ -228,14 +247,14 @@ export default function AProposPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="p-8 sm:p-14 rounded-3xl bg-ink text-white shadow-card border border-white/10">
-              <div className="max-w-3xl">
+              <div>
                 <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary">
                   Notre engagement envers chaque client
                 </span>
                 <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-white">
                   Transparence, écoute active et respect des engagements
                 </h2>
-                <p className="mt-6 max-w-2xl text-lg font-medium leading-[1.75] text-white/85">
+                <p className="mt-6 max-w-4xl text-lg font-medium leading-[1.75] text-white/85 sm:text-xl">
                   Faire appel à PROJEKTA, c&apos;est choisir un partenaire qui prend le temps de vous écouter, qui respecte scrupuleusement les délais convenus et qui vous livre un travail soigné, sans jargon inutile ni mauvaise surprise.
                 </p>
 

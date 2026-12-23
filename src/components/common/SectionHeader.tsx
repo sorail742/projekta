@@ -168,6 +168,13 @@ interface SectionHeaderProps {
   align?: "left" | "center" | "right";
   className?: string;
   dark?: boolean;
+  /**
+   * Cycle 51 (directive de Sory : aucun espace vide) — "split" occupe
+   * toute la largeur : titre massif à gauche (7 colonnes), filet et
+   * sous-titre à droite (5 colonnes). "stack" garde l'empilement pour
+   * les en-têtes déjà placés dans une colonne (expertises accueil).
+   */
+  layout?: "split" | "stack";
 }
 
 export function SectionHeader({
@@ -177,6 +184,7 @@ export function SectionHeader({
   align = "center",
   className,
   dark = false,
+  layout = "split",
 }: SectionHeaderProps) {
   const shouldReduceMotion = useReducedMotion();
   const alignClass = {
@@ -185,62 +193,89 @@ export function SectionHeader({
     right: "text-right items-end ml-auto",
   }[align];
 
-  return (
-    <div className={cn("flex flex-col max-w-3xl mb-14 md:mb-18", alignClass, className)}>
-      {badge && (
-        <div
-          className={cn(
-            "inline-flex items-center gap-3 px-5 py-2.5 rounded-full border-2 mb-6 shadow-card",
-            dark
-              ? "bg-white border-white text-ink"
-              : "bg-ink border-ink text-white"
-          )}
-        >
-          <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
-          <span className="tagline-label text-sm font-extrabold tracking-[0.18em] uppercase">
-            {badge}
-          </span>
-          <span className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
-        </div>
+  const filet = shouldReduceMotion ? (
+    <span
+      aria-hidden="true"
+      className="block h-1.5 w-24 rounded-full bg-gradient-to-r from-primary to-secondary"
+    />
+  ) : (
+    <motion.span
+      aria-hidden="true"
+      className="block h-1.5 w-24 rounded-full bg-gradient-to-r from-primary to-secondary"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: 0.6, margin: "0px 0px 80px 0px" }}
+      transition={{ duration: 0.7, delay: 0.25, ease: EASE_PREMIUM }}
+      style={{ transformOrigin: "left center" }}
+    />
+  );
+
+  const badgePill = badge ? (
+    <div
+      className={cn(
+        "inline-flex items-center gap-3 self-start rounded-full border-2 px-5 py-2.5 shadow-card",
+        dark ? "bg-white border-white text-ink" : "bg-ink border-ink text-white"
       )}
-      <MaskedTitle
-        text={title}
-        className={cn(
-          "text-[2rem] sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.05]",
-          dark ? "text-white" : "text-ink"
+    >
+      <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
+      <span className="tagline-label text-sm font-extrabold tracking-[0.18em] uppercase">
+        {badge}
+      </span>
+      <span className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
+    </div>
+  ) : null;
+
+  if (layout === "stack") {
+    return (
+      <div className={cn("flex flex-col mb-10 lg:mb-14", alignClass, className)}>
+        {badgePill}
+        <MaskedTitle
+          text={title}
+          className={cn(
+            "mt-6 text-[2.4rem] sm:text-6xl lg:text-[4.2rem] font-extrabold tracking-tight leading-[1.0]",
+            dark ? "text-white" : "text-ink"
+          )}
+        />
+        <span className="mt-6">{filet}</span>
+        {subtitle && (
+          <p
+            className={cn(
+              "mt-6 text-lg sm:text-xl leading-relaxed font-medium",
+              dark ? "text-white/80" : "text-ink-muted"
+            )}
+          >
+            {subtitle}
+          </p>
         )}
-      />
-      {/* Filet de marque qui se dessine sous le titre, dans le sens de
-          lecture ; reduced-motion l'affiche complet, sans dessin. */}
-      {shouldReduceMotion ? (
-        <span
-          aria-hidden="true"
-          className="mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-primary to-secondary"
-        />
-      ) : (
-        <motion.span
-          aria-hidden="true"
-          className="mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-primary to-secondary"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.6, margin: "0px 0px 80px 0px" }}
-          transition={{ duration: 0.7, delay: 0.25, ease: EASE_PREMIUM }}
-          style={{
-            transformOrigin:
-              align === "right" ? "right center" : align === "center" ? "center" : "left center",
-          }}
-        />
-      )}
-      {subtitle && (
-        <p
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn("mb-10 lg:mb-14", className)}>
+      {badgePill}
+      <div className="mt-6 grid items-end gap-8 lg:grid-cols-12 lg:gap-14">
+        <MaskedTitle
+          text={title}
           className={cn(
-            "mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl font-medium",
-            dark ? "text-white/80" : "text-ink-muted"
+            "text-[2.4rem] sm:text-6xl lg:col-span-7 lg:text-[4.4rem] font-extrabold tracking-tight leading-[1.0]",
+            dark ? "text-white" : "text-ink"
           )}
-        >
-          {subtitle}
-        </p>
-      )}
+        />
+        <div className="lg:col-span-5 lg:pb-2">
+          {filet}
+          {subtitle && (
+            <p
+              className={cn(
+                "mt-6 text-lg sm:text-xl leading-relaxed font-medium",
+                dark ? "text-white/80" : "text-ink-muted"
+              )}
+            >
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

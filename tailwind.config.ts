@@ -78,7 +78,7 @@ const config: Config = {
         ],
       },
       spacing: {
-        section: "clamp(4rem, 8vw, 7rem)",
+        section: "clamp(3.5rem, 6vw, 5.5rem)",
         gutter: "clamp(1rem, 4vw, 2rem)",
       },
       borderRadius: {

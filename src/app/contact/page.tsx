@@ -229,9 +229,9 @@ export default function ContactPage() {
         </ScrollReveal>
       </section>
 
-      <section className="mx-auto mt-16 max-w-5xl border-t border-ink/10 px-4 pt-12 sm:px-6 lg:mt-20 lg:px-8">
+      <section className="mx-auto mt-14 max-w-7xl border-t border-ink/10 px-4 pt-12 sm:px-6 lg:mt-16 lg:px-8">
         <ScrollReveal>
-          <header className="mx-auto mb-8 max-w-2xl text-center">
+          <header className="mb-10 max-w-4xl">
           <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">Questions fréquentes</span>
           <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
             Tout ce que vous devez savoir avant de nous contacter
