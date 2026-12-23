@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Layers, Palette } from "lucide-react";
+import { ArrowRight, Check, GraduationCap, Layers, Palette } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 import {
   ScrollReveal,
@@ -12,6 +12,10 @@ import { MaskedTitle } from "@/components/common/SectionHeader";
 const COMMITMENTS = [
   {
     title: "Conception sur mesure",
+    proofs: [
+      "Adapté à vos besoins réels",
+      "Sans complexité superflue",
+    ],
     description:
       "Des solutions techniques qui s'adaptent à vos besoins réels, sans complexité superflue.",
     icon: Layers,
@@ -19,6 +23,10 @@ const COMMITMENTS = [
   },
   {
     title: "Valorisation de marque",
+    proofs: [
+      "La confiance de vos partenaires",
+      "La confiance de vos clients",
+    ],
     description:
       "Une image de prestige pour gagner la confiance immédiate de vos partenaires et clients.",
     icon: Palette,
@@ -26,6 +34,10 @@ const COMMITMENTS = [
   },
   {
     title: "Montée en compétences",
+    proofs: [
+      "Des formations pragmatiques",
+      "Accessible à tous les profils",
+    ],
     description:
       "Des formations pragmatiques pour rendre le numérique accessible à tous les profils.",
     icon: GraduationCap,
@@ -34,6 +46,16 @@ const COMMITMENTS = [
 ];
 
 /**
+ * Cycle 65 (animation, références de Sory : Active Theory,
+ * Lusion, Rive — logiques adaptées, aucun design copié) : les
+ * trois cartes engagements de l'accueil se ferment en bas.
+ * Avant (vu en ligne le 23 décembre 2026 à 1920 px) : environ
+ * 65 à 75 px de vide sous le trio de pastilles, bas de cartes
+ * creux. Après : deux preuves concrètes reprises de chaque
+ * description, en cartes teintées à coche verte ancrées en bas,
+ * qui pop en cascade élastique façon Rive (pole-pop-list du
+ * cycle 61) quand la section entre à l'écran. État de repos
+ * visible, reduced-motion coupe tout, rien d'inventé.
  * Cycle 48 (design, page Accueil — références de Sory : Active
  * Theory, Lusion, Rive, logiques adaptées, aucun design copié).
  * Direction : la présentation de Projekta devient une couverture
@@ -125,11 +147,11 @@ export function IntroSection() {
         </div>
 
         <StaggerGrid as="ul" className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
-          {COMMITMENTS.map(({ title, description, icon: Icon, iconClassName }) => (
+          {COMMITMENTS.map(({ title, description, proofs, icon: Icon, iconClassName }, index) => (
             <StaggerCard
               as="li"
               key={title}
-              className="group h-full rounded-[1.75rem] border-2 border-ink/10 bg-[#F7F8FA] p-8 shadow-soft transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_24px_48px_-20px_rgba(24,24,24,0.35)] sm:p-9"
+              className="group flex h-full flex-col rounded-[1.75rem] border-2 border-ink/10 bg-[#F7F8FA] p-8 shadow-soft transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_24px_48px_-20px_rgba(24,24,24,0.35)] sm:p-9"
             >
               <span
                 className={`flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 ${iconClassName}`}
@@ -142,7 +164,25 @@ export function IntroSection() {
               <span className="mt-3 block text-[17px] font-medium leading-relaxed text-ink/75">
                 {description}
               </span>
-              <span aria-hidden="true" className="pastilles-vivantes mt-6"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
+              <div className="mt-auto pt-7">
+                <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
+                <ul className="pole-pop-list grid gap-2.5">
+                  {proofs.map((proof) => (
+                    <li
+                      key={proof}
+                      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
+                      >
+                        <Check className="h-4 w-4" strokeWidth={3} />
+                      </span>
+                      <span>{proof}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </StaggerCard>
           ))}
         </StaggerGrid>
