@@ -7,9 +7,8 @@ import {
   Sparkles,
   TrendingUp,
   Headphones,
-  CheckCircle2,
+  Check,
   ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +17,19 @@ import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/Scro
 import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 /**
+ * Cycle 66 (design, références de Sory : Active Theory, Lusion, Rive —
+ * logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 23 décembre 2026, 1920 px) : carte 02 creuse d'environ 110 à 130 px
+ * de blanc au milieu, cartes 04 et 05 creuses de 60 à 75 px, une seule
+ * preuve en bas des cartes 02 à 05 contre deux pour la 01, et moitié
+ * droite du bandeau Promesse presque entièrement vide autour du seul
+ * bouton. Après : chaque carte se ferme par deux preuves concrètes en
+ * cartes teintées à coche verte qui pop en cascade élastique façon
+ * Rive, et le bandeau Promesse montre à droite les trois publics
+ * réels du texte en grandes cartes translucides au dessus du bouton
+ * pleine largeur. Preuves reprises des descriptions existantes, rien
+ * inventé, marges gauche droite inchangées.
+ *
  * Cycle 33 (design, références de Sory : Active Theory, Lusion, Rive —
  * logiques adaptées) — la section « Pourquoi choisir PROJEKTA » était la
  * plus pâle de l'accueil : titres en graisse fine, étiquettes de 10 px,
@@ -30,6 +42,41 @@ import { RESPONSE_TIME_TEXT } from "@/data/company";
  * Textes et liens inchangés, aucun contenu inventé. La photo est une
  * illustration libre CC0 hébergée dans le dépôt, pas une réalisation.
  */
+function ProofCards({
+  items,
+  tone,
+  columns = false,
+}: {
+  items: string[];
+  tone: "green" | "blue";
+  columns?: boolean;
+}) {
+  return (
+    <ul
+      className={`pole-pop-list mt-8 grid gap-2.5 border-t border-ink/[0.08] pt-6 ${
+        columns ? "sm:grid-cols-2" : ""
+      }`}
+    >
+      {items.map((item) => (
+        <li
+          key={item}
+          className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[15px] font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${
+            tone === "green" ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
+          >
+            <Check className="h-4 w-4" strokeWidth={3} />
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function WhyUsSection() {
   return (
     <section className="py-16 sm:py-14 lg:py-16 bg-white border-b border-ink/5 relative overflow-hidden">
@@ -101,16 +148,14 @@ export function WhyUsSection() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-ink/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-3 text-[15px] font-bold text-ink">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 strokeWidth={2.2} className="h-5 w-5 text-primary shrink-0" />
-                  <span>Aucun coût caché ni superflu</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 strokeWidth={2.2} className="h-5 w-5 text-primary shrink-0" />
-                  <span>Code maintenable et documenté</span>
-                </div>
-              </div>
+              <ProofCards
+                tone="green"
+                columns
+                items={[
+                  "Aucun coût caché ni superflu",
+                  "Code maintenable et documenté",
+                ]}
+              />
             </div>
           </StaggerCard>
 
@@ -140,10 +185,13 @@ export function WhyUsSection() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-ink/[0.08] flex items-center gap-2.5 text-[15px] font-extrabold text-secondary-700">
-                <ShieldCheck strokeWidth={2.2} className="h-5 w-5 shrink-0" />
-                <span>Interlocuteur dédié à chaque étape</span>
-              </div>
+              <ProofCards
+                tone="blue"
+                items={[
+                  "Interlocuteur dédié à chaque étape",
+                  "Formation de vos équipes à la livraison",
+                ]}
+              />
             </div>
           </StaggerCard>
 
@@ -170,10 +218,13 @@ export function WhyUsSection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-ink/[0.08] flex items-center gap-2.5 text-[15px] font-extrabold text-primary-700">
-                <CheckCircle2 strokeWidth={2.2} className="h-5 w-5 shrink-0" />
-                <span>Design unique et soigné</span>
-              </div>
+              <ProofCards
+                tone="green"
+                items={[
+                  "Design unique et soigné",
+                  "Crédibilité valorisée auprès de vos partenaires",
+                ]}
+              />
             </div>
           </StaggerCard>
 
@@ -200,10 +251,13 @@ export function WhyUsSection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-ink/[0.08] flex items-center gap-2.5 text-[15px] font-extrabold text-secondary-700">
-                <CheckCircle2 strokeWidth={2.2} className="h-5 w-5 shrink-0" />
-                <span>Mesure de performance concrète</span>
-              </div>
+              <ProofCards
+                tone="blue"
+                items={[
+                  "Mesure de performance concrète",
+                  "Des messages clairs qui convertissent",
+                ]}
+              />
             </div>
           </StaggerCard>
 
@@ -230,10 +284,13 @@ export function WhyUsSection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-ink/[0.08] flex items-center gap-2.5 text-[15px] font-extrabold text-primary-700">
-                <CheckCircle2 strokeWidth={2.2} className="h-5 w-5 shrink-0" />
-                <span>{RESPONSE_TIME_TEXT}</span>
-              </div>
+              <ProofCards
+                tone="green"
+                items={[
+                  "Vos contraintes sectorielles comprises",
+                  RESPONSE_TIME_TEXT,
+                ]}
+              />
             </div>
           </StaggerCard>
 
@@ -257,10 +314,30 @@ export function WhyUsSection() {
                 </p>
               </div>
 
-              <div className="relative z-10 flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+              <div className="relative z-10 flex w-full flex-col gap-3 md:w-[22rem] shrink-0">
+                <ul className="pole-pop-list grid gap-2.5">
+                  {[
+                    "Jeune créateur",
+                    "PME établie",
+                    "Institution",
+                  ].map((publicVise) => (
+                    <li
+                      key={publicVise}
+                      className="flex items-center gap-3 rounded-2xl bg-white/[0.08] px-5 py-3.5 text-base font-extrabold text-white ring-1 ring-white/15 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C]"
+                      >
+                        <Check className="h-4 w-4" strokeWidth={3} />
+                      </span>
+                      <span>{publicVise}</span>
+                    </li>
+                  ))}
+                </ul>
                 <Link
                   href="/a-propos"
-                  className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                  className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Notre vision</span>
                   <ArrowRight strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
