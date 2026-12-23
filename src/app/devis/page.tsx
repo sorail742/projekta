@@ -40,15 +40,15 @@ export default function DevisPage() {
           <Badge variant="primary" className="mb-6">
             Estimation Personnalisée Gratuite
           </Badge>
-          <h1 className="text-[clamp(2.9rem,4.9vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+          <h1 className="text-[clamp(2.7rem,4.2vw,4.3rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
             <span className="hero-line-mask">
-              <span className="hero-line hero-line-1 lg:whitespace-nowrap">Configurez votre</span>
+              <span className="hero-line hero-line-1">Configurez votre</span>
             </span>
             <span className="hero-line-mask">
-              <span className="hero-line hero-line-2 lg:whitespace-nowrap">projet, recevez votre</span>
+              <span className="hero-line hero-line-2">projet, recevez votre</span>
             </span>
             <span className="hero-line-mask">
-              <span className="hero-line hero-line-3 lg:whitespace-nowrap">devis sur mesure.</span>
+              <span className="hero-line hero-line-3">devis sur mesure.</span>
             </span>
           </h1>
           <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-muted sm:text-xl">

@@ -38,7 +38,7 @@ export function Logo({
       <Link
         href="/"
         className={cn(
-          "inline-flex items-center justify-center transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-primary rounded-xl",
+          "group inline-flex items-center justify-center transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary rounded-xl",
           className
         )}
         aria-label="PROJEKTA - Accueil"
@@ -63,14 +63,14 @@ export function Logo({
     const footerHeight = {
       sm: "h-[32px]",
       md: "h-[38px] sm:h-[42px]",
-      lg: "h-[44px] sm:h-[50px]",
+      lg: "h-[50px] sm:h-[58px]",
     }[size];
 
     return (
       <Link
         href="/"
         className={cn(
-          "inline-flex items-center min-h-[44px] min-w-[44px] transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-primary rounded-xl",
+          "group inline-flex items-center min-h-[52px] min-w-[52px] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary rounded-xl",
           className
         )}
         aria-label="PROJEKTA - Accueil"
@@ -94,14 +94,14 @@ export function Logo({
   const navHeight = {
     sm: "h-[32px] sm:h-[36px]",
     md: "h-[36px] sm:h-[40px]",
-    lg: "h-[42px] sm:h-[48px]",
+    lg: "h-[48px] sm:h-[56px]",
   }[size];
 
   return (
     <Link
       href="/"
       className={cn(
-        "group inline-flex items-center transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-primary rounded-xl",
+        "group inline-flex items-center transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary rounded-xl",
         className
       )}
       aria-label="PROJEKTA - Accueil"
