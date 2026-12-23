@@ -78,6 +78,30 @@ export default function AProposPage() {
             <p className="mt-7 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
               PROJEKTA est née de la volonté d&apos;offrir aux entrepreneurs, aux entreprises et aux organisations des solutions numériques accessibles et adaptées à leurs besoins.
             </p>
+            {/* Cycle 75 (animation, références de Sory : Active Theory,
+                Lusion, Rive, logiques adaptées) : le hero À propos
+                laissait un vide sous le paragraphe, sans aucun bouton,
+                face à la grande image (contrôle en ligne du
+                23 décembre 2026 à 1920 px). Deux gros boutons pleins
+                ferment la colonne, soulèvement élastique façon Rive,
+                flèche qui avance, état de repos visible,
+                reduced-motion coupe tout. */}
+            <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+              <Link
+                href="/devis"
+                className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
+              >
+                <span>Démarrer un projet</span>
+                <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </Link>
+              <Link
+                href="/services"
+                className="cta-fill cta-fill-ink group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ink px-9 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
+              >
+                <span>Découvrir nos services</span>
+                <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </Link>
+            </div>
           </div>
           <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:col-span-5 lg:aspect-[4/5]">
             <Image
@@ -164,7 +188,6 @@ export default function AProposPage() {
                       Démocratiser l&apos;accès aux meilleures technologies et créer des outils numériques qui génèrent un impact économique tangible pour nos partenaires.
                     </p>
                     <div className="mt-auto pt-6">
-                      <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
                       <div className="rounded-2xl bg-[#EAF6EE] px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5">
                         <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#2E7D46]">
                           Le résultat visé
@@ -189,7 +212,6 @@ export default function AProposPage() {
                       Devenir une référence incontournable de l&apos;ingénierie logicielle, du design et de la formation numérique en Guinée et dans l&apos;espace francophone.
                     </p>
                     <div className="mt-auto pt-6">
-                      <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
                       <div className="rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/15 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5">
                         <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
                           Notre horizon
@@ -270,7 +292,6 @@ export default function AProposPage() {
                       </p>
                     </div>
                     <div className="mt-auto pt-7">
-                      <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
                       <ul className="pole-pop-list grid gap-2.5">
                         {(VALUE_PROOFS[val.title] ?? []).map((proof) => (
                           <li
@@ -329,8 +350,16 @@ export default function AProposPage() {
       <section className="py-14 lg:py-16 bg-surface-muted/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="p-8 sm:p-14 rounded-3xl bg-ink text-white shadow-card border border-white/10">
-              <div>
+            <div className="p-8 sm:p-12 lg:p-14 rounded-3xl bg-ink text-white shadow-card border border-white/10">
+              {/* Cycle 75 (animation) : le bloc engagement laissait un
+                  grand vide noir a droite du texte (controle en ligne
+                  du 23 decembre 2026). Grille deux colonnes : titre,
+                  texte et boutons a gauche ; les 3 engagements deja
+                  ecrits dans le paragraphe, en cartes translucides
+                  egales a droite, cascade elastique facon Rive
+                  (pole-pop-list), rien invente. */}
+              <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7">
                 <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary">
                   Notre engagement envers chaque client
                 </span>
@@ -341,7 +370,7 @@ export default function AProposPage() {
                   Faire appel à PROJEKTA, c&apos;est choisir un partenaire qui prend le temps de vous écouter, qui respecte scrupuleusement les délais convenus et qui vous livre un travail soigné, sans jargon inutile ni mauvaise surprise.
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center gap-4">
+                <div className="mt-9 flex flex-col sm:flex-row items-center gap-4">
                   <Link
                     href="/devis"
                     className="hero-cta-primary cta-fill cta-fill-green group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-white px-9 py-4 text-base font-extrabold text-ink transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card active:translate-y-0 active:scale-[0.97] sm:w-auto"
@@ -352,11 +381,49 @@ export default function AProposPage() {
 
                   <Link
                     href="/services"
-                    className="cta-fill cta-fill-white inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full border-2 border-white/50 bg-transparent px-9 py-4 text-base font-extrabold text-white transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-white active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                    className="cta-fill cta-fill-white group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-white px-9 py-4 text-base font-extrabold text-ink transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none sm:w-auto"
                   >
                     <span>Explorer nos prestations</span>
+                    <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
                   </Link>
                 </div>
+              </div>
+              <ul className="pole-pop-list grid gap-3.5 lg:col-span-5">
+                {[
+                  {
+                    Icon: HeartHandshake,
+                    title: "Écoute active",
+                    text: "Un partenaire qui prend le temps de vous écouter.",
+                  },
+                  {
+                    Icon: ShieldCheck,
+                    title: "Délais respectés",
+                    text: "Les délais convenus, respectés scrupuleusement.",
+                  },
+                  {
+                    Icon: Check,
+                    title: "Sans mauvaise surprise",
+                    text: "Un travail soigné, sans jargon inutile.",
+                  },
+                ].map(({ Icon, title, text }) => (
+                  <li
+                    key={title}
+                    className="group flex items-start gap-4 rounded-2xl bg-white/[0.07] px-6 py-5 ring-1 ring-white/15 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-white/[0.12] motion-reduce:transition-none"
+                  >
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110">
+                      <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
+                    </span>
+                    <span>
+                      <span className="block text-lg font-extrabold leading-snug text-white">
+                        {title}
+                      </span>
+                      <span className="mt-1 block text-[15px] font-medium leading-relaxed text-white/80">
+                        {text}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
               </div>
             </div>
           </ScrollReveal>
