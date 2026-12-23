@@ -6,9 +6,11 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
+  MessageCircle,
+  ArrowUpRight,
 } from "lucide-react";
 import { SERVICES_DATA } from "@/data/services";
-import { RESPONSE_TIME_TEXT } from "@/data/company";
+import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
 
 const PROJECT_NATURES = [
   "Création d'un nouveau projet (de zéro)",
@@ -49,6 +51,15 @@ interface DevisFormProps {
   initialServiceId?: string;
 }
 
+/* Cycle 54 (animation, page Devis, références de Sory : Active Theory,
+   Lusion, Rive — logiques adaptées, aucun design copié) : la grille des
+   5 domaines laissait une 6e case vide (vu en ligne, directive Sory
+   « aucun espace vide ») et la sélection était statique. Après : la
+   6e case devient une carte « Autre besoin » pleine encre qui ouvre
+   WhatsApp, chaque carte domaine réagit comme un ressort (soulèvement,
+   numéro qui grandit et pivote, balayage lumineux vert→bleu au survol,
+   coche qui pop en élastique à la sélection). Textes des domaines,
+   options et logique d'envoi inchangés, rien inventé. */
 /* Cycle 41 (design, page Devis, références de Sory : Active Theory,
    Lusion, Rive — logiques adaptées, aucun design copié) : le
    configurateur, vu pâle sur le site en ligne (cartes blanches à
@@ -278,31 +289,69 @@ export function DevisForm({ initialServiceId = "" }: DevisFormProps) {
                       setFormData((prev) => ({ ...prev, serviceType: srv.title }))
                     }
                     aria-pressed={isSelected}
-                    className={`relative flex min-h-[132px] flex-col justify-between rounded-3xl border-2 p-6 text-left transition-all duration-300 active:scale-[0.98] ${
+                    className={`group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 text-left transition-all duration-300 hover:-translate-y-1.5 active:scale-[0.97] ${
                       isSelected
                         ? "-translate-y-1 border-ink bg-ink text-white shadow-card-hover"
                         : "border-ink/15 bg-white text-ink hover:-translate-y-1 hover:border-primary hover:shadow-card"
                     }`}
                   >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="bg-gradient-to-br from-primary to-[#2563EB] bg-clip-text text-4xl font-extrabold leading-none text-transparent">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary/15 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full motion-reduce:transition-none"
+                    />
+                    <span className="relative flex items-start justify-between gap-3">
+                      <span
+                        className={`bg-gradient-to-br from-primary to-[#2563EB] bg-clip-text text-4xl font-extrabold leading-none text-transparent transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-125 motion-reduce:transform-none ${
+                          isSelected ? "scale-110" : ""
+                        }`}
+                      >
                         {srv.number}
                       </span>
                       {isSelected && (
                         <span
                           aria-hidden="true"
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white"
+                          className="flex h-9 w-9 shrink-0 animate-[check-pop_0.45s_cubic-bezier(0.34,1.8,0.64,1)_both] items-center justify-center rounded-full bg-primary text-lg font-extrabold text-white shadow-[0_10px_24px_rgba(79,167,100,0.55)] motion-reduce:animate-none"
                         >
                           ✓
                         </span>
                       )}
                     </span>
-                    <span className="mt-4 text-lg font-extrabold leading-snug">
+                    <span className="relative mt-4 text-lg font-extrabold leading-snug">
                       {srv.title}
                     </span>
                   </button>
                 );
               })}
+              {/* 6e case : plus de vide, une vraie porte de sortie */}
+              <a
+                href={COMPANY_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink bg-ink p-6 text-left text-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover active:scale-[0.97]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#5EE089]/25 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full motion-reduce:transition-none"
+                />
+                <span className="relative flex items-start justify-between gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#5EE089] text-[#0E281C] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transform-none">
+                    <MessageCircle aria-hidden="true" strokeWidth={2.5} className="h-7 w-7" />
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    strokeWidth={2.5}
+                    className="h-7 w-7 text-[#5EE089] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transform-none"
+                  />
+                </span>
+                <span className="relative mt-4">
+                  <span className="block text-lg font-extrabold leading-snug">
+                    Autre besoin, ou pas encore sûr ?
+                  </span>
+                  <span className="mt-1 block text-base font-semibold leading-snug text-white/85">
+                    Écrivez-nous sur WhatsApp, on vous oriente.
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
 
