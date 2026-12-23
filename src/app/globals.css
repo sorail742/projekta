@@ -659,6 +659,55 @@
   }
 }
 
+/* Cycle 57 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées) : le pied de page devient une signature
+   vivante mais compacte. Les quatre colonnes montent en cascade
+   quand elles entrent à l'écran, les lettres PROJEKTA se lèvent
+   une à une sous masque, entièrement visibles, en dégradé vert
+   vers bleu de la marque. Amélioration progressive uniquement
+   (animation-timeline) : sans elle, tout est simplement là, état
+   de repos visible. Transform/opacity, le bloc reduced-motion
+   coupe tout. */
+.footer-letter {
+  display: inline-block;
+}
+
+@keyframes footer-col-rise {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes footer-letter-rise {
+  from { opacity: 0; transform: translateY(70%) rotate(4deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@supports (animation-timeline: view()) {
+  .footer-col {
+    animation: footer-col-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+
+  .footer-col-2 { animation-range: entry 5% entry 60%; }
+  .footer-col-3 { animation-range: entry 10% entry 65%; }
+  .footer-col-4 { animation-range: entry 15% entry 70%; }
+
+  .footer-letter {
+    animation: footer-letter-rise 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+
+  .footer-letter:nth-child(2) { animation-range: entry 4% entry 84%; }
+  .footer-letter:nth-child(3) { animation-range: entry 8% entry 88%; }
+  .footer-letter:nth-child(4) { animation-range: entry 12% entry 92%; }
+  .footer-letter:nth-child(5) { animation-range: entry 16% entry 96%; }
+  .footer-letter:nth-child(6) { animation-range: entry 20% entry 100%; }
+  .footer-letter:nth-child(7) { animation-range: entry 24% entry 100%; }
+  .footer-letter:nth-child(8) { animation-range: entry 28% entry 100%; }
+}
+
 /* Cycle 36 (animation, références de Sory : Active Theory, Lusion,
    Rive — logiques adaptées) : navigation vivante. La pilule du lien
    se remplit en douceur au survol/focus, le bouton devis reçoit un
