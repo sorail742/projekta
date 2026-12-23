@@ -17,6 +17,15 @@ import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/Scro
 import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 /**
+ * Cycle 70 (design, références de Sory : Active Theory, Lusion, Rive —
+ * logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 23 décembre 2026, 1920 px) : la grande photo Engagement, portrait
+ * 1280 sur 1920 dans un cadre 21/9 centré, coupait entièrement la tête
+ * de la personne debout. Après : cadre 16/9 plus généreux et point
+ * focal remonté à 20 pour cent, le visage entier, le tableau et le
+ * torse portent la section, zoom doux au survol façon Lusion.
+ * Marges gauche droite inchangées, rien inventé.
+ *
  * Cycle 66 (design, références de Sory : Active Theory, Lusion, Rive —
  * logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 23 décembre 2026, 1920 px) : carte 02 creuse d'environ 110 à 130 px
@@ -94,13 +103,13 @@ export function WhyUsSection() {
             la promesse de la section. Illustration libre CC0 (Damian
             Patkowski, Wikimedia Commons), hébergée dans le dépôt. */}
         <ScrollReveal className="mb-10 sm:mb-12">
-          <figure className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-card ring-1 ring-ink/10 sm:aspect-[21/9]">
+          <figure className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-card ring-1 ring-ink/10 sm:aspect-[16/9]">
             <Image
               src="/images/bureau-equipe-collaboration.svg"
               alt="Équipe africaine en réunion dans un bureau moderne lumineux"
               fill
               sizes="(max-width: 1280px) 100vw, 1216px"
-              className="object-cover"
+              className="object-cover object-[center_20%] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
             />
             <span
               aria-hidden="true"

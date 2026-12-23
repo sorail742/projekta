@@ -51,12 +51,22 @@ export function DomainMarquee() {
   return (
     <section
       aria-label="Nos domaines d'expertise"
-      className="domain-marquee overflow-hidden border-y border-white/10 bg-primary-900 py-5"
+      className="domain-marquee relative overflow-hidden border-y border-white/10 bg-primary-900 py-5"
     >
       <div className="domain-marquee-track flex w-max">
         <MarqueeCopy />
         <MarqueeCopy decorative />
       </div>
+      {/* Cycle 70 : les libellés se fondent dans le vert du bandeau aux
+          deux bords, au lieu du voile laiteux du masque qui délavait le fond entier vu en ligne le 23 décembre 2026. */}
+      <span
+        aria-hidden="true"
+        className="domain-marquee-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-primary-900 to-transparent sm:w-24"
+      />
+      <span
+        aria-hidden="true"
+        className="domain-marquee-fade pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-primary-900 to-transparent sm:w-24"
+      />
     </section>
   );
 }

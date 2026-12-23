@@ -337,15 +337,9 @@
   to { transform: translateX(-50%); }
 }
 
-.domain-marquee {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 6%,
-    black 94%,
-    transparent
-  );
-}
+/* Cycle 70 : plus de masque sur tout le bandeau, il délavait le fond
+   vert aux bords. Les fondus latéraux sont des dégradés verts posés
+   dans DomainMarquee, le fond reste plein bord à bord. */
 
 .domain-marquee-track {
   animation: domain-marquee-scroll 32s linear infinite;
@@ -1073,8 +1067,8 @@ button.min-h-14:active {
 
   /* Bandeau des domaines : liste statique repliee, sans la copie
      decorative, pour que les 5 domaines restent lisibles. */
-  .domain-marquee {
-    mask-image: none;
+  .domain-marquee-fade {
+    display: none;
   }
 
   .domain-marquee-track {

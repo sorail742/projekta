@@ -73,26 +73,34 @@ function ItemList({ items }: { items: string[] }) {
    Images déjà hébergées dans public/ (photos libres CC0 des cycles
    25 et images du dépôt), jamais présentées comme des réalisations.
    État de repos visible, reduced-motion coupe les mouvements. */
-const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
+/* Cycle 70 : point focal par image, les visages restent entiers dans
+   le cadre 16/10 (la photo portrait des réseaux sociaux montrait le
+   torse, celle des formations rognait le sommet des têtes). */
+const POLE_VISUALS: Record<string, { src: string; alt: string; position: string }> = {
   "dev-web-mobile": {
     src: "/images/code-ecran-sombre.svg",
     alt: "Mains d'un développeur africain écrivant du code sur un ordinateur portable",
+    position: "object-center",
   },
   "graphisme-identite": {
     src: "/images/espace-travail-design.svg",
     alt: "Espace de travail soigné avec un grand écran, une tablette graphique, une lampe et une plante sur un bureau en bois",
+    position: "object-center",
   },
   "portfolio-presence": {
     src: "/images/design-site-ecran.svg",
     alt: "Maquettes de pages web affichées sur un grand écran de bureau",
+    position: "object-[center_35%]",
   },
   "reseaux-sociaux-comm": {
     src: "/images/reseaux-sociaux-mobile.svg",
     alt: "Jeune professionnel africain souriant avec son téléphone, illustration des réseaux sociaux",
+    position: "object-[center_40%]",
   },
   "formations-informatique": {
     src: "/images/formation-apprentissage.svg",
     alt: "Jeunes apprenants concentrés devant un ordinateur, en train d'apprendre l'informatique ensemble",
+    position: "object-[center_15%]",
   },
 };
 
@@ -120,7 +128,7 @@ export function ServicePoleCard({
             alt={visual.alt}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]"
+            className={`object-cover ${visual.position} transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]`}
           />
           <span
             aria-hidden="true"
