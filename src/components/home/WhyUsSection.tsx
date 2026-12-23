@@ -49,8 +49,8 @@ export function WhyUsSection() {
         <ScrollReveal className="mb-10 sm:mb-12">
           <figure className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-card ring-1 ring-ink/10 sm:aspect-[21/9]">
             <Image
-              src="/images/espace-travail-design.svg"
-              alt="Espace de travail soigné avec un grand écran, une tablette graphique, une lampe et une plante sur un bureau en bois"
+              src="/images/bureau-equipe-collaboration.svg"
+              alt="Équipe diverse en réunion autour d'une table dans un bureau moderne lumineux"
               fill
               sizes="(max-width: 1280px) 100vw, 1216px"
               className="object-cover"

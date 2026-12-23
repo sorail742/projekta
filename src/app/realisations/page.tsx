@@ -66,8 +66,8 @@ export default function RealisationsPage() {
               <div className="grid gap-4">
                 <div className="group relative aspect-[16/10] overflow-hidden rounded-panel bg-ink shadow-card lg:aspect-[16/9]">
                   <Image
-                    src="/images/developpement-code.svg"
-                    alt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
+                    src="/images/ia-main-robot-reseau.svg"
+                    alt="Main robotique touchant un réseau lumineux bleu, illustration de l'intelligence artificielle"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 58vw"
@@ -82,8 +82,8 @@ export default function RealisationsPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="group relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
                     <Image
-                      src="/images/formation-apprentissage.svg"
-                      alt="Jeunes apprenants concentrés devant un ordinateur, en train d'apprendre l'informatique ensemble"
+                      src="/images/eleves-ordinateurs-classe.svg"
+                      alt="Élèves travaillant sur des ordinateurs dans une salle informatique lumineuse"
                       fill
                       sizes="(max-width: 1024px) 50vw, 29vw"
                       className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -96,8 +96,8 @@ export default function RealisationsPage() {
                   </div>
                   <div className="group relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
                     <Image
-                      src="/images/devis-cadrage.svg"
-                      alt="Personne prenant des notes dans un carnet à côté d'un ordinateur portable, pendant le cadrage d'un projet"
+                      src="/images/cadrage-carnet-laptop.svg"
+                      alt="Personne écrivant dans un carnet ouvert à côté de son ordinateur, pendant le cadrage d'un projet"
                       fill
                       sizes="(max-width: 1024px) 50vw, 29vw"
                       className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"

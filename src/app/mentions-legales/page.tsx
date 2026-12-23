@@ -33,9 +33,9 @@ export default function MentionsLegalesPage() {
     <LegalPageShell
       badge="Cadre Réglementaire"
       titleLines={["Mentions", "Légales"]}
-      imageSrc="/images/espace-travail-design.svg"
-      imageAlt="Espace de travail de design avec un ordinateur portable et des croquis, vu de dessus"
-      imageCaption="Illustration — espace de travail numérique"
+      imageSrc="/images/securite-code-vert.svg"
+      imageAlt="Personne travaillant sur un ordinateur affichant du code vert, ambiance cybersécurité"
+      imageCaption="Illustration — sécurité numérique"
       otherPageHref="/politique-de-confidentialite"
       otherPageLabel="Politique de confidentialité"
     >

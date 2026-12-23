@@ -94,8 +94,8 @@ export default function FormationsPage() {
           <figure>
             <div className="photo-reveal relative aspect-[4/3] overflow-hidden rounded-panel border border-ink/[0.08] shadow-card">
               <Image
-                src="/images/formation-apprentissage.svg"
-                alt="Jeunes apprenants concentrés devant un ordinateur, en train d'apprendre l'informatique ensemble"
+                src="/images/formation-salle-informatique.svg"
+                alt="Jeune femme concentrée devant un ordinateur dans une salle de formation informatique"
                 fill
                 priority
                 sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
@@ -106,7 +106,7 @@ export default function FormationsPage() {
               <span className="font-extrabold text-ink">
                 Apprendre en pratiquant, ensemble.
               </span>{" "}
-              Illustration libre de droits (CC0) de l&apos;apprentissage de
+              Illustration libre de droits de l&apos;apprentissage de
               l&apos;informatique en Afrique de l&apos;Ouest — pas une photo
               d&apos;une session PROJEKTA.
             </figcaption>

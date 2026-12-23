@@ -85,8 +85,8 @@ export function FeaturedProjects() {
 
               <figure className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] lg:col-span-6 lg:min-h-[560px]">
                 <Image
-                  src="/atelier-numerique-image.jpg"
-                  alt="Une main touche un écran lumineux d'où s'échappent les icônes des services numériques"
+                  src="/images/ia-reseau-neurones.svg"
+                  alt="Réseau de neurones artificiels en lignes fines sur fond clair, illustration de l'intelligence artificielle"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
@@ -97,7 +97,7 @@ export function FeaturedProjects() {
                 />
                 <figcaption className="absolute bottom-5 left-5 right-5 flex w-fit max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-[15px] font-semibold leading-snug text-white sm:left-6 sm:right-auto">
                   <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-primary" />
-                  Atelier numérique — illustration de nos domaines d&apos;intervention
+                  Intelligence artificielle — illustration de nos domaines d&apos;intervention
                 </figcaption>
               </figure>
             </div>

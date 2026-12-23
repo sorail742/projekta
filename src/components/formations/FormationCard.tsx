@@ -26,20 +26,20 @@ interface FormationCardProps {
    une session PROJEKTA. */
 const FORMATION_IMAGES: Record<string, { src: string; alt: string }> = {
   "initiation-programmation": {
-    src: "/formation.jpeg",
-    alt: "Illustration d'un apprentissage de l'informatique pas à pas",
+    src: "/images/apprendre-code-laptop.svg",
+    alt: "Illustration : apprendre à coder sur un ordinateur portable, pas à pas",
   },
   "dev-web-fondations": {
-    src: "/dev_web_et_mobile.webp",
-    alt: "Illustration du développement web et mobile sur plusieurs écrans",
+    src: "/images/dev-mobile-android.svg",
+    alt: "Illustration : développement mobile, code sur ordinateur et téléphone à côté",
   },
   "web-moderne-react-next": {
-    src: "/images/developpement-code.svg",
-    alt: "Illustration du code d'une application web moderne à l'écran",
+    src: "/images/code-ruby-ecran.svg",
+    alt: "Illustration : code d'une application web moderne en gros plan à l'écran",
   },
   "outils-numeriques-bureautique": {
-    src: "/atelier-numerique-image.jpg",
-    alt: "Illustration d'un atelier numérique et d'outils de productivité",
+    src: "/images/bureau-productivite.svg",
+    alt: "Illustration : bureau organisé avec ordinateur, dossier et outils de productivité",
   },
 };
 
