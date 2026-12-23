@@ -31,27 +31,29 @@ export default function RealisationsPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <ScrollReveal className="lg:col-span-5">
             <div>
-              <span aria-hidden="true" className="block h-1 w-16 rounded-full bg-gradient-to-r from-primary to-[#2563EB]" />
-              <p className="mt-6 text-base font-bold text-primary">
+              <span aria-hidden="true" className="block h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary" />
+              <p className="mt-6 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
                 Portfolio &amp; Réalisations
               </p>
-              <h1 className="mt-4 text-[clamp(2.9rem,5.5vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-ink [word-spacing:0.05em]">
-                Nos projets et réalisations numériques.
+              <h1 className="mt-4 text-[clamp(2.9rem,5.5vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+                <span className="hero-line-mask"><span className="hero-line hero-line-1">Nos projets et</span></span>
+                <span className="hero-line-mask"><span className="hero-line hero-line-2">réalisations</span></span>
+                <span className="hero-line-mask"><span className="hero-line hero-line-3">numériques.</span></span>
               </h1>
-              <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-ink/75 sm:text-xl">
+              <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
                 Découvrez les réalisations de PROJEKTA publiées et présentées avec autorisation.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/devis"
-                  className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97]"
+                  className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Démarrer un projet</span>
                   <ArrowRight aria-hidden="true" strokeWidth={2} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-14 items-center justify-center rounded-full border-2 border-ink/25 bg-white px-8 py-4 text-base font-bold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white active:translate-y-0 active:scale-[0.97]"
+                  className="cta-fill cta-fill-ink inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-9 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97]"
                 >
                   Nous contacter directement
                 </Link>
@@ -62,53 +64,53 @@ export default function RealisationsPage() {
           <ScrollReveal delay={0.1} className="lg:col-span-7">
             <figure>
               <div className="grid gap-4">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-panel bg-ink shadow-card lg:aspect-[16/9]">
+                <div className="group relative aspect-[16/10] overflow-hidden rounded-panel bg-ink shadow-card lg:aspect-[16/9]">
                   <Image
                     src="/images/developpement-code.svg"
                     alt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
+                    className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
-                  <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/60 px-4 py-2 text-[15px] font-bold text-white backdrop-blur-sm sm:left-5 sm:text-base">
+                  <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
                     <span aria-hidden="true" className="h-px w-8 bg-primary" />
                     Développement web et mobile
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
+                  <div className="group relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
                     <Image
                       src="/images/formation-apprentissage.svg"
                       alt="Jeunes apprenants concentrés devant un ordinateur, en train d'apprendre l'informatique ensemble"
                       fill
                       sizes="(max-width: 1024px) 50vw, 29vw"
-                      className="object-cover"
+                      className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
-                    <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/60 px-4 py-2 text-[15px] font-bold text-white backdrop-blur-sm sm:left-5 sm:text-base">
+                    <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
                       <span aria-hidden="true" className="hidden h-px w-8 bg-primary sm:block" />
                       Formation &amp; mentoring
                     </p>
                   </div>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
+                  <div className="group relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
                     <Image
                       src="/images/devis-cadrage.svg"
                       alt="Personne prenant des notes dans un carnet à côté d'un ordinateur portable, pendant le cadrage d'un projet"
                       fill
                       sizes="(max-width: 1024px) 50vw, 29vw"
-                      className="object-cover"
+                      className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
-                    <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/60 px-4 py-2 text-[15px] font-bold text-white backdrop-blur-sm sm:left-5 sm:text-base">
+                    <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
                       <span aria-hidden="true" className="hidden h-px w-8 bg-primary sm:block" />
                       Cadrage et suivi de projet
                     </p>
                   </div>
                 </div>
               </div>
-              <figcaption className="mt-5 text-base font-medium leading-relaxed text-ink/75">
+              <figcaption className="mt-5 text-[17px] font-semibold leading-relaxed text-ink/80">
                 Illustrations de nos domaines d&apos;intervention. Seules les
                 réalisations réelles validées pour publication seront
                 présentées ici.
@@ -127,10 +129,11 @@ export default function RealisationsPage() {
                   <button
                     key={cat.id}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`min-h-12 px-6 py-3 rounded-full border-2 text-base font-bold transition-all duration-200 active:scale-[0.97] ${
+                    aria-pressed={isActive}
+                    className={`min-h-14 px-7 py-3.5 rounded-full border-2 text-base font-extrabold transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] ${
                       isActive
-                        ? "bg-ink text-white border-ink shadow-soft"
-                        : "bg-surface-muted text-ink-muted border-ink/10 hover:border-primary/50 hover:text-ink"
+                        ? "bg-ink text-white border-ink shadow-card"
+                        : "bg-white text-ink border-ink/20 hover:border-ink"
                     }`}
                   >
                     {cat.label}
@@ -149,11 +152,11 @@ export default function RealisationsPage() {
           <ScrollReveal delay={0.1}>
             <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-12 lg:items-center lg:p-16">
               <div className="lg:col-span-7">
-                <p className="flex items-center gap-3 text-base font-bold text-primary-300">
+                <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-primary-300">
                   <span aria-hidden="true" className="h-px w-8 bg-primary" />
                   Transparence &amp; Rigueur
                 </p>
-                <h2 className="mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.02em] [word-spacing:0.05em]">
+                <h2 className="mt-5 text-[clamp(2.4rem,4.5vw,3.9rem)] font-extrabold leading-[1.0] tracking-[-0.025em]">
                   Nos premières réalisations arrivent bientôt
                 </h2>
                 <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85 sm:text-xl">
@@ -163,14 +166,14 @@ export default function RealisationsPage() {
               <div className="flex flex-col items-stretch gap-3 lg:col-span-5 lg:items-end">
                 <Link
                   href="/devis"
-                  className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-8 py-4 text-base font-bold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
+                  className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Démarrer un projet</span>
                   <ArrowRight aria-hidden="true" strokeWidth={2} className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 border-white/40 px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-[0.97]"
+                  className="cta-fill cta-fill-white inline-flex min-h-14 w-full items-center justify-center rounded-full bg-white px-9 py-4 text-base font-extrabold text-ink shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97]"
                 >
                   Nous contacter directement
                 </Link>
@@ -195,10 +198,10 @@ export default function RealisationsPage() {
                     duration: shouldReduceMotion ? 0 : 0.35,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group rounded-3xl bg-white overflow-hidden border border-ink/[0.06] shadow-card hover:shadow-card-hover hover:-translate-y-[4px] transition-all duration-300 flex flex-col justify-between"
+                  className="group rounded-3xl bg-white overflow-hidden border-2 border-ink/10 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-60 w-full overflow-hidden bg-surface-muted">
+                    <div className="relative h-64 w-full overflow-hidden bg-surface-muted">
                       <Image
                               src={project.image}
                               alt={project.title}
@@ -208,12 +211,12 @@ export default function RealisationsPage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
                       <div className="absolute top-3.5 left-3.5">
-                        <span className="tagline-label text-[10px] px-3 py-1 rounded-full bg-white/95 text-ink shadow-soft border border-ink/10">
+                        <span className="inline-flex px-4 py-1.5 rounded-full bg-ink text-sm font-extrabold text-white shadow-card">
                           {project.categoryLabel}
                         </span>
                       </div>
                       <div className="absolute bottom-3.5 left-3.5 text-white">
-                        <span className="text-xs font-medium text-white/95 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
+                        <span className="text-sm font-bold text-white flex items-center gap-2 bg-black/70 backdrop-blur-sm px-4 py-1.5 rounded-full">
                           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                           {project.status}
                         </span>
@@ -221,10 +224,10 @@ export default function RealisationsPage() {
                     </div>
 
                     <div className="p-7">
-                      <h2 className="text-xl font-extrabold text-ink leading-snug">
+                      <h2 className="text-2xl font-extrabold text-ink leading-snug tracking-[-0.01em]">
                         {project.title}
                       </h2>
-                      <p className="mt-3 text-base text-ink/75 leading-relaxed font-medium">
+                      <p className="mt-3 text-[17px] text-ink/80 leading-relaxed font-medium">
                         {project.description}
                       </p>
                     </div>
@@ -236,10 +239,10 @@ export default function RealisationsPage() {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-12 items-center gap-2 text-base font-bold text-primary hover:text-primary-hover transition-colors"
+                        className="group/link inline-flex min-h-14 items-center gap-2.5 rounded-full bg-ink px-7 py-3.5 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97]"
                       >
                         <span>Consulter le projet</span>
-                        <ExternalLink strokeWidth={1.5} className="h-3.5 w-3.5" />
+                        <ExternalLink strokeWidth={2.5} className="h-5 w-5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                       </a>
                     </div>
                   )}
