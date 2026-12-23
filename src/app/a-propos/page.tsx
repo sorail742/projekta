@@ -50,7 +50,7 @@ export default function AProposPage() {
           <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:col-span-5 lg:aspect-[4/5]">
             <Image
               src="/images/reunion-bureau-moderne.svg"
-              alt="Réunion de travail autour d'une table dans un bureau moderne vitré"
+              alt="Équipe africaine en discussion dans un bureau moderne lumineux, illustration du domaine"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 42vw"
@@ -78,7 +78,7 @@ export default function AProposPage() {
                 <div className="photo-reveal relative aspect-[4/3] overflow-hidden rounded-panel border border-ink/[0.08] shadow-card sm:aspect-[16/10]">
                   <Image
                     src="/images/equipe-reunion-table.svg"
-                    alt="Collègues en discussion autour d'une table en bois avec leurs ordinateurs"
+                    alt="Trois professionnels africains regardant ensemble une tablette, illustration du domaine"
                     fill
                     sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
                     className="object-cover"

@@ -79,7 +79,14 @@ const config: Config = {
       },
       spacing: {
         section: "clamp(3.5rem, 6vw, 5.5rem)",
-        gutter: "clamp(1rem, 4vw, 2rem)",
+        gutter: "clamp(1rem, 3vw, 1.5rem)",
+      },
+      // Demande de Sory (23 décembre 2026) : diminuer l'espacement de
+      // gauche à droite sur toute la plateforme. Le conteneur principal
+      // passe de 80rem à 94rem : le contenu prend plus de largeur sur
+      // grand écran, sans coller aux bords.
+      maxWidth: {
+        "7xl": "94rem",
       },
       borderRadius: {
         card: "1.5rem",

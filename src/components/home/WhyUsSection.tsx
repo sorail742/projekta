@@ -50,7 +50,7 @@ export function WhyUsSection() {
           <figure className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-card ring-1 ring-ink/10 sm:aspect-[21/9]">
             <Image
               src="/images/bureau-equipe-collaboration.svg"
-              alt="Équipe diverse en réunion autour d'une table dans un bureau moderne lumineux"
+              alt="Équipe africaine en réunion dans un bureau moderne lumineux"
               fill
               sizes="(max-width: 1280px) 100vw, 1216px"
               className="object-cover"

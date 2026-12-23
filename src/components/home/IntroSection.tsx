@@ -98,7 +98,7 @@ export function IntroSection() {
               <div className="photo-reveal group relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card ring-1 ring-ink/10 sm:aspect-[16/11]">
                 <Image
                   src="/images/developpement-code.svg"
-                  alt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
+                  alt="Développeur africain écrivant du code devant ses écrans dans un bureau lumineux"
                   fill
                   sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

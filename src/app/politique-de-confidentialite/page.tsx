@@ -30,7 +30,7 @@ export default function PolitiqueConfidentialitePage() {
       badge="Protection des Données"
       titleLines={["Politique de", "Confidentialité"]}
       imageSrc="/images/securite-interface.svg"
-      imageAlt="Écran de surveillance et de protection des données aux interfaces lumineuses"
+      imageAlt="Jeune professionnelle africaine ouvrant son ordinateur portable près d'une fenêtre lumineuse"
       imageCaption="Illustration — protection des données"
       otherPageHref="/mentions-legales"
       otherPageLabel="Mentions légales"

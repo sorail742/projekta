@@ -75,7 +75,7 @@ export default function ContactPage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-ink/10 sm:aspect-[16/10] lg:aspect-[4/3]">
               <Image
                 src="/images/support-client-casque.svg"
-                alt="Conseillères avec casque audio répondant aux clients devant leurs ordinateurs"
+                alt="Conseillers africains avec casque audio répondant aux clients devant leurs ordinateurs"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
