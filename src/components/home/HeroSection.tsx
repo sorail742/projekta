@@ -129,8 +129,8 @@ export function HeroSection() {
           <figure className="relative">
             <div className="hero-mosaic-main relative aspect-[4/3] overflow-hidden rounded-panel shadow-card ring-1 ring-white/15 sm:aspect-[16/11]">
               <Image
-                src="/dev_web_et_mobile.webp"
-                alt="Développeur travaillant sur un ordinateur portable et un grand écran, avec une tablette et un téléphone posés sur le bureau"
+                src="/images/ia-robot-hero.svg"
+                alt="Robot humanoïde blanc devant un réseau lumineux bleu, illustration de l'intelligence artificielle"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -143,7 +143,7 @@ export function HeroSection() {
               <figcaption className="absolute inset-x-0 bottom-0 p-5 pb-20 sm:p-7 sm:pb-24">
                 <span className="inline-flex max-w-full items-center gap-3 rounded-full bg-[#07151C]/90 px-5 py-3 text-base font-extrabold text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:text-lg">
                   <span aria-hidden="true" className="h-[3px] w-8 shrink-0 rounded-full bg-[#5EE089]" />
-                  Développement web et mobile
+                  Intelligence artificielle et numérique
                 </span>
               </figcaption>
             </div>
@@ -162,8 +162,8 @@ export function HeroSection() {
           <figure className="hero-mosaic-card ml-4 w-[62%] shrink-0 sm:ml-8 sm:w-[46%]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-card shadow-card ring-1 ring-white/20">
               <Image
-                src="/formation.jpeg"
-                alt="Touche bleue « Formation » sur un clavier d'ordinateur, enfoncée par un doigt"
+                src="/images/formation-jeunes-laptop.svg"
+                alt="Deux jeunes élèves concentrés devant un ordinateur portable en classe"
                 fill
                 sizes="(max-width: 1024px) 58vw, 24vw"
                 className="object-cover"

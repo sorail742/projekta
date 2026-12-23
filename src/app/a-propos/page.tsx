@@ -49,8 +49,8 @@ export default function AProposPage() {
           </div>
           <figure className="group relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:col-span-5 lg:aspect-[4/5]">
             <Image
-              src="/dev_web_et_mobile.webp"
-              alt="Développement web et mobile : écrans de travail sur un bureau"
+              src="/images/reunion-bureau-moderne.svg"
+              alt="Réunion de travail autour d'une table dans un bureau moderne vitré"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 42vw"
@@ -77,8 +77,8 @@ export default function AProposPage() {
               <figure>
                 <div className="photo-reveal relative aspect-[4/3] overflow-hidden rounded-panel border border-ink/[0.08] shadow-card sm:aspect-[16/10]">
                   <Image
-                    src="/images/developpement-code.svg"
-                    alt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
+                    src="/images/equipe-reunion-table.svg"
+                    alt="Collègues en discussion autour d'une table en bois avec leurs ordinateurs"
                     fill
                     sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
                     className="object-cover"
@@ -96,7 +96,7 @@ export default function AProposPage() {
                   <span className="font-semibold text-ink">
                     Le métier, en vrai : concevoir et coder.
                   </span>{" "}
-                  Illustration libre de droits (CC0) — pas une photo de
+                  Illustration libre de droits — pas une photo de
                   l&apos;équipe PROJEKTA.
                 </figcaption>
               </figure>

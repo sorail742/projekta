@@ -81,8 +81,8 @@ const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
     alt: "Main touchant un réseau de points lumineux reliés, symbole d'une présence en ligne",
   },
   "reseaux-sociaux-comm": {
-    src: "/atelier-numerique-image.jpg",
-    alt: "Icônes de messagerie, de vidéo et de réseaux sortant d'un écran tactile lumineux",
+    src: "/images/creation-video-camera.svg",
+    alt: "Caméra professionnelle en tournage pour créer des contenus vidéo",
   },
   "formations-informatique": {
     src: "/formation.jpeg",

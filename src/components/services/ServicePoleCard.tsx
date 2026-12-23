@@ -64,20 +64,20 @@ function ItemList({ items }: { items: string[] }) {
    État de repos visible, reduced-motion coupe les mouvements. */
 const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
   "dev-web-mobile": {
-    src: "/images/developpement-code.svg",
-    alt: "Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule",
+    src: "/images/code-ecran-sombre.svg",
+    alt: "Ordinateur portable affichant du code coloré dans une pièce aux lumières bleues",
   },
   "graphisme-identite": {
     src: "/images/espace-travail-design.svg",
     alt: "Espace de travail soigné avec un grand écran, une tablette graphique, une lampe et une plante sur un bureau en bois",
   },
   "portfolio-presence": {
-    src: "/images.jpg",
-    alt: "Main touchant un réseau de points lumineux reliés, symbole d'une présence en ligne",
+    src: "/images/design-site-ecran.svg",
+    alt: "Maquettes de pages web affichées sur un grand écran de bureau",
   },
   "reseaux-sociaux-comm": {
-    src: "/atelier-numerique-image.jpg",
-    alt: "Une main touche un écran lumineux d'où s'échappent les icônes des services numériques",
+    src: "/images/reseaux-sociaux-mobile.svg",
+    alt: "Main tenant un téléphone affichant les icônes des réseaux sociaux",
   },
   "formations-informatique": {
     src: "/images/formation-apprentissage.svg",

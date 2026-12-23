@@ -29,9 +29,9 @@ export default function PolitiqueConfidentialitePage() {
     <LegalPageShell
       badge="Protection des Données"
       titleLines={["Politique de", "Confidentialité"]}
-      imageSrc="/images/developpement-code.svg"
-      imageAlt="Développeur écrivant du code sur un ordinateur portable, vu par-dessus l'épaule"
-      imageCaption="Illustration — développement web et mobile"
+      imageSrc="/images/securite-interface.svg"
+      imageAlt="Écran de surveillance et de protection des données aux interfaces lumineuses"
+      imageCaption="Illustration — protection des données"
       otherPageHref="/mentions-legales"
       otherPageLabel="Mentions légales"
     >
