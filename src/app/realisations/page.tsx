@@ -12,6 +12,7 @@ import {
 } from "@/data/projects";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { SERVICES_DATA } from "@/data/services";
+import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 export default function RealisationsPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -204,10 +205,65 @@ export default function RealisationsPage() {
                 <h3 className="mt-6 text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.02em]">
                   Votre projet sera peut-être le premier publié ici
                 </h3>
-                <p className="mb-8 mt-4 text-[17px] font-medium leading-relaxed text-white/85">
+                <p className="mt-4 text-[17px] font-medium leading-relaxed text-white/85">
                   Site, application, identité visuelle, présence numérique
                   ou formation : parlons de votre besoin, sans engagement.
                 </p>
+                {/* Cycle 63 (animation, références de Sory : Active
+                    Theory, Lusion, Rive, logiques adaptées, aucun design
+                    copié) : la carte devis était courte face aux cartes
+                    domaines, grand noir vide au centre vu en ligne le
+                    23 décembre 2026. Les trois étapes réelles de la
+                    demande de devis la remplissent maintenant en lignes
+                    translucides qui pop en cascade élastique façon Rive
+                    (pole-pop-list, cycle 61), numéro plein vert,
+                    soulèvement au survol, état de repos visible,
+                    reduced-motion coupe tout. Rien d'inventé : délai et
+                    devis sans engagement viennent des données du dépôt. */}
+                <ul className="pole-pop-list mb-8 mt-7 space-y-3">
+                  <li className="group/row flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5">
+                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110">
+                      01
+                    </span>
+                    <span>
+                      <span className="block text-base font-extrabold leading-snug text-white">
+                        Vous décrivez votre besoin
+                      </span>
+                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
+                        En quelques minutes, sur la page devis.
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="ml-auto mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
+                  </li>
+                  <li className="group/row flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5">
+                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110">
+                      02
+                    </span>
+                    <span>
+                      <span className="block text-base font-extrabold leading-snug text-white">
+                        Nous étudions votre projet
+                      </span>
+                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
+                        {RESPONSE_TIME_TEXT} Étude confidentielle.
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="ml-auto mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
+                  </li>
+                  <li className="group/row flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5">
+                    <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:scale-110">
+                      03
+                    </span>
+                    <span>
+                      <span className="block text-base font-extrabold leading-snug text-white">
+                        Vous recevez votre devis
+                      </span>
+                      <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">
+                        Devis personnalisé, gratuit et sans engagement.
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="ml-auto mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7AB4E8]" />
+                  </li>
+                </ul>
                 <Link
                   href="/devis"
                   className="hero-cta-primary group/btn mt-auto inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-8 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
