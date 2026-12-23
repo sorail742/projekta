@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
+  Check,
   ChevronDown,
   Code2,
   GraduationCap,
@@ -49,7 +50,17 @@ function ItemList({ items }: { items: string[] }) {
 }
 
 
-/* Cycle 50 (design, références de Sory : Active Theory, Lusion, Rive —
+/* Cycle 64 (design, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : les cartes des
+   pôles 02 à 05 de l'accueil se remplissent. Avant (vu en ligne le
+   23 décembre 2026) : environ 150 px de blanc vide dans la carte
+   Pôle 02, alignée sur la grande carte Pôle 01, entre la dernière
+   prestation et le bouton. Après : les 2 premiers atouts clés réels
+   du dépôt en cartes teintées à coche verte, qui pop en cascade
+   élastique façon Rive (pole-benefits du cycle 61), écritures
+   pleines, bouton toujours ancré en bas. État de repos visible,
+   reduced-motion coupe tout, rien d'inventé.
+   Cycle 50 (design, références de Sory : Active Theory, Lusion, Rive —
    logiques adaptées, aucun design copié) : les pôles 02 à 05 de
    l'accueil deviennent des cartes éditoriales illustrées. Avant :
    aucune image, titre de 22 px écrasé par le numéro de 60 px, bouton
@@ -144,6 +155,30 @@ export function ServicePoleCard({
           <ItemList items={visiblePrestations} />
         </div>
       </div>
+
+      {!detailed && (
+        <div className="mt-5 border-t border-ink/10 pt-4">
+          <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-primary-700"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" />
+            Atouts clés
+          </h3>
+          <ul className="pole-benefits mt-3 grid gap-2.5">
+            {service.benefits.slice(0, 2).map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 rounded-2xl bg-primary-50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white"
+                >
+                  <Check className="h-4 w-4" strokeWidth={3} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {detailed && (
         <details className="smooth-details group mt-4 border-t border-ink/[0.06] pt-4">
