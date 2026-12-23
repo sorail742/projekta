@@ -266,9 +266,26 @@ export function ProcessSection() {
               className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1.5"
             />
           </Link>
-          <p className="inline-flex min-h-16 w-full items-center justify-center rounded-full border-2 border-ink bg-white px-8 text-base font-extrabold text-ink shadow-card sm:w-auto">
-            Réponse sous 24h à 48h ouvrées
-          </p>
+          {/* Cycle 83 (animation, directive anti repetition de Sory) :
+              la pastille delai, deja dite dans le hero, devient la
+              jauge propre a cette section : 5 segments qui pop en
+              cascade elastique facon Rive, un par etape, etat de
+              repos visible, reduced-motion coupe tout. */}
+          <div className="inline-flex min-h-16 w-full flex-col items-center justify-center gap-2 rounded-[2rem] border-2 border-ink bg-white px-8 py-3 shadow-card sm:w-auto">
+            <ul aria-hidden="true" className="pole-pop-list flex gap-1.5">
+              {["bg-[#2E7D46]", "bg-[#3D74AC]", "bg-[#2E7D46]", "bg-[#3D74AC]", "bg-[#2E7D46]"].map(
+                (segment, index) => (
+                  <li
+                    key={index}
+                    className={`h-2.5 w-10 rounded-full ${segment}`}
+                  />
+                )
+              )}
+            </ul>
+            <p className="text-base font-extrabold text-ink">
+              5 étapes, un résultat concret à chaque étape
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -14,7 +14,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
-import { RESPONSE_TIME_TEXT } from "@/data/company";
 
 /**
  * Cycle 70 (design, références de Sory : Active Theory, Lusion, Rive —
@@ -288,8 +287,7 @@ export function WhyUsSection() {
                     Écoute active & Réactivité
                   </h3>
                   <p className="mt-3 text-base text-ink-muted leading-relaxed font-medium">
-                    Nous prenons le temps de comprendre vos contraintes sectorielles.{" "}
-                    {RESPONSE_TIME_TEXT}
+                    Nous prenons le temps de comprendre vos contraintes sectorielles avant de proposer quoi que ce soit.
                   </p>
                 </div>
               </div>
@@ -298,7 +296,7 @@ export function WhyUsSection() {
                 tone="green"
                 items={[
                   "Vos contraintes sectorielles comprises",
-                  RESPONSE_TIME_TEXT,
+                  "Une écoute réelle avant chaque proposition",
                 ]}
               />
             </div>

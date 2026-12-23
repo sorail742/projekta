@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { COMPANY_INFO } from "@/data/company";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { MaskedTitle } from "@/components/common/SectionHeader";
 
@@ -151,26 +151,43 @@ export function CtaSection() {
               </a>
             </div>
 
-            <p className="mt-8 flex items-center gap-3 text-base font-bold text-white sm:text-lg">
-              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary" />
-              {RESPONSE_TIME_TEXT}{" "}Étude confidentielle sans engagement.
-            </p>
+            {/* Cycle 83 (animation, directive anti repetition de
+                Sory) : la ligne delai, deja dite dans le hero,
+                devient les trois canaux reels de cette section, en
+                pastilles qui pop en cascade elastique facon Rive,
+                etat de repos visible, reduced-motion coupe tout. */}
+            <ul className="pole-pop-list mt-8 flex flex-wrap gap-3">
+              {["Par téléphone", "Par courriel", "Sur WhatsApp"].map(
+                (canal) => (
+                  <li
+                    key={canal}
+                    className="flex items-center gap-2.5 rounded-full bg-white/10 px-5 py-2.5 text-base font-extrabold text-white ring-1 ring-white/20"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary"
+                    />
+                    {canal}
+                  </li>
+                )
+              )}
+            </ul>
           </ScrollReveal>
 
           <div className="grid content-stretch gap-4 lg:col-span-5">
             <div className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#5EE089] text-[#0E281C] shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
-                <Clock aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
+                <ShieldCheck aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
               </span>
               <div>
                 <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
-                  Délai de réponse
+                  Premier échange
                 </p>
                 <p className="mt-2 text-4xl font-extrabold leading-none tracking-tight text-white sm:text-5xl">
-                  24 à 48 h
+                  Sans engagement
                 </p>
                 <p className="mt-3 text-base font-semibold leading-relaxed text-white/85">
-                  {RESPONSE_TIME_TEXT}
+                  Étude confidentielle de votre projet, devis gratuit.
                 </p>
               </div>
             </div>
