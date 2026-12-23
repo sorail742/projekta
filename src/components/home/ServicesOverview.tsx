@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Code2 } from "lucide-react";
+import { ArrowRight, Check, Code2 } from "lucide-react";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ServicePoleCard } from "@/components/services/ServicePoleCard";
 import { SERVICES_DATA } from "@/data/services";
@@ -18,6 +18,18 @@ import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
  * les écritures grandissent et « En savoir plus » devient un vrai
  * bouton de 56 px qui se remplit, flèche dans un cercle qui avance.
  * État de repos visible partout, reduced-motion coupe les mouvements.
+ *
+ * Cycle 61 (animation, références de Sory : Active Theory, Lusion,
+ * Rive — logiques adaptées, aucun design copié) : la grande carte
+ * noire du pôle 01 se remplit et devient vivante. Avant (vu en ligne
+ * le 23 décembre 2026) : environ 200 px de noir vide sous les
+ * 6 prestations, bouton limité à la moitié gauche, tiers inférieur
+ * de la carte vide, grand 01 pâle. Après : les 8 prestations réelles
+ * du dépôt (applications mobiles et maintenance ajoutées) et les
+ * 4 atouts clés réels en cartes translucides remplissent la carte,
+ * chaque ligne pop en cascade élastique façon Rive quand la section
+ * entre à l'écran, bouton vert pleine largeur, 01 plein avec halo.
+ * État de repos visible, reduced-motion coupe tout, rien d'inventé.
  *
  * Cycle 19 (design) — les 5 pôles en composition bento asymétrique.
  * Avant : cinq cartes blanches identiques en grille 3 + 2, avec un trou
@@ -70,7 +82,7 @@ export function ServicesOverview() {
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-1 select-none bg-gradient-to-br from-[#5EE089] to-secondary bg-clip-text text-[8rem] font-extrabold leading-none tracking-tight text-transparent transition-transform duration-500 group-hover:-translate-y-1 sm:text-[10rem]"
+                className="pointer-events-none absolute right-4 top-1 select-none bg-gradient-to-br from-[#5EE089] to-secondary bg-clip-text text-[8rem] font-extrabold leading-none tracking-tight text-transparent drop-shadow-[0_10px_36px_rgba(94,224,137,0.45)] transition-transform duration-500 group-hover:-translate-y-1 sm:text-[10rem]"
               >
                 {featured.number}
               </span>
@@ -96,23 +108,46 @@ export function ServicesOverview() {
                 {featured.shortDescription}
               </p>
 
-              <ul className="relative mt-7 grid gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-[15px] font-medium leading-relaxed text-white/90 sm:grid-cols-2 sm:text-base">
-                {featured.prestations.slice(0, 6).map((item) => (
+              <ul className="pole-pop-list relative mt-7 grid gap-x-8 gap-y-3.5 border-t border-white/15 pt-6 text-[15px] font-semibold leading-relaxed text-white sm:grid-cols-2 sm:text-base">
+                {featured.prestations.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#5EE089]"
                     />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
+              <div className="relative mt-7">
+                <h4 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary" />
+                  Atouts clés
+                </h4>
+                <ul className="pole-benefits mt-4 grid gap-3 sm:grid-cols-2">
+                  {featured.benefits.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.07] px-5 py-4 text-[15px] font-semibold leading-relaxed text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:text-base"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C]"
+                      >
+                        <Check className="h-4 w-4" strokeWidth={3} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="relative mt-auto pt-8">
                 <Link
                   href={`/services#${featured.id}`}
                   aria-label={`En savoir plus sur notre offre ${featured.title}`}
-                  className="hero-cta-primary group/link inline-flex min-h-14 w-full max-w-md items-center justify-between gap-3 rounded-full bg-[#5EE089] px-6 text-base font-extrabold text-[#0E281C] shadow-soft transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 sm:px-7"
+                  className="hero-cta-primary group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-[#5EE089] px-6 text-base font-extrabold text-[#0E281C] shadow-soft transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 sm:px-7"
                 >
                   <span>En savoir plus</span>
                   <span
