@@ -1,13 +1,14 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Check,
   Code,
   FileCheck,
   MessageSquare,
   Rocket,
   Search,
 } from "lucide-react";
-import { SectionHeader } from "@/components/common/SectionHeader";
+import { MaskedTitle } from "@/components/common/SectionHeader";
 import { ScrollReveal, StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 const STEPS = [
@@ -18,6 +19,7 @@ const STEPS = [
     description:
       "Premier échange via notre formulaire, WhatsApp ou par téléphone pour cerner les grandes lignes de votre demande.",
     outcome: "Les grandes lignes de votre demande sont cernées.",
+    proofs: ["Formulaire, WhatsApp ou téléphone", "Grandes lignes de votre demande"],
   },
   {
     step: "02",
@@ -26,6 +28,7 @@ const STEPS = [
     description:
       "Analyse approfondie de votre cible, de vos objectifs métiers, de votre identité et des fonctionnalités attendues.",
     outcome: "Votre cible, vos objectifs et les fonctionnalités attendues sont clarifiés.",
+    proofs: ["Votre cible et vos objectifs métiers", "Identité et fonctionnalités attendues"],
   },
   {
     step: "03",
@@ -34,6 +37,7 @@ const STEPS = [
     description:
       "Élaboration d'une proposition technique détaillée accompagnée d'un devis transparent et d'un calendrier précis.",
     outcome: "Vous recevez une proposition détaillée, un devis transparent et un calendrier précis.",
+    proofs: ["Proposition technique détaillée", "Devis transparent, calendrier précis"],
   },
   {
     step: "04",
@@ -42,6 +46,7 @@ const STEPS = [
     description:
       "Phase active de design UI/UX et de développement, jalonnée de points d'avancement pour valider chaque étape.",
     outcome: "Vous validez chaque point d'avancement avant la suite.",
+    proofs: ["Design UI/UX et développement", "Points d\u2019avancement à valider"],
   },
   {
     step: "05",
@@ -50,6 +55,7 @@ const STEPS = [
     description:
       "Mise en ligne, tests finaux, remise des livrables et formation pratique à la prise en main de vos outils.",
     outcome: "Votre solution est en ligne et vous savez utiliser vos outils.",
+    proofs: ["Mise en ligne et tests finaux", "Formation à la prise en main"],
   },
 ];
 
@@ -78,12 +84,64 @@ export function ProcessSection() {
             grande carte qui se soulève au survol avec icône élastique
             façon Rive, numéro plein très gras, écritures 16 à 22 px,
             et un vrai gros bouton pour démarrer. Textes inchangés. */}
+        {/* Cycle 67 (animation, références de Sory : Active Theory,
+            Lusion, Rive, logiques adaptées, aucun design copié).
+            Avant (vu en ligne le 23 décembre 2026, 1920 px) : grand
+            rectangle blanc vide en haut à droite de l'en-tête Méthode,
+            cartes étirées avec un double vide intérieur et bas
+            désalignés. Après : une grande carte sombre « Votre
+            parcours en un coup d'œil » remplit la droite, ses 5 étapes
+            pop en cascade élastique façon Rive ; chaque carte se ferme
+            par deux preuves concrètes reprises de sa description,
+            titres et blocs résultat alignés à la même hauteur. État de
+            repos visible, reduced-motion coupe tout. */}
         <ScrollReveal>
-          <SectionHeader
-            badge="Méthodologie de travail"
-            title="Un processus transparent en 5 étapes pour mener à bien votre projet"
-            subtitle="De la première idée jusqu'au déploiement de votre solution, chaque étape est structurée avec rigueur et clarté."
-          />
+          <div className="mb-10 grid items-stretch gap-8 lg:mb-14 lg:grid-cols-12 lg:gap-14">
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <div className="inline-flex items-center gap-3 self-start rounded-full border-2 border-ink bg-ink px-5 py-2.5 shadow-card">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
+                <span className="tagline-label text-sm font-extrabold uppercase tracking-[0.18em] text-white">
+                  Méthodologie de travail
+                </span>
+                <span className="h-2.5 w-2.5 rounded-full bg-secondary-300" />
+              </div>
+              <MaskedTitle
+                text="Un processus transparent en 5 étapes pour mener à bien votre projet"
+                className="mt-6 text-[2.4rem] font-extrabold leading-[1.0] tracking-tight text-ink sm:text-6xl lg:text-[4.4rem]"
+              />
+              <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-ink-muted sm:text-xl">
+                De la première idée jusqu&apos;au déploiement de votre solution,
+                chaque étape est structurée avec rigueur et clarté.
+              </p>
+            </div>
+            <div className="relative overflow-hidden rounded-3xl bg-[#121212] p-7 text-white shadow-soft sm:p-8 lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl"
+              />
+              <p className="relative text-sm font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
+                Votre parcours en un coup d&apos;œil
+              </p>
+              <ol className="pole-pop-list relative mt-5 flex flex-col gap-2.5">
+                {STEPS.map(({ step, title }, index) => (
+                  <li
+                    key={step}
+                    className="flex items-center gap-4 rounded-2xl bg-white/10 px-5 py-3.5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-extrabold text-white ${
+                        index % 2 === 0 ? "bg-[#2E7D46]" : "bg-[#3D74AC]"
+                      }`}
+                    >
+                      {step}
+                    </span>
+                    <span className="text-lg font-extrabold leading-snug">{title}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </ScrollReveal>
 
         <div className="relative">
@@ -98,7 +156,7 @@ export function ProcessSection() {
             staggerDelay={0.12}
             className="grid gap-5 pt-2 md:grid-cols-2 lg:grid-cols-5 lg:pt-10"
           >
-            {STEPS.map(({ step, title, icon: Icon, description, outcome }, index) => (
+            {STEPS.map(({ step, title, icon: Icon, description, outcome, proofs }, index) => (
               <StaggerCard
                 as="li"
                 key={step}
@@ -130,15 +188,33 @@ export function ProcessSection() {
                 >
                   Étape {step} sur 05
                 </span>
-                <h3 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-ink">
+                <h3 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-ink lg:min-h-[3.5rem]">
                   {title}
                 </h3>
                 <p className="mt-3 text-base font-medium leading-relaxed text-ink/75">
                   {description}
                 </p>
+                <ul className="pole-pop-list mt-5 flex flex-col gap-2.5">
+                  {proofs.map((proof) => (
+                    <li
+                      key={proof}
+                      className={`flex items-start gap-2.5 rounded-2xl px-4 py-3 text-[15px] font-bold leading-snug text-ink ${
+                        index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
+                      >
+                        <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                      </span>
+                      <span>{proof}</span>
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-auto pt-6">
                   <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
-                  <div className={`rounded-2xl px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}>
+                  <div className={`rounded-2xl px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 lg:min-h-[10.5rem] ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}>
                     <p className={`text-[13px] font-extrabold uppercase tracking-[0.16em] ${index % 2 === 0 ? "text-[#2E7D46]" : "text-[#3D74AC]"}`}>
                       À la fin de cette étape
                     </p>
