@@ -279,7 +279,8 @@ export function WhyUsSection() {
                     Écoute active & Réactivité
                   </h3>
                   <p className="mt-3 text-base text-ink-muted leading-relaxed font-medium">
-                    Nous prenons le temps de comprendre vos contraintes sectorielles. {RESPONSE_TIME_TEXT}
+                    Nous prenons le temps de comprendre vos contraintes sectorielles.{" "}
+                    {RESPONSE_TIME_TEXT}
                   </p>
                 </div>
               </div>
