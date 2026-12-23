@@ -20,6 +20,9 @@ const COMMITMENTS = [
       "Des solutions techniques qui s'adaptent à vos besoins réels, sans complexité superflue.",
     icon: Layers,
     iconClassName: "bg-[#2E7D46]",
+    href: "/services",
+    linkLabel: "Voir nos services",
+    buttonClassName: "bg-[#2E7D46] hover:bg-[#256B3B] focus-visible:ring-[#2E7D46]/50",
   },
   {
     title: "Valorisation de marque",
@@ -31,6 +34,9 @@ const COMMITMENTS = [
       "Une image de prestige pour gagner la confiance immédiate de vos partenaires et clients.",
     icon: Palette,
     iconClassName: "bg-[#3D74AC]",
+    href: "/services",
+    linkLabel: "Valoriser ma marque",
+    buttonClassName: "bg-[#3D74AC] hover:bg-[#32648F] focus-visible:ring-[#3D74AC]/50",
   },
   {
     title: "Montée en compétences",
@@ -42,10 +48,27 @@ const COMMITMENTS = [
       "Des formations pragmatiques pour rendre le numérique accessible à tous les profils.",
     icon: GraduationCap,
     iconClassName: "bg-[#2E7D46]",
+    href: "/formations",
+    linkLabel: "Voir les formations",
+    buttonClassName: "bg-[#07151C] hover:bg-[#0E281C] focus-visible:ring-[#07151C]/40",
   },
 ];
 
 /**
+ * Cycle 79 (animation, accueil, références de Sory : Active Theory,
+ * Lusion, Rive, logiques adaptées, aucun design copié) : les trois
+ * cartes Conception, Valorisation et Montée en compétences deviennent
+ * pleines. Avant, vu en ligne le 23 décembre 2026 : fond gris bleuté
+ * pâle à peine distinct du blanc, grand vide entre le texte et les
+ * preuves, trois points décoratifs répétés dans chaque carte et sous
+ * le titre, preuves presque blanches. Après : cartes blanches pleines
+ * à bordure nette et ombre portée qui se soulèvent de façon élastique
+ * façon Rive, preuves teintées franches agrandies en cascade, et un
+ * gros bouton plein pleine largeur par carte vers la page réelle
+ * (Services ou Formations) qui ferme le bas, flèche qui avance au
+ * survol. Trois points retirés de la section. État de repos visible,
+ * reduced-motion coupe tout, marges gauche droite inchangées,
+ * aucun tiret décoratif ajouté, rien d'inventé.
  * Cycle 65 (animation, références de Sory : Active Theory,
  * Lusion, Rive — logiques adaptées, aucun design copié) : les
  * trois cartes engagements de l'accueil se ferment en bas.
@@ -90,9 +113,6 @@ export function IntroSection() {
               accentWords={["numérique"]}
               className="text-[clamp(2.6rem,5vw,4.3rem)] font-extrabold leading-[1.0] tracking-[-0.02em] text-ink"
             />
-            <span
-              aria-hidden="true"
-              className="pastilles-vivantes mt-7"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
             <p className="mt-7 max-w-2xl text-lg font-medium leading-[1.75] text-ink/80 sm:text-xl">
               {COMPANY_INFO.fullBio}
             </p>
@@ -147,30 +167,29 @@ export function IntroSection() {
         </div>
 
         <StaggerGrid as="ul" className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
-          {COMMITMENTS.map(({ title, description, proofs, icon: Icon, iconClassName }, index) => (
+          {COMMITMENTS.map(({ title, description, proofs, icon: Icon, iconClassName, href, linkLabel, buttonClassName }, index) => (
             <StaggerCard
               as="li"
               key={title}
-              className="group flex h-full flex-col rounded-[1.75rem] border-2 border-ink/10 bg-[#F7F8FA] p-8 shadow-soft transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_24px_48px_-20px_rgba(24,24,24,0.35)] sm:p-9"
+              className="group flex h-full flex-col rounded-[1.75rem] border-2 border-ink/15 bg-white p-8 shadow-[0_18px_44px_-18px_rgba(7,21,28,0.35)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_32px_60px_-20px_rgba(7,21,28,0.45)] sm:p-9"
             >
               <span
                 className={`flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 ${iconClassName}`}
               >
                 <Icon aria-hidden="true" className="h-8 w-8" strokeWidth={2} />
               </span>
-              <span className="mt-6 block text-[1.375rem] font-extrabold leading-snug tracking-tight text-ink sm:text-2xl">
+              <span className="mt-6 block text-2xl font-extrabold leading-snug tracking-tight text-ink sm:text-[1.75rem]">
                 {title}
               </span>
-              <span className="mt-3 block text-[17px] font-medium leading-relaxed text-ink/75">
+              <span className="mt-3 block text-lg font-medium leading-relaxed text-ink/80">
                 {description}
               </span>
               <div className="mt-auto pt-7">
-                <span aria-hidden="true" className="pastilles-vivantes mb-4"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
                 <ul className="pole-pop-list grid gap-2.5">
                   {proofs.map((proof) => (
                     <li
                       key={proof}
-                      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}
+                      className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-base font-extrabold leading-snug text-ink ring-1 ring-ink/10 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#DFF2E4]" : "bg-[#DCEAF6]"}`}
                     >
                       <span
                         aria-hidden="true"
@@ -182,6 +201,17 @@ export function IntroSection() {
                     </li>
                   ))}
                 </ul>
+                <Link
+                  href={href}
+                  className={`group/btn mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 ${buttonClassName}`}
+                >
+                  <span>{linkLabel}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={2.5}
+                    className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1.5"
+                  />
+                </Link>
               </div>
             </StaggerCard>
           ))}
