@@ -7,6 +7,16 @@ import { SERVICES_DATA } from "@/data/services";
 import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 71 (animation, références de Sory : Active Theory, Lusion,
+ * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 23 décembre 2026) : la carte sommaire 05, seule pleine largeur sous
+ * les cartes 01 à 04, laissait environ 60 pour cent de vide entre son
+ * titre et sa flèche rejetée à l'extrême droite. Après : le sommaire
+ * devient une grille équilibrée de 6 cartes égales, les 5 pôles plus
+ * une carte sombre « Un projet en tête » qui mène au devis et pop en
+ * cascade élastique façon Rive à la suite des pôles. État de repos
+ * visible, reduced-motion coupe tout, rien inventé.
+ *
  * Cycle 69 (animation, références de Sory : Active Theory, Lusion,
  * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 23 décembre 2026) : grand blanc vide sous le paragraphe de
@@ -66,11 +76,8 @@ export function ServicesOverview() {
             />
             <nav aria-label="Sommaire des 5 pôles" className="mt-8">
               <ul className="pole-pop-list grid gap-3 sm:grid-cols-2">
-                {SERVICES_DATA.slice(0, 5).map((pole, index) => (
-                  <li
-                    key={pole.id}
-                    className={index === 4 ? "sm:col-span-2" : undefined}
-                  >
+                {SERVICES_DATA.slice(0, 5).map((pole) => (
+                  <li key={pole.id}>
                     <Link
                       href={`/services#${pole.id}`}
                       className="group flex min-h-14 items-center gap-3.5 rounded-2xl bg-white px-5 py-3.5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 active:scale-[0.98]"
@@ -92,6 +99,22 @@ export function ServicesOverview() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/devis"
+                    className="group flex min-h-14 items-center gap-3.5 rounded-2xl bg-ink px-5 py-3.5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 active:scale-[0.98]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110"
+                    >
+                      <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5" />
+                    </span>
+                    <span className="text-base font-extrabold leading-snug text-white">
+                      Un projet en tête ? Demander un devis
+                    </span>
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

@@ -70,23 +70,32 @@ function PoleDetails({ service }: { service: ServiceItem }) {
 }
 
 /* Illustrations de domaine des pôles 02 à 05 : images déjà présentes dans
-   public/, jamais présentées comme des réalisations clientes. */
-const POLE_VISUALS: Record<string, { src: string; alt: string }> = {
+   public/, jamais présentées comme des réalisations clientes.
+   Cycle 70 (design, références de Sory : Active Theory, Lusion, Rive,
+   logiques adaptées) : point focal par image après contrôle en ligne
+   du 23 décembre 2026, la tête du pôle 03 était hors cadre, le sujet
+   du pôle 02 perdu sous un mur vide, l'arrière de tête du pôle 04
+   écrasait la caméra. Visages entiers, sujets centrés. */
+const POLE_VISUALS: Record<string, { src: string; alt: string; position: string }> = {
   "graphisme-identite": {
     src: "/images/graphisme-professionnelle.svg",
     alt: "Graphiste africaine à son ordinateur portable dans un espace clair, illustration du domaine",
+    position: "object-[center_68%]",
   },
   "portfolio-presence": {
     src: "/images/presence-en-ligne-telephone.svg",
     alt: "Jeune femme africaine souriante avec son téléphone, symbole d'une présence en ligne",
+    position: "object-[center_25%]",
   },
   "reseaux-sociaux-comm": {
     src: "/images/creation-video-camera.svg",
     alt: "Cadreur africain derrière une caméra professionnelle en tournage pour créer des contenus vidéo",
+    position: "object-[center_30%]",
   },
   "formations-informatique": {
     src: "/images/formation-eleves-portable.svg",
     alt: "Deux jeunes élèves africains souriants devant un ordinateur portable en formation",
+    position: "object-[center_18%]",
   },
 };
 
@@ -121,7 +130,7 @@ export default function ServicesPage() {
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 42vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="object-cover object-[58%_center] transition-transform duration-700 ease-out group-hover:scale-105"
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
           <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
@@ -229,7 +238,7 @@ export default function ServicesPage() {
                       alt={visual.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+                      className={`object-cover ${visual.position} transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]`}
                     />
                     <div
                       aria-hidden="true"
