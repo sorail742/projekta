@@ -228,7 +228,8 @@ export function Footer() {
                   <MapPin strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
                 </span>
                 <span>
-                  {COMPANY_INFO.address.city}, {COMPANY_INFO.address.country}
+                  {COMPANY_INFO.address.city},{" "}
+                  {COMPANY_INFO.address.country}
                 </span>
               </li>
               <li className="flex items-center gap-3">
