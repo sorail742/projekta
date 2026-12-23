@@ -89,6 +89,33 @@ export default function FormationsPage() {
               <span>Contacter l&apos;équipe</span>
             </Link>
           </div>
+          {/* Cycle 74 (design, references de Sory : Active Theory,
+              Lusion, Rive, logiques adaptees) : le hero Formations
+              laissait un grand vide sous les boutons face a la grande
+              image (controle en ligne du 23 decembre 2026). Trois
+              informations reelles du depot en cartes egales ferment
+              la colonne, gros chiffres et ecritures pleines, cascade
+              elastique facon Rive (pole-pop-list), etat de repos
+              visible, reduced-motion coupe tout. */}
+          <ul className="pole-pop-list mt-9 grid grid-cols-3 gap-3">
+            {[
+              ["4", "parcours au catalogue"],
+              ["Conakry", "présentiel et en ligne"],
+              ["1 projet", "portfolio à la clé"],
+            ].map(([chiffre, libelle]) => (
+              <li
+                key={libelle}
+                className="rounded-2xl border-2 border-ink/[0.07] bg-surface-muted px-4 py-4 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-primary/40 hover:bg-white hover:shadow-card motion-reduce:transition-none"
+              >
+                <span className="block text-2xl font-extrabold leading-none tracking-tight text-ink sm:text-3xl">
+                  {chiffre}
+                </span>
+                <span className="mt-2 block text-sm font-bold leading-snug text-ink/70">
+                  {libelle}
+                </span>
+              </li>
+            ))}
+          </ul>
         </ScrollReveal>
         <ScrollReveal>
           <figure>
@@ -150,8 +177,7 @@ export default function FormationsPage() {
               un projet à la clé.
             </h2>
             <div className="lg:col-span-5 lg:pb-2">
-              <span aria-hidden="true" className="pastilles-vivantes"><span className="pastille pastille-verte" /><span className="pastille pastille-bleue" /><span className="pastille pastille-encre" /></span>
-              <p className="mt-6 text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
+              <p className="text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
                 Moins de théorie abstraite, plus de code et de mini projets
                 concrets dès la première séance.
               </p>
@@ -167,12 +193,22 @@ export default function FormationsPage() {
 
       <ScrollReveal>
       <section data-hide-floating-actions className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:mt-16 lg:px-8">
-        <div className="rounded-panel bg-ink p-7 shadow-card sm:p-12 lg:p-14">
-          <h2 className="max-w-4xl text-[clamp(2.4rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-tight text-white">
+        {/* Cycle 74 (design, references de Sory : Active Theory,
+            Lusion, Rive, logiques adaptees) : le bloc final sombre
+            Formations etait vide sur toute sa moitie droite (controle
+            en ligne du 23 decembre 2026). Il se remplit avec les
+            3 etapes reelles de l'inscription deja dans le texte du
+            depot, cartes translucides egales qui pop en cascade
+            elastique facon Rive (pole-pop-list), boutons pleins tres
+            contrastes, etat de repos visible, reduced-motion coupe
+            tout, rien d'invente. */}
+        <div className="grid gap-10 rounded-panel bg-ink p-7 shadow-card sm:p-12 lg:grid-cols-2 lg:gap-14 lg:p-14">
+          <div>
+          <h2 className="text-[clamp(2.4rem,4.5vw,3.8rem)] font-extrabold leading-[1.02] tracking-tight text-white">
             Modalités d&apos;inscription et{" "}
             sessions à venir
           </h2>
-          <p className="mt-5 max-w-3xl text-[17px] leading-[1.7] text-white/85 sm:text-lg">
+          <p className="mt-5 max-w-xl text-[17px] leading-[1.7] text-white/85 sm:text-lg">
             Les sessions de formation sont organisées par cohortes régulières en présentiel à Conakry et en sessions interactives en ligne. Contactez notre équipe pour connaître les dates de la prochaine rentrée et réserver votre place.
           </p>
 
@@ -209,6 +245,24 @@ export default function FormationsPage() {
             <span>Contacter l&apos;équipe formations</span>
             <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
+          </div>
+          <ol className="pole-pop-list grid content-center gap-3.5">
+            {[
+              ["01", "Vous contactez l'équipe", "Indiquez le parcours qui vous intéresse."],
+              ["02", "Vous choisissez votre format", "Présentiel à Conakry ou sessions interactives en ligne."],
+              ["03", "Vous réservez votre place", "Dates de la prochaine rentrée communiquées par l'équipe."],
+            ].map(([num, titre, texte]) => (
+              <li key={num} className="group/etape flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
+                <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/etape:scale-110 motion-reduce:transition-none">
+                  {num}
+                </span>
+                <span>
+                  <span className="block text-base font-extrabold leading-snug text-white">{titre}</span>
+                  <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">{texte}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       </ScrollReveal>

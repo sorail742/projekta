@@ -52,11 +52,17 @@ function DetailBlock({ title, items }: { title: string; items: string[] }) {
 
 function PoleDetails({ service }: { service: ServiceItem }) {
   return (
-    <details className="smooth-details group mt-6 border-t border-ink/[0.08] pt-2">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-base font-extrabold text-ink focus-visible:outline">
+    <details className="smooth-details group mt-7">
+      {/* Cycle 73 (animation, references de Sory : Active Theory, Lusion,
+          Rive, logiques adaptees) : le bouton detail pale devient une
+          grande pilule pleine encre tres visible, chevron dans un cercle
+          vert qui pivote de facon elastique facon Rive a l'ouverture,
+          soulevement au survol, etat de repos visible, reduced-motion
+          coupe les transitions via les regles globales. */}
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-full bg-ink py-2 pl-7 pr-2 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-primary-800 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary/50 motion-reduce:transition-none">
         <span>Tout le détail du pôle</span>
-        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-open:rotate-180">
-          <ChevronDown className="h-5 w-5" strokeWidth={2.4} />
+        <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-open:rotate-180 motion-reduce:transition-none">
+          <ChevronDown className="h-5 w-5" strokeWidth={2.6} />
         </span>
       </summary>
       <div className="grid gap-6 pb-2 pt-4 sm:grid-cols-2">
@@ -297,26 +303,59 @@ export default function ServicesPage() {
       </section>
 
       <section data-hide-floating-actions className="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:mt-14 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 md:flex-row md:items-center">
-          <div className="max-w-2xl">
-            <span className="text-base font-extrabold uppercase tracking-[0.18em] text-primary">
+        {/* Cycle 73 (animation, references de Sory : Active Theory, Lusion,
+            Rive, logiques adaptees) : le bloc final sombre etait vide au
+            centre et sous le bouton (controle en ligne du 23 decembre
+            2026). Il se remplit avec les 3 etapes reelles du devis deja
+            dans le depot, cartes translucides egales qui pop en cascade
+            elastique facon Rive (pole-pop-list), bouton principal plein
+            tres contraste et secondaire blanc plein, etat de repos
+            visible, reduced-motion coupe tout. */}
+        <div className="grid gap-10 rounded-panel bg-ink p-8 text-white shadow-card sm:p-12 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <span className="text-base font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
               Votre projet sur mesure
             </span>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Une idée à modéliser ou un défi spécifique ?
             </h2>
-            <p className="mt-4 text-[17px] font-medium leading-relaxed text-white/85">
+            <p className="mt-4 max-w-xl text-[17px] font-medium leading-relaxed text-white/85">
               Consultez nos experts pour une séance de cadrage sans engagement et obtenez un devis précis adapté à votre feuille de route.
             </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/devis"
+                className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50"
+              >
+                <span>Demander un devis</span>
+                <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </Link>
+              <Link
+                href="/realisations"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-white px-9 py-4 text-base font-extrabold text-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-primary-100 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
+              >
+                <span>Voir nos réalisations</span>
+                <ArrowUpRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </Link>
+            </div>
           </div>
-
-          <Link
-            href="/devis"
-            className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 max-w-full text-center rounded-full bg-primary px-6 sm:px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97] sm:w-auto"
-          >
-            <span>Demander un devis</span>
-            <ArrowRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
-          </Link>
+          <ol className="pole-pop-list grid content-center gap-3.5">
+            {[
+              ["01", "Vous décrivez votre besoin", "En quelques minutes, sur la page devis."],
+              ["02", "Nous étudions votre projet", "Réponse sous 24h à 48h. Étude confidentielle."],
+              ["03", "Vous recevez votre devis", "Devis personnalisé, gratuit et sans engagement."],
+            ].map(([num, titre, texte]) => (
+              <li key={num} className="group/etape flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
+                <span aria-hidden="true" className="text-3xl font-extrabold leading-none tracking-[-0.02em] text-[#5EE089] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/etape:scale-110 motion-reduce:transition-none">
+                  {num}
+                </span>
+                <span>
+                  <span className="block text-base font-extrabold leading-snug text-white">{titre}</span>
+                  <span className="mt-1 block text-[15px] font-semibold leading-snug text-white/80">{texte}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </div>
