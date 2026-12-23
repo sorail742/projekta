@@ -42,19 +42,19 @@ export default function ContactPage() {
           <p className="mt-7 max-w-[34rem] text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
             Une question, une idée ou un projet à lancer ? Remplissez notre formulaire ou contactez-nous directement sur WhatsApp pour un premier échange rapide.
           </p>
-          <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+          <div className="mt-9 grid gap-3.5 sm:grid-cols-2">
             <a
               href={COMPANY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-primary px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97]"
+              className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-6 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.35)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-primary-hover hover:shadow-[0_18px_44px_rgba(79,167,100,0.45)] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
             >
               <MessageCircle aria-hidden="true" className="h-5 w-5" />
               <span>Échanger sur WhatsApp</span>
             </a>
             <a
               href="#formulaire-contact"
-              className="cta-fill cta-fill-ink group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ink px-9 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97]"
+              className="cta-fill cta-fill-ink group inline-flex min-h-14 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-ink px-6 py-4 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card-hover active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
             >
               <span>Remplir le formulaire</span>
               <ArrowDown
@@ -241,6 +241,32 @@ export default function ContactPage() {
 
         <ScrollReveal delay={0.1} className="lg:col-span-7">
           <ContactForm />
+          <div className="mt-6 rounded-panel border-2 border-ink bg-ink p-6 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8">
+            <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+              Après votre message
+            </p>
+            <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+              Voici la suite, étape par étape
+            </h2>
+            <ol className="pole-pop-list mt-6 grid gap-3 sm:grid-cols-3">
+              <li className="rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                <span aria-hidden="true" className="text-4xl font-extrabold leading-none text-[#5EE089]">1</span>
+                <p className="mt-3 text-lg font-extrabold leading-snug text-white">Écoute de vos besoins</p>
+                <p className="mt-2 text-base font-medium leading-relaxed text-white/85">Prise de contact et compréhension de votre projet.</p>
+              </li>
+              <li className="rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                <span aria-hidden="true" className="text-4xl font-extrabold leading-none text-[#7AB4E8]">2</span>
+                <p className="mt-3 text-lg font-extrabold leading-snug text-white">Proposition avec devis</p>
+                <p className="mt-2 text-base font-medium leading-relaxed text-white/85">Analyse technique et proposition personnalisée.</p>
+              </li>
+              <li className="rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                <span aria-hidden="true" className="text-4xl font-extrabold leading-none text-[#5EE089]">3</span>
+                <p className="mt-3 text-lg font-extrabold leading-snug text-white">Conception validée avec vous</p>
+                <p className="mt-2 text-base font-medium leading-relaxed text-white/85">Maquette présentée puis validée avant réalisation.</p>
+              </li>
+            </ol>
+          </div>
           <ContactFallbackLinks />
         </ScrollReveal>
       </section>
@@ -259,7 +285,7 @@ export default function ContactPage() {
             </div>
             <div className="rounded-panel border-2 border-ink bg-ink p-7 text-white shadow-card sm:p-8 lg:col-span-5">
               <p className="text-2xl font-extrabold leading-tight text-white">
-                {RESPONSE_TIME_TEXT}
+                Une question plus précise ?
               </p>
               <p className="mt-3 text-[17px] font-medium leading-relaxed text-white/85">
                 Votre question ne figure pas dans la liste ? Écrivez nous directement, un interlocuteur dédié vous répond.
