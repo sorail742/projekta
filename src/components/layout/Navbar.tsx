@@ -19,6 +19,21 @@ const NAV_LINKS = [
 ];
 
 /**
+ * Cycle 96 (animation, références de Sory : Active Theory, Lusion,
+ * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne
+ * le 30 décembre 2026 au soir, bureau large, cycle 95 déjà déployé
+ * dans le pied de page) : le logo nu et fin était l'élément le moins
+ * présent de l'en-tête, pâle sur le hero sombre et encore plus pâle
+ * sur la barre claire après défilement, face à la capsule de
+ * navigation et aux grosses pilules WhatsApp et Devis, hiérarchie
+ * inversée. Après : le logo officiel blanc vit dans une plaque de
+ * marque pleine encre profonde, bordée et ombrée, même hauteur
+ * visuelle que les boutons, qui se soulève en ressort au survol
+ * avec un balayage lumineux, façon micro-interaction Rive. La
+ * marque se lit en premier, sur fond sombre comme sur fond clair.
+ * Logo officiel non modifié, textes et liens inchangés, état de
+ * repos visible, reduced-motion coupe le soulèvement.
+ *
  * Cycle 92 (design, références de Sory : Active Theory, Lusion,
  * Rive, logiques adaptées, aucun design copié) : la navigation
  * bureau devient une seule barre unifiée. Avant, vu en ligne le
@@ -99,8 +114,20 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo officiel horizontal PROJEKTA (déclinaison blanche sur fond sombre, standard sinon) */}
-          <Logo variant={isDarkHero ? "white" : "default"} size="lg" priority />
+          {/* Plaque de marque pleine : logo officiel blanc sur encre
+              profonde, lisible sur hero sombre comme sur barre claire */}
+          <div className="group relative shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-[#07151C] px-2.5 py-1.5 shadow-[0_18px_44px_-14px_rgba(7,21,28,0.75)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_24px_52px_-14px_rgba(7,21,28,0.85)] active:scale-[0.97]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[160%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out motion-safe:group-hover:translate-x-[260%]"
+            />
+            <Logo
+              variant="white"
+              size="lg"
+              priority
+              className="relative [&_img]:h-[40px] sm:[&_img]:h-[52px]"
+            />
+          </div>
 
           {/* Navigation Desktop épurée avec trait animé sous le lien actif */}
           <nav
