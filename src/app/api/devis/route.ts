@@ -8,6 +8,7 @@ import {
 } from "@/lib/request-guard";
 import { sendNotificationEmail, DESTINATION_EMAIL } from "@/lib/mailer";
 import { RESPONSE_TIME_TEXT } from "@/data/company";
+import { storeQuoteRequest } from "@/lib/admin/db";
 
 export async function POST(request: Request) {
   try {
@@ -104,7 +105,23 @@ Description du projet :
 ${projectDescription}
     `.trim();
 
-    // 5. Envoi effectif vers l'e-mail professionnel
+    // 5. Stockage dans Neon quand la base est connectée (phase 1
+    // dashboard). Sans base, comportement actuel préservé.
+    const stored = await storeQuoteRequest({
+      serviceType,
+      projectNature,
+      mainNeeds,
+      features,
+      estimatedBudget,
+      timeline,
+      clientName,
+      clientEmail,
+      clientPhone,
+      clientCompany,
+      projectDescription,
+    });
+
+    // 6. Envoi effectif vers l'e-mail professionnel
     const delivery = await sendNotificationEmail({
       subject: `Demande de Devis - ${serviceType}`,
       senderName: clientName,
@@ -122,7 +139,7 @@ ${projectDescription}
       },
     });
 
-    if (!delivery.success) {
+    if (!delivery.success && !stored) {
       return NextResponse.json(
         { error: "Le service d'e-mail est momentanément indisponible. Veuillez réessayer plus tard." },
         { status: 503 }

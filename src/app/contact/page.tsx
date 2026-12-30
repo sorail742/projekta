@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowDown,
   ChevronDown,
@@ -250,12 +251,12 @@ export default function ContactPage() {
               <p className="text-[17px] font-medium leading-relaxed text-white/85">
                 Décrivez votre besoin, nous étudions votre demande en toute confidentialité et nous revenons vers vous avec un devis gratuit, sans engagement.
               </p>
-              <a
+              <Link
                 href="/devis"
                 className="cta-fill cta-fill-white group inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-base font-extrabold text-ink transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:shadow-card active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
               >
                 <span>Demander un devis gratuit</span>
-              </a>
+              </Link>
             </article>
           </StaggerCard>
         </aside>
