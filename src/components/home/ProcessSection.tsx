@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Check,
   Code,
   Eye,
   FileCheck,
@@ -21,7 +20,6 @@ const STEPS = [
     description:
       "Premier échange via notre formulaire, WhatsApp ou par téléphone pour cerner les grandes lignes de votre demande.",
     outcome: "Les grandes lignes de votre demande sont cernées.",
-    proofs: ["Formulaire, WhatsApp ou téléphone", "Grandes lignes de votre demande"],
   },
   {
     step: "02",
@@ -30,7 +28,6 @@ const STEPS = [
     description:
       "Analyse approfondie de votre cible, de vos objectifs métiers, de votre identité et des fonctionnalités attendues.",
     outcome: "Votre cible, vos objectifs et les fonctionnalités attendues sont clarifiés.",
-    proofs: ["Votre cible et vos objectifs métiers", "Identité et fonctionnalités attendues"],
   },
   {
     step: "03",
@@ -39,7 +36,6 @@ const STEPS = [
     description:
       "Élaboration d'une proposition technique détaillée accompagnée d'un devis transparent et d'un calendrier précis.",
     outcome: "Vous recevez une proposition détaillée, un devis transparent et un calendrier précis.",
-    proofs: ["Proposition technique détaillée", "Devis transparent, calendrier précis"],
   },
   {
     step: "04",
@@ -48,7 +44,6 @@ const STEPS = [
     description:
       "Phase active de design UI/UX et de développement, jalonnée de points d'avancement pour valider chaque étape.",
     outcome: "Vous validez chaque point d'avancement avant la suite.",
-    proofs: ["Design UI/UX et développement", "Points d\u2019avancement à valider"],
   },
   {
     step: "05",
@@ -57,7 +52,6 @@ const STEPS = [
     description:
       "Mise en ligne, tests finaux, remise des livrables et formation pratique à la prise en main de vos outils.",
     outcome: "Votre solution est en ligne et vous savez utiliser vos outils.",
-    proofs: ["Mise en ligne et tests finaux", "Formation à la prise en main"],
   },
 ];
 
@@ -111,6 +105,17 @@ export function ProcessSection() {
             lignes plus grandes, gros bouton final avec délai réel.
             Trois points décoratifs retirés. État de repos visible,
             reduced-motion coupe tout, rien inventé. */}
+        {/* Cycle 89 (animation, directive anti repetition de Sory,
+            references Active Theory, Lusion, Rive adaptees, aucun
+            design copie). Avant : chaque carte d'etape disait la
+            meme chose trois fois, description, deux pastilles
+            recopiees de la description, puis encadre resultat.
+            Apres : les pastilles copiees disparaissent, la place
+            va aux ecritures agrandies, titre 26 px, description
+            et resultat 18 px, et la jauge de progression pop en
+            cascade elastique facon Rive au survol, segment par
+            segment. Etat de repos visible, reduced-motion coupe
+            tout, rien invente. */}
         <ScrollReveal>
           <div className="mb-10 grid items-stretch gap-8 lg:mb-14 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col justify-center lg:col-span-7">
@@ -200,11 +205,11 @@ export function ProcessSection() {
             staggerDelay={0.12}
             className="grid gap-5 pt-2 md:grid-cols-2 lg:grid-cols-5 lg:pt-10"
           >
-            {STEPS.map(({ step, title, icon: Icon, description, outcome, proofs }, index) => (
+            {STEPS.map(({ step, title, icon: Icon, description, outcome }, index) => (
               <StaggerCard
                 as="li"
                 key={step}
-                className={`group relative flex flex-col rounded-3xl border-2 border-ink/15 bg-white p-6 shadow-[0_18px_40px_-18px_rgba(18,40,28,0.45)] transition-all duration-300 hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_28px_52px_-20px_rgba(18,40,28,0.5)] sm:p-7 ${
+                className={`group relative flex flex-col rounded-3xl border-2 border-ink/15 bg-white p-7 shadow-[0_18px_40px_-18px_rgba(18,40,28,0.45)] transition-all duration-300 hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_28px_52px_-20px_rgba(18,40,28,0.5)] sm:p-7 ${
                   index === STEPS.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
                 }`}
               >
@@ -232,36 +237,19 @@ export function ProcessSection() {
                 >
                   Étape {step} sur 05
                 </span>
-                <h3 className="mt-4 text-[22px] font-extrabold leading-snug tracking-tight text-ink lg:min-h-[3.5rem]">
+                <h3 className="mt-5 text-[26px] font-extrabold leading-tight tracking-tight text-ink lg:min-h-[4rem]">
                   {title}
                 </h3>
-                <p className="mt-3 text-[17px] font-medium leading-relaxed text-ink/85">
+                <p className="mt-4 text-lg font-medium leading-relaxed text-ink/85">
                   {description}
                 </p>
-                <ul className="pole-pop-list mt-5 flex flex-col gap-2.5">
-                  {proofs.map((proof) => (
-                    <li
-                      key={proof}
-                      className={`flex items-start gap-2.5 rounded-2xl px-4 py-3.5 text-base font-bold leading-snug text-ink ${
-                        index % 2 === 0 ? "bg-[#D8EFE0]" : "bg-[#D9E9F6]"
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
-                      >
-                        <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                      </span>
-                      <span>{proof}</span>
-                    </li>
-                  ))}
-                </ul>
                 <div className="mt-auto pt-6">
                   <div aria-hidden="true" className="mb-4 flex gap-1.5">
                     {STEPS.map((segment, segmentIndex) => (
                       <span
                         key={segment.step}
-                        className={`h-2 flex-1 rounded-full transition-transform duration-300 group-hover:scale-y-125 ${
+                        style={{ transitionDelay: `${segmentIndex * 60}ms` }}
+                        className={`h-2 flex-1 rounded-full transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-y-150 motion-reduce:transition-none ${
                           segmentIndex <= index
                             ? index % 2 === 0
                               ? "bg-[#2E7D46]"
@@ -271,11 +259,11 @@ export function ProcessSection() {
                       />
                     ))}
                   </div>
-                  <div className={`rounded-2xl px-5 py-5 text-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 lg:min-h-[10.5rem] ${index % 2 === 0 ? "bg-[#1E5B34]" : "bg-[#2C5A86]"}`}>
+                  <div className={`rounded-2xl px-5 py-5 text-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 lg:min-h-[11.5rem] ${index % 2 === 0 ? "bg-[#1E5B34]" : "bg-[#2C5A86]"}`}>
                     <p className={`text-sm font-extrabold uppercase tracking-[0.14em] ${index % 2 === 0 ? "text-[#BFF0CE]" : "text-[#CFE6F7]"}`}>
                       À la fin de cette étape
                     </p>
-                    <p className="mt-2 text-[17px] font-bold leading-relaxed">
+                    <p className="mt-2 text-lg font-bold leading-relaxed">
                       {outcome}
                     </p>
                   </div>
