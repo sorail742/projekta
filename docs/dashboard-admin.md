@@ -32,6 +32,15 @@ Projet Neon choisi par l'administrateur le 30 décembre 2026 :
 
 - projet : `still-resonance-31273870`
 - organisation : `org-shy-pine-95496748`
+- région : `aws-eu-central-1`
+- branche de base de données : branche de production par défaut du
+  projet
+
+Projet vérifié en lecture par l'API Neon le 30 décembre 2026.
+La clé API est stockée en entrée sécurisée et n'est pas lisible :
+aucune commande d'initialisation ne la réutilise. La chaîne de
+connexion sera réglée dans Vercel par l'administrateur, après
+rotation de tout secret ayant circulé en clair.
 
 Ce sont des identifiants publics de projet, pas des secrets.
 La liaison suit le guide officiel Neon :
