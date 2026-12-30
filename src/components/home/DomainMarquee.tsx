@@ -1,17 +1,37 @@
 import React from "react";
 import Link from "next/link";
-import { SERVICES_DATA } from "@/data/services";
 
 /**
- * Cycle 20 : bandeau défilant des 5 domaines, juste sous le hero.
- * But énonçable : montrer l'étendue des pôles dès la sortie du hero,
- * en mouvement lent et continu, chaque domaine cliquable vers son
- * ancre sur la page Services. Pause au survol et au focus clavier ;
- * en prefers-reduced-motion, la liste devient statique et repliée
+ * Cycle 88 (design, accueil, directive anti répétition de Sory du
+ * 23 décembre 2026) : le bandeau sous le hero ne recopie plus les
+ * 5 titres des pôles, déjà lus dans les cartes services de la même
+ * page et une troisième fois au pied de page, constaté en ligne le
+ * 30 décembre 2026. Il montre à la place ce que le client reçoit
+ * concrètement, 10 livrables tirés des prestations réelles du
+ * dépôt, deux par pôle, chacun cliquable vers son ancre Services.
+ * Références de Sory adaptées, jamais copiées : Active Theory et
+ * Lusion pour les écritures massives pleines et en contour qui
+ * alternent dans le défilé, Rive pour le soulèvement élastique au
+ * survol. Pause au survol et au focus clavier ; en
+ * prefers-reduced-motion, la liste devient statique et repliée
  * (voir .domain-marquee dans globals.css). La seconde copie est
  * décorative (aria-hidden, hors tabulation) : elle ne sert qu'à la
- * boucle sans couture du défilement.
+ * boucle sans couture du défilement. Aucun tiret décoratif, rien
+ * d'inventé, marges gauche droite inchangées.
  */
+const LIVRABLES = [
+  { label: "Site vitrine sur mesure", href: "/services#dev-web-mobile" },
+  { label: "Application mobile Android et iOS", href: "/services#dev-web-mobile" },
+  { label: "Logo professionnel", href: "/services#graphisme-identite" },
+  { label: "Charte graphique complète", href: "/services#graphisme-identite" },
+  { label: "Portfolio personnel haut de gamme", href: "/services#portfolio-presence" },
+  { label: "Page professionnelle personnalisée", href: "/services#portfolio-presence" },
+  { label: "Calendrier de contenus réseaux sociaux", href: "/services#reseaux-sociaux-comm" },
+  { label: "Visuels pour vos publications", href: "/services#reseaux-sociaux-comm" },
+  { label: "Formation web par la pratique", href: "/services#formations-informatique" },
+  { label: "Attestation de compétences", href: "/services#formations-informatique" },
+];
+
 function MarqueeCopy({ decorative = false }: { decorative?: boolean }) {
   return (
     <ul
@@ -20,26 +40,22 @@ function MarqueeCopy({ decorative = false }: { decorative?: boolean }) {
         decorative ? " domain-marquee-copy-duplicate" : ""
       }`}
     >
-      {SERVICES_DATA.map((service) => (
-        <li key={service.id} className="flex items-center gap-10 sm:gap-14">
+      {LIVRABLES.map(({ label, href }, index) => (
+        <li key={label} className="flex items-center gap-10 sm:gap-14">
           <Link
-            href={`/services#${service.id}`}
+            href={href}
             tabIndex={decorative ? -1 : undefined}
-            className="group flex items-baseline gap-3 whitespace-nowrap py-1"
+            className={`whitespace-nowrap py-1 text-2xl font-extrabold tracking-tight transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:-translate-y-1 sm:text-4xl ${
+              index % 2 === 0
+                ? "text-white hover:text-[#5EE089] focus-visible:text-[#5EE089]"
+                : "text-transparent [-webkit-text-stroke:1.5px_#5EE089] hover:text-[#5EE089] focus-visible:text-[#5EE089]"
+            }`}
           >
-            <span
-              aria-hidden="true"
-              className="text-sm font-extrabold tracking-widest text-[#5EE089]"
-            >
-              {service.number}
-            </span>
-            <span className="text-xl font-extrabold tracking-tight text-white transition-colors duration-200 group-hover:text-primary-200 group-focus-visible:text-primary-200 sm:text-2xl">
-              {service.title}
-            </span>
+            {label}
           </Link>
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-secondary-300"
+            className="h-2 w-2 shrink-0 rounded-full bg-secondary-300"
           />
         </li>
       ))}
@@ -50,8 +66,8 @@ function MarqueeCopy({ decorative = false }: { decorative?: boolean }) {
 export function DomainMarquee() {
   return (
     <section
-      aria-label="Nos domaines d'expertise"
-      className="domain-marquee relative overflow-hidden border-y border-white/10 bg-primary-900 py-5"
+      aria-label="Ce que nous pouvons construire pour vous"
+      className="domain-marquee relative overflow-hidden border-y border-white/10 bg-primary-900 py-6"
     >
       <div className="domain-marquee-track flex w-max">
         <MarqueeCopy />
