@@ -7,6 +7,7 @@ import {
 } from "@/lib/request-guard";
 import { sendNotificationEmail, DESTINATION_EMAIL } from "@/lib/mailer";
 import { RESPONSE_TIME_TEXT } from "@/data/company";
+import { storeContactRequest } from "@/lib/admin/db";
 
 export async function POST(request: Request) {
   try {
@@ -68,7 +69,18 @@ export async function POST(request: Request) {
       );
     }
 
-    // 5. Envoi effectif vers l'e-mail professionnel
+    // 5. Stockage dans Neon quand la base est connectée (phase 1
+    // dashboard). Sans base, comportement actuel préservé.
+    const stored = await storeContactRequest({
+      name,
+      email,
+      phone,
+      service,
+      subject,
+      message,
+    });
+
+    // 6. Envoi effectif vers l'e-mail professionnel
     const delivery = await sendNotificationEmail({
       subject: subject || `Demande Contact - ${service || "Général"}`,
       senderName: name,
@@ -83,7 +95,7 @@ export async function POST(request: Request) {
       },
     });
 
-    if (!delivery.success) {
+    if (!delivery.success && !stored) {
       return NextResponse.json(
         { error: "Le service d'e-mail est momentanément indisponible. Veuillez réessayer plus tard." },
         { status: 503 }

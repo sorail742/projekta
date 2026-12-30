@@ -1158,3 +1158,16 @@ button.min-h-14:active {
    nouveau au survol. Etat de repos visible, transform et
    opacity uniquement, prefers-reduced-motion coupe tout
    (bloc global ci-dessus). */
+
+/* Dashboard admin phase 1 (30 decembre 2026) : l'espace admin a sa
+   propre coquille. Quand il est present, le chrome public (ecran de
+   chargement, navigation, pied de page, bouton WhatsApp, lien
+   d'evitement) disparait completement, sans JavaScript et sans
+   reveler l'adresse cachee, qui vit dans l'environnement. */
+body:has(.admin-shell) > div,
+body:has(.admin-shell) .loader-screen,
+body:has(.admin-shell) > header,
+body:has(.admin-shell) > footer,
+body:has(.admin-shell) > a {
+  display: none !important;
+}
