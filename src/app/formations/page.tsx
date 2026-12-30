@@ -21,18 +21,24 @@ const LEARNING_PILLARS = [
     description:
       "Moins de théorie abstraite, plus de code et de mini projets concrets dès la première séance.",
     icon: Target,
+    cardClass: "bg-primary-800",
+    iconClass: "text-primary-800",
   },
   {
     title: "Petits effectifs",
     description:
       "Des groupes réduits pour permettre un suivi personnalisé et répondre à toutes vos questions.",
     icon: Users,
+    cardClass: "bg-secondary-800",
+    iconClass: "text-secondary-800",
   },
   {
     title: "Projet Portfolio inclus",
     description:
       "Chaque apprenant repart avec un livrable tangible qu'il peut valoriser sur son CV ou profil LinkedIn.",
     icon: Sparkles,
+    cardClass: "bg-ink",
+    iconClass: "text-ink",
   },
 ];
 
@@ -141,27 +147,48 @@ export default function FormationsPage() {
         </ScrollReveal>
       </header>
 
-      <section aria-label="Piliers pédagogiques">
-      <StaggerGrid className="mx-auto mb-12 grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-        {LEARNING_PILLARS.map(({ title, description, icon: Icon }) => (
-          <StaggerCard key={title} className="h-full">
-          <article
-            aria-label={title}
-            className="group flex h-full items-start gap-5 rounded-card border-2 border-ink/[0.07] bg-surface-muted p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white hover:shadow-card sm:p-7"
-          >
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink text-white shadow-card transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <Icon aria-hidden="true" strokeWidth={2.5} className="h-7 w-7" />
-            </span>
-            <div>
-              <h2 className="text-[22px] font-extrabold leading-tight text-ink">{title}</h2>
-              <p className="mt-2 text-base leading-[1.65] text-ink/75 sm:text-[17px]">
-                {description}
-              </p>
-            </div>
-          </article>
-          </StaggerCard>
-        ))}
-      </StaggerGrid>
+      {/* Cycle 86 (design, directive anti repetition de Sory) : les
+          3 piliers etaient des cartes pales sans titre de section
+          (controle en ligne du 30 decembre 2026). Ils deviennent une
+          section titree en 3 cartes pleines aux couleurs de la
+          marque, chacune sa couleur, ecritures blanches grandes,
+          soulevement elastique facon Rive, etat de repos visible,
+          reduced-motion coupe tout. */}
+      <section
+        aria-label="Notre façon d'enseigner"
+        className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
+        <ScrollReveal>
+          <h2 className="text-[clamp(2.6rem,5vw,4.4rem)] font-extrabold leading-[1.0] tracking-[-0.02em] text-ink">
+            Notre façon d&apos;enseigner
+          </h2>
+        </ScrollReveal>
+        <StaggerGrid className="mt-8 grid gap-4 md:grid-cols-3">
+          {LEARNING_PILLARS.map(
+            ({ title, description, icon: Icon, cardClass, iconClass }) => (
+              <StaggerCard key={title} className="h-full">
+                <article
+                  aria-label={title}
+                  className={`group flex h-full flex-col items-start gap-5 rounded-panel p-7 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 motion-reduce:transition-none sm:p-8 ${cardClass}`}
+                >
+                  <span
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none ${iconClass}`}
+                  >
+                    <Icon aria-hidden="true" strokeWidth={2.5} className="h-7 w-7" />
+                  </span>
+                  <div>
+                    <h3 className="text-[26px] font-extrabold leading-tight">
+                      {title}
+                    </h3>
+                    <p className="mt-3 text-[17px] font-medium leading-[1.65] text-white/90">
+                      {description}
+                    </p>
+                  </div>
+                </article>
+              </StaggerCard>
+            )
+          )}
+        </StaggerGrid>
       </section>
 
       <section
@@ -177,10 +204,30 @@ export default function FormationsPage() {
               un projet à la clé.
             </h2>
             <div className="lg:col-span-5 lg:pb-2">
+              {/* Cycle 86 (design, directive anti repetition de Sory) :
+                  cette introduction recopiait mot pour mot la carte
+                  "Axé sur la pratique" juste au dessus. Elle devient le
+                  guide propre au catalogue : choisir selon son niveau,
+                  niveaux reels des 4 parcours du depot. */}
               <p className="text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
-                Moins de théorie abstraite, plus de code et de mini projets
-                concrets dès la première séance.
+                Débutant complet, déjà à l&apos;aise sur le web ou
+                entrepreneur : chaque parcours indique son niveau, sa durée
+                et son format, pour choisir sans deviner.
               </p>
+              <ul className="pole-pop-list mt-5 flex flex-wrap gap-2.5">
+                {[
+                  "2 parcours débutant",
+                  "1 parcours intermédiaire",
+                  "1 parcours tous niveaux",
+                ].map((niveau) => (
+                  <li
+                    key={niveau}
+                    className="rounded-full bg-ink px-5 py-2.5 text-base font-extrabold text-white shadow-card"
+                  >
+                    {niveau}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </ScrollReveal>
