@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
+  Phone,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -187,13 +188,17 @@ export function HeroSection() {
               </span>
             </div>
             <p className="text-lg font-extrabold leading-snug">{RESPONSE_TIME_TEXT}</p>
-            <Link
-              href="/devis"
-              className="hero-cta-primary inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#5EE089] px-6 py-3.5 text-base font-extrabold text-[#0E281C] shadow-[0_10px_30px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
+            {/* Cycle 85 (animation, directive anti repetition de
+                Sory) : ce bouton recopait le Demander un devis du
+                meme hero. La carte delai propose maintenant l'appel
+                direct, le canal qui manquait a cet ecran. */}
+            <a
+              href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
+              className="hero-cta-primary inline-flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#07151C] px-6 py-3.5 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-[#0E281C] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none"
             >
-              <span>Demander un devis</span>
-              <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
-            </Link>
+              <Phone aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 text-[#5EE089] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+              <span>Appeler le {COMPANY_INFO.phone}</span>
+            </a>
           </div>
           </div>
 
