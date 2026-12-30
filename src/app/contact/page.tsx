@@ -90,7 +90,7 @@ export default function ContactPage() {
               </figcaption>
             </div>
             <p className="mt-5 text-right text-sm font-semibold text-ink/70">
-              Illustration de nos domaines d&apos;intervention
+              Image libre de droits, pas une réalisation PROJEKTA
             </p>
           </figure>
         </ScrollReveal>

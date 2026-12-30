@@ -1062,6 +1062,28 @@ button.min-h-14:active {
     0 4px 12px -6px rgba(10, 35, 28, 0.34);
 }
 
+/* Cycle 94 (animation, références de Sory : Active Theory, Lusion,
+   Rive — logiques adaptées, aucun design copié) : chaque légende
+   d'illustration dit désormais son propre sujet au lieu de répéter
+   « Illustration du domaine » partout, et la pastille de légende
+   pop en élastique façon Rive quand l'image entre à l'écran.
+   Amélioration progressive : sans animation-timeline, la légende
+   est simplement visible (état de repos VISIBLE) ; transform et
+   opacity uniquement, le bloc reduced-motion ci-dessous coupe
+   tout. */
+@keyframes caption-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  .caption-pop {
+    animation: caption-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-timeline: view();
+    animation-range: entry 5% entry 65%;
+  }
+}
+
 /* Prise en charge stricte et respect de prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,

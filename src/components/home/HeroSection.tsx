@@ -202,8 +202,8 @@ export function HeroSection() {
           </div>
           </div>
 
-          <p className="mt-5 text-right text-base font-bold text-white/90">
-            Illustrations de nos domaines d&apos;intervention
+          <p className="caption-pop mt-5 text-right text-base font-bold text-white/90">
+            Illustrations : intelligence artificielle et formation
           </p>
         </div>
       </div>
