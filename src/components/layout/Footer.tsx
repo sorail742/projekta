@@ -12,6 +12,19 @@ import { COMPANY_INFO } from "@/data/company";
 import { SERVICES_DATA } from "@/data/services";
 
 /**
+ * Cycle 95 (design, références de Sory : Active Theory, Lusion, Rive,
+ * logiques adaptées, aucun design copié). Avant (vu en ligne le
+ * 30 décembre 2026 au soir, bureau large) : quatre colonnes nues de
+ * longueurs inégales, grand vide noir sous les icônes sociales de la
+ * colonne marque et sous le bouton WhatsApp de la colonne contact,
+ * pied de page creux et déséquilibré. Après : chaque colonne devient
+ * un panneau plein de même hauteur, le bas de chaque panneau est
+ * aligné (réseaux sociaux, cartes et boutons épinglés en bas), les
+ * réseaux sociaux deviennent deux pilules nommées Facebook et
+ * WhatsApp qui remplissent la largeur, aucun vide noir ne reste.
+ * Textes et liens inchangés, rien inventé, état de repos visible,
+ * reduced-motion coupe tout.
+ *
  * Cycle 68 (design, références de Sory : Active Theory, Lusion, Rive,
  * logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 23 décembre 2026, 1920 px) : colonnes inégales, grand vide noir sous
@@ -68,8 +81,8 @@ export function Footer() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="footer-col flex flex-col space-y-5 lg:col-span-4">
+        <div className="grid grid-cols-1 gap-5 pb-2 md:grid-cols-2 lg:grid-cols-12">
+          <div className="footer-col flex flex-col gap-5 rounded-[2rem] border border-white/12 bg-gradient-to-b from-white/[0.07] to-white/[0.03] p-6 shadow-card sm:p-7 lg:col-span-4">
             <div>
               <Logo variant="footer" size="lg" />
             </div>
@@ -100,18 +113,19 @@ export function Footer() {
               <span className="font-semibold">{COMPANY_INFO.address.label}</span>
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
+            <div className="mt-auto grid grid-cols-1 gap-3 pt-2 min-[480px]:grid-cols-2">
               {COMPANY_INFO.socialLinks.facebook && (
                 <a
                   href={COMPANY_INFO.socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Page Facebook officielle PROJEKTA"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-white/25 bg-white/5 text-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:shadow-[0_16px_32px_-12px_rgba(61,116,172,0.8)] active:translate-y-0 active:scale-95"
+                  className="group flex min-h-[56px] items-center justify-center gap-2.5 rounded-full border-2 border-white/25 bg-white/5 px-4 text-base font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:shadow-[0_16px_32px_-12px_rgba(61,116,172,0.8)] active:translate-y-0 active:scale-95"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 shrink-0">
                     <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
                   </svg>
+                  <span>Facebook</span>
                 </a>
               )}
               <a
@@ -119,17 +133,18 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discussion WhatsApp officielle PROJEKTA"
-                className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#5EE089]/60 bg-white/5 text-[#5EE089] transition-all duration-300 hover:-translate-y-1 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_16px_32px_-12px_rgba(94,224,137,0.8)] active:translate-y-0 active:scale-95"
+                className="group flex min-h-[56px] items-center justify-center gap-2.5 rounded-full border-2 border-[#5EE089]/60 bg-white/5 px-4 text-base font-extrabold text-[#5EE089] transition-all duration-300 hover:-translate-y-1 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_16px_32px_-12px_rgba(94,224,137,0.8)] active:translate-y-0 active:scale-95"
               >
                 <MessageCircle
                   strokeWidth={2.25}
-                  className="h-6 w-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                  className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
                 />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
 
-          <div className="footer-col footer-col-2 flex flex-col gap-4 lg:col-span-2">
+          <div className="footer-col footer-col-2 flex flex-col gap-4 rounded-[2rem] border border-white/12 bg-white/[0.04] p-6 shadow-card sm:p-7 lg:col-span-2">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -176,7 +191,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="footer-col footer-col-3 flex flex-col gap-4 lg:col-span-3">
+          <div className="footer-col footer-col-3 flex flex-col gap-4 rounded-[2rem] border border-white/12 bg-white/[0.04] p-6 shadow-card sm:p-7 lg:col-span-3">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -214,7 +229,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="footer-col footer-col-4 flex flex-col space-y-4 lg:col-span-3">
+          <div className="footer-col footer-col-4 flex flex-col gap-4 rounded-[2rem] border border-white/12 bg-white/[0.04] p-6 shadow-card sm:p-7 lg:col-span-3">
             <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.18em] text-white">
               <span
                 aria-hidden="true"
@@ -256,10 +271,10 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="flex flex-col gap-3 pt-2">
+            <div className="mt-auto flex flex-col gap-3 pt-2">
               <Link
                 href="/devis"
-                className="hero-cta-primary group inline-flex min-h-[60px] w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-8 py-4 text-[17px] font-extrabold text-[#0E281C] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_32px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                className="hero-cta-primary group inline-flex min-h-[60px] w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-6 py-4 text-[17px] font-extrabold text-[#0E281C] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] hover:shadow-[0_0_32px_rgba(94,224,137,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 active:translate-y-0 active:scale-[0.97]"
               >
                 <span>Demander un devis</span>
                 <ArrowUpRight
@@ -271,7 +286,7 @@ export function Footer() {
                 href={COMPANY_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border-2 border-white bg-white px-8 py-3.5 text-[17px] font-extrabold text-[#0E281C] shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5EE089] hover:bg-[#5EE089] hover:shadow-[0_0_28px_rgba(94,224,137,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                className="group inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border-2 border-white bg-white px-6 py-3.5 text-[17px] font-extrabold text-[#0E281C] shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5EE089] hover:bg-[#5EE089] hover:shadow-[0_0_28px_rgba(94,224,137,0.4)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 active:translate-y-0 active:scale-[0.97]"
               >
                 <MessageCircle
                   strokeWidth={2.5}
@@ -286,7 +301,7 @@ export function Footer() {
 
       <div
         aria-hidden="true"
-        className="footer-wordmark pointer-events-none relative z-0 mt-4 select-none overflow-hidden px-2 text-center font-heading text-[clamp(3.6rem,13.2vw,12.5rem)] font-extrabold leading-[0.88] tracking-tight"
+        className="footer-wordmark pointer-events-none relative z-0 mt-8 select-none overflow-hidden px-2 text-center font-heading text-[clamp(3.6rem,13.2vw,12.5rem)] font-extrabold leading-[0.88] tracking-tight"
       >
         {"PROJEKTA".split("").map((letter, index) => (
           <span
