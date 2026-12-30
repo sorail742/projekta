@@ -150,12 +150,12 @@ export function IntroSection() {
                   INNOVATION • TECHNOLOGY • PROJECTS
                 </span>
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-                  <span className="inline-flex max-w-full flex-col gap-0.5 rounded-3xl bg-[#07151C]/90 px-5 py-3.5 text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:rounded-full sm:px-6">
+                  <span className="caption-pop inline-flex max-w-full flex-col gap-0.5 rounded-3xl bg-[#07151C]/90 px-5 py-3.5 text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:rounded-full sm:px-6">
                     <span className="text-base font-extrabold leading-snug sm:text-lg">
                       Concevoir, coder, former : le métier Projekta
                     </span>
                     <span className="text-[13px] font-semibold text-white/80 sm:text-sm">
-                      Illustration libre de droits (CC0), pas une photo de l&apos;équipe
+                      Photo libre de droits (CC0), pas notre équipe
                     </span>
                   </span>
                 </figcaption>

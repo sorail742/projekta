@@ -113,9 +113,9 @@ export default function AProposPage() {
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-            <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-full bg-ink/85 px-5 py-3 text-base font-bold text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:px-6 sm:text-lg">
+            <figcaption className="caption-pop absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-3xl bg-ink/85 px-5 py-3 text-base font-bold leading-snug text-white shadow-card backdrop-blur-sm sm:right-auto sm:bottom-7 sm:left-7 sm:rounded-full sm:px-6 sm:text-lg">
               <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
-              Illustration de nos domaines d&apos;intervention
+              Illustration : échange en bureau moderne
             </figcaption>
           </figure>
         </div>

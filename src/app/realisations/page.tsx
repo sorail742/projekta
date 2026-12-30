@@ -118,7 +118,7 @@ export default function RealisationsPage() {
                 </div>
               </div>
               <figcaption className="mt-5 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 text-[17px] font-bold leading-relaxed text-ink shadow-card">
-                Illustrations de nos domaines d&apos;intervention. Seules les
+                Ces visuels illustrent nos domaines. Seules les
                 réalisations réelles validées pour publication seront
                 présentées ici.
               </figcaption>

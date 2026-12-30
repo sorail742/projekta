@@ -24,22 +24,31 @@ interface FormationCardProps {
    avec flèche élastique façon Rive. Images déjà hébergées dans le
    dépôt, illustrations honnêtes du domaine — jamais présentées comme
    une session PROJEKTA. */
-const FORMATION_IMAGES: Record<string, { src: string; alt: string }> = {
+/* Cycle 94 : légende propre à chaque parcours, plus jamais la même
+   phrase répétée sur les quatre cartes. */
+const FORMATION_IMAGES: Record<
+  string,
+  { src: string; alt: string; caption: string }
+> = {
   "initiation-programmation": {
     src: "/images/apprendre-code-laptop.svg",
     alt: "Illustration : apprendre à coder sur un ordinateur portable, pas à pas",
+    caption: "Illustration : premiers pas en code",
   },
   "dev-web-fondations": {
     src: "/images/dev-mobile-android.svg",
     alt: "Illustration : développement mobile, code sur ordinateur et téléphone à côté",
+    caption: "Illustration : coder pour le mobile",
   },
   "web-moderne-react-next": {
     src: "/images/code-ruby-ecran.svg",
     alt: "Illustration : code d'une application web moderne en gros plan à l'écran",
+    caption: "Illustration : application web moderne",
   },
   "outils-numeriques-bureautique": {
     src: "/images/bureau-productivite.svg",
     alt: "Illustration : bureau organisé avec ordinateur, dossier et outils de productivité",
+    caption: "Illustration : bureau bien organisé",
   },
 };
 
@@ -68,8 +77,8 @@ export function FormationCard({ formation, index }: FormationCardProps) {
             >
               {number}
             </span>
-            <figcaption className="absolute bottom-5 left-5 rounded-full bg-ink/85 px-4 py-2 text-sm font-bold text-white backdrop-blur-sm">
-              Illustration du domaine
+            <figcaption className="caption-pop absolute bottom-5 left-5 max-w-[calc(100%-2.5rem)] rounded-3xl bg-ink/85 px-4 py-2 text-sm font-bold leading-snug text-white backdrop-blur-sm sm:rounded-full">
+              {image.caption}
             </figcaption>
           </figure>
         )}
