@@ -60,7 +60,7 @@ function PoleDetails({ service }: { service: ServiceItem }) {
           soulevement au survol, etat de repos visible, reduced-motion
           coupe les transitions via les regles globales. */}
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-full bg-ink py-2 pl-7 pr-2 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-primary-800 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary/50 motion-reduce:transition-none">
-        <span>Tout le détail du pôle</span>
+        <span>{POLE_DETAIL[service.id]}</span>
         <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-open:rotate-180 motion-reduce:transition-none">
           <ChevronDown className="h-5 w-5" strokeWidth={2.6} />
         </span>
@@ -105,6 +105,54 @@ const POLE_VISUALS: Record<string, { src: string; alt: string; position: string 
   },
 };
 
+/* Cycle 87 (animation, directive anti repetition de Sory) : chaque
+   pole a son propre libelle d'action et de detail, au lieu du meme
+   bouton recopie 5 fois et du meme detail recopie 4 fois. */
+const POLE_CTA: Record<string, string> = {
+  "dev-web-mobile": "Construire mon site ou mon app",
+  "graphisme-identite": "Créer mon identité visuelle",
+  "portfolio-presence": "Créer mon portfolio",
+  "reseaux-sociaux-comm": "Faire grandir mes réseaux",
+  "formations-informatique": "Choisir ma formation",
+};
+
+const POLE_DETAIL: Record<string, string> = {
+  "graphisme-identite": "Tout le détail : identité visuelle",
+  "portfolio-presence": "Tout le détail : portfolio et présence",
+  "reseaux-sociaux-comm": "Tout le détail : réseaux sociaux",
+  "formations-informatique": "Tout le détail : formations",
+};
+
+/* Guide par besoin propre a la page Services : la question du visiteur
+   mene au bon pole, sans recopier les titres detailles en dessous. */
+const BESOINS = [
+  {
+    question: "Un site ou une application à construire ?",
+    href: "#dev-web-mobile",
+    cardClass: "bg-primary-800",
+  },
+  {
+    question: "Une image de marque à créer ?",
+    href: "#graphisme-identite",
+    cardClass: "bg-secondary-800",
+  },
+  {
+    question: "Un portfolio qui vous représente ?",
+    href: "#portfolio-presence",
+    cardClass: "bg-ink",
+  },
+  {
+    question: "Des réseaux sociaux à faire vivre ?",
+    href: "#reseaux-sociaux-comm",
+    cardClass: "bg-primary-800",
+  },
+  {
+    question: "Des compétences à acquérir ?",
+    href: "#formations-informatique",
+    cardClass: "bg-secondary-800",
+  },
+];
+
 export default function ServicesPage() {
   const [featured, ...poles] = SERVICES_DATA;
 
@@ -146,24 +194,37 @@ export default function ServicesPage() {
         </figure>
         </div>
 
-        <nav
-          aria-label="Accès rapide aux pôles de services"
-          className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-        >
-          {SERVICES_DATA.map((service) => (
-            <a
-              key={service.id}
-              href={`#${service.id}`}
-              className="group flex min-h-14 items-center gap-3 rounded-2xl border-2 border-ink/10 bg-white px-4 py-3 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-primary hover:shadow-card active:scale-[0.98]"
-            >
-              <span aria-hidden="true" className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-[28px] font-extrabold leading-none tracking-tight text-transparent">
-                {service.number}
-              </span>
-              <span className="text-base font-extrabold leading-snug text-ink transition-colors duration-200 group-hover:text-primary-700">
-                {service.title}
-              </span>
-            </a>
-          ))}
+        {/* Cycle 87 (animation, directive anti repetition de Sory) :
+            l'acces rapide recopiait les 5 titres et numeros des poles
+            detailles juste en dessous (controle en ligne du
+            30 decembre 2026). Il devient le guide par besoin propre a
+            Services : 5 questions du visiteur en tuiles pleines aux
+            couleurs de la marque, cascade elastique facon Rive,
+            fleche qui avance au survol, etat de repos visible,
+            reduced-motion coupe tout. */}
+        <nav aria-label="Trouver le pôle selon votre besoin" className="mt-12">
+          <p className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-tight tracking-[-0.02em] text-ink">
+            Votre besoin, le bon pôle
+          </p>
+          <ul className="pole-pop-list mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {BESOINS.map(({ question, href, cardClass }) => (
+              <li key={href} className="h-full">
+                <a
+                  href={href}
+                  className={`group flex h-full min-h-28 flex-col justify-between gap-4 rounded-panel p-5 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 active:scale-[0.98] motion-reduce:transition-none ${cardClass}`}
+                >
+                  <span className="text-[19px] font-extrabold leading-snug">
+                    {question}
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={2.6}
+                    className="h-6 w-6 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-2 motion-reduce:transition-none"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </header>
 
@@ -197,7 +258,7 @@ export default function ServicesPage() {
                   aria-label={`Demander un accompagnement pour ${featured.title}`}
                   className="hero-cta-primary group inline-flex min-h-14 items-center justify-center gap-3 max-w-full text-center rounded-full bg-primary px-6 sm:px-9 py-4 text-base font-extrabold text-white shadow-[0_12px_36px_rgba(79,167,100,0.4)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:translate-y-0 active:scale-[0.97]"
                 >
-                  <span>Demander un accompagnement</span>
+                  <span>{POLE_CTA[featured.id]}</span>
                   <ArrowRight aria-hidden="true" strokeWidth={2.4} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
                 </Link>
               </div>
@@ -287,7 +348,7 @@ export default function ServicesPage() {
                       aria-label={`Demander un accompagnement pour ${service.title}`}
                       className="cta-fill cta-fill-ink group/link mt-9 inline-flex min-h-14 items-center justify-center gap-3 max-w-full text-center rounded-full border-2 border-ink bg-white px-6 sm:px-9 py-4 text-base font-extrabold text-ink transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.97]"
                     >
-                      <span>Demander un accompagnement</span>
+                      <span>{POLE_CTA[service.id]}</span>
                       <ArrowUpRight
                         aria-hidden="true"
                         strokeWidth={1.5}
@@ -342,7 +403,7 @@ export default function ServicesPage() {
           <ol className="pole-pop-list grid content-center gap-3.5">
             {[
               ["01", "Vous décrivez votre besoin", "En quelques minutes, sur la page devis."],
-              ["02", "Nous étudions votre projet", "Réponse sous 24h à 48h. Étude confidentielle."],
+              ["02", "Nous étudions votre projet", "Analyse de votre besoin et proposition adaptée, en toute confidentialité."],
               ["03", "Vous recevez votre devis", "Devis personnalisé, gratuit et sans engagement."],
             ].map(([num, titre, texte]) => (
               <li key={num} className="group/etape flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none">
