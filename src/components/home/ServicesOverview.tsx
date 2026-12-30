@@ -7,6 +7,18 @@ import { SERVICES_DATA } from "@/data/services";
 import { StaggerCard, StaggerGrid } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 91 (animation, accueil sans répétition, directive de Sory
+ * du 23 décembre, références Active Theory, Lusion, Rive adaptées).
+ * Avant, vu en ligne le 30 décembre 2026 : le même bouton
+ * « En savoir plus » fermait les cinq cartes des pôles sans dire
+ * sa destination, et les listes du pôle 01 restaient petites face
+ * au titre de section géant. Après : le pôle 01 reçoit son propre
+ * libellé « Voir nos sites et applications » comme chaque autre
+ * pôle le sien, titre et listes agrandis, cascade élastique façon
+ * Rive déjà en place conservée. État de repos visible,
+ * reduced-motion coupe tout, marges gauche droite inchangées,
+ * rien inventé.
+ *
  * Cycle 72 (design, références de Sory : Active Theory, Lusion,
  * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 23 décembre 2026, bureau 1920 px) : environ 140 à 150 px de noir
@@ -202,14 +214,14 @@ export function ServicesOverview() {
                 </span>
               </div>
 
-              <h3 className="relative mt-6 max-w-md text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              <h3 className="relative mt-6 max-w-md text-4xl font-extrabold leading-tight tracking-tight sm:text-[2.75rem]">
                 {featured.title}
               </h3>
-              <p className="relative mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+              <p className="relative mt-4 max-w-xl text-[17px] leading-relaxed text-white/85 sm:text-xl">
                 {featured.shortDescription}
               </p>
 
-              <ul className="pole-pop-list relative mt-7 grid gap-x-8 gap-y-3.5 border-t border-white/15 pt-6 text-[15px] font-semibold leading-relaxed text-white sm:grid-cols-2 sm:text-base">
+              <ul className="pole-pop-list relative mt-7 grid gap-x-8 gap-y-4 border-t border-white/15 pt-6 text-base font-semibold leading-relaxed text-white sm:grid-cols-2 sm:text-[17px]">
                 {featured.prestations.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
@@ -271,9 +283,9 @@ export function ServicesOverview() {
                 <Link
                   href={`/services#${featured.id}`}
                   aria-label={`En savoir plus sur notre offre ${featured.title}`}
-                  className="hero-cta-primary group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-[#5EE089] px-6 text-base font-extrabold text-[#0E281C] shadow-soft transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 sm:px-7"
+                  className="hero-cta-primary group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-[#5EE089] px-6 text-[17px] font-extrabold text-[#0E281C] shadow-soft transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5EE089]/50 sm:px-7"
                 >
-                  <span>En savoir plus</span>
+                  <span>Voir nos sites et applications</span>
                   <span
                     aria-hidden="true"
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/link:translate-x-1.5"

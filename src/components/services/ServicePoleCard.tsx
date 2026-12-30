@@ -38,16 +38,36 @@ function getServiceIcon(name: string) {
 
 function ItemList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3 text-base font-medium leading-relaxed text-ink/85">
+    <ul className="pole-pop-list space-y-3.5 text-[17px] font-semibold leading-relaxed text-ink">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2">
-          <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+        <li key={item} className="flex items-start gap-3">
+          <span aria-hidden="true" className="mt-[9px] h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-primary to-secondary" />
           <span>{item}</span>
         </li>
       ))}
     </ul>
   );
 }
+
+/* Cycle 91 (animation, accueil sans répétition, directive de Sory
+   du 23 décembre, références Active Theory, Lusion, Rive adaptées).
+   Avant, vu en ligne le 30 décembre 2026 : les cartes des pôles
+   02 à 05 répétaient les mêmes surtitres « Prestations clés » et
+   « Atouts clés » huit fois, listes petites et pâles, vide blanc
+   sous les atouts, et le même bouton « En savoir plus » sur les
+   cinq cartes. Après : surtitres répétés retirés, prestations en
+   grandes lignes pleines qui pop en cascade élastique façon Rive
+   (pole-pop-list), écritures agrandies partout pour remplir la
+   carte, chaque pôle reçoit son propre libellé de bouton qui dit
+   sa destination. État de repos visible, reduced-motion coupe
+   tout, marges gauche droite inchangées, rien inventé. */
+const POLE_ACTION_LABELS: Record<string, string> = {
+  "dev-web-mobile": "Voir nos sites et applications",
+  "graphisme-identite": "Voir notre création graphique",
+  "portfolio-presence": "Voir nos portfolios",
+  "reseaux-sociaux-comm": "Voir nos réseaux sociaux",
+  "formations-informatique": "Voir nos formations",
+};
 
 
 /* Cycle 64 (design, références de Sory : Active Theory, Lusion,
@@ -147,37 +167,29 @@ export function ServicePoleCard({
         </figure>
       )}
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-      <h2 className="text-[28px] font-extrabold leading-[1.12] tracking-tight text-ink">
+      <div className="flex flex-1 flex-col p-7 sm:p-8">
+      <h2 className="text-[2rem] font-extrabold leading-[1.12] tracking-tight text-ink">
         {service.title}
       </h2>
-      <p className="mt-3 text-base font-medium leading-relaxed text-ink/80 sm:text-[17px]">
+      <p className="mt-4 text-[17px] font-medium leading-relaxed text-ink/80 sm:text-lg">
         {detailed ? service.fullDescription : service.shortDescription}
       </p>
 
-      <div className="mt-5 border-t border-ink/10 pt-4">
-        <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-primary-700"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" />
-          Prestations clés
-        </h3>
-        <div className="mt-3">
-          <ItemList items={visiblePrestations} />
-        </div>
+      <div className="mt-6 border-t-2 border-ink/10 pt-5">
+        <ItemList items={visiblePrestations} />
       </div>
 
       {!detailed && (
-        <div className="mt-5 border-t border-ink/10 pt-4">
-          <h3 className="flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.16em] text-primary-700"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-primary to-secondary" />
-            Atouts clés
-          </h3>
-          <ul className="pole-benefits mt-3 grid gap-2.5">
+        <div className="mt-6">
+          <ul className="pole-benefits grid gap-3">
             {service.benefits.slice(0, 2).map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-2xl bg-primary-50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+                className="flex items-start gap-3 rounded-2xl bg-primary-50 px-5 py-4 text-base font-semibold leading-relaxed text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white"
                 >
                   <Check className="h-4 w-4" strokeWidth={3} />
                 </span>
@@ -238,9 +250,9 @@ export function ServicePoleCard({
               ? `Demander un accompagnement pour ${service.title}`
               : `En savoir plus sur notre offre ${service.title}`
           }
-          className="cta-fill cta-fill-green group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-ink px-6 text-base font-extrabold text-white shadow-card transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-[#0E281C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+          className="cta-fill cta-fill-green group/link flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-ink px-6 text-[17px] font-extrabold text-white shadow-card transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-[#0E281C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
         >
-          <span>{detailed ? "Demander un accompagnement" : "En savoir plus"}</span>
+          <span>{detailed ? "Demander un accompagnement" : (POLE_ACTION_LABELS[service.id] ?? "En savoir plus")}</span>
           <span
             aria-hidden="true"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/link:translate-x-1.5 group-hover/link:scale-110"
