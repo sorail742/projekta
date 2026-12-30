@@ -7,7 +7,6 @@ import {
   Sparkles,
   TrendingUp,
   Headphones,
-  Check,
   ArrowRight,
 } from "lucide-react";
 import Image from "next/image";
@@ -16,6 +15,20 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 90 (design, accueil sans répétition, directive de Sory du
+ * 23 décembre, références Active Theory, Lusion, Rive adaptées).
+ * Avant, vu en ligne le 30 décembre 2026 : les cinq cartes
+ * Engagement redisaient leur description en deux pastilles pleine
+ * largeur à coche ayant l'apparence de boutons non cliquables,
+ * surtitres présents sur deux cartes seulement, et le bandeau
+ * Promesse répétait ses trois publics en pastilles indiscernables
+ * du bouton Notre vision. Après : pastilles copiées retirées des
+ * cinq cartes et de la Promesse, surtitres incohérents retirés,
+ * écritures agrandies partout, barre de marque ancrée en bas de
+ * chaque carte, Promesse en pleine largeur avec citation géante
+ * et un seul vrai bouton. État de repos visible, reduced-motion
+ * coupe tout, marges gauche droite inchangées, rien inventé.
+ *
  * Cycle 70 (design, références de Sory : Active Theory, Lusion, Rive —
  * logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 23 décembre 2026, 1920 px) : la grande photo Engagement, portrait
@@ -50,41 +63,6 @@ import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/Scro
  * Textes et liens inchangés, aucun contenu inventé. La photo est une
  * illustration libre CC0 hébergée dans le dépôt, pas une réalisation.
  */
-function ProofCards({
-  items,
-  tone,
-  columns = false,
-}: {
-  items: string[];
-  tone: "green" | "blue";
-  columns?: boolean;
-}) {
-  return (
-    <ul
-      className={`pole-pop-list mt-8 grid gap-2.5 border-t border-ink/[0.08] pt-6 ${
-        columns ? "sm:grid-cols-2" : ""
-      }`}
-    >
-      {items.map((item) => (
-        <li
-          key={item}
-          className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[15px] font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${
-            tone === "green" ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
-          >
-            <Check className="h-4 w-4" strokeWidth={3} />
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function WhyUsSection() {
   return (
     <section className="py-16 sm:py-14 lg:py-16 bg-white border-b border-ink/5 relative overflow-hidden">
@@ -135,7 +113,7 @@ export function WhyUsSection() {
             <div className="h-full group relative rounded-[1.75rem] bg-[#F7F8FA] p-8 sm:p-10 border border-ink/10 shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-ink/[0.08]">
-                  <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
+                  <div className="h-16 w-16 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <Layers strokeWidth={2} className="h-7 w-7" />
                   </div>
                   <span aria-hidden="true" className="text-6xl sm:text-7xl font-extrabold text-primary-700 tracking-tighter select-none">
@@ -144,26 +122,15 @@ export function WhyUsSection() {
                 </div>
 
                 <div className="pt-6">
-                  <span className="tagline-label text-primary-700 text-[13px] sm:text-sm block mb-3 font-extrabold">
-                    Approche pragmatique
-                  </span>
-                  <h3 className="text-[1.75rem] sm:text-4xl font-extrabold text-ink leading-[1.12] tracking-[-0.01em] [word-spacing:0.04em]">
+                  <h3 className="text-[2rem] sm:text-[2.75rem] font-extrabold text-ink leading-[1.1] tracking-[-0.01em] [word-spacing:0.04em]">
                     Solutions rigoureusement adaptées à vos <span className="text-primary-700">besoins réels</span>
                   </h3>
-                  <p className="mt-4 text-base sm:text-lg text-ink-muted leading-relaxed font-medium">
+                  <p className="mt-5 text-lg sm:text-xl text-ink-muted leading-relaxed font-medium">
                     Nous rejetons catégoriquement les modèles génériques et les surcoûts injustifiés. Chaque architecture logicielle et chaque identité visuelle est conçue sur mesure pour répondre exactement à vos objectifs d&apos;affaires, sans complexité superflue.
                   </p>
                 </div>
               </div>
-
-              <ProofCards
-                tone="green"
-                columns
-                items={[
-                  "Aucun coût caché ni superflu",
-                  "Code maintenable et documenté",
-                ]}
-              />
+              <span aria-hidden="true" className="mt-8 block h-2 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:w-40" />
             </div>
           </StaggerCard>
 
@@ -172,7 +139,7 @@ export function WhyUsSection() {
             <div className="h-full group relative rounded-[1.75rem] bg-white p-8 sm:p-10 border border-ink/10 shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-ink/[0.08]">
-                  <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
+                  <div className="h-16 w-16 rounded-2xl bg-secondary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <HeartHandshake strokeWidth={2} className="h-7 w-7" />
                   </div>
                   <span aria-hidden="true" className="text-6xl sm:text-7xl font-extrabold text-secondary-700 tracking-tighter select-none">
@@ -181,25 +148,15 @@ export function WhyUsSection() {
                 </div>
 
                 <div className="pt-6">
-                  <span className="tagline-label text-secondary-700 text-[13px] sm:text-sm block mb-3 font-extrabold">
-                    Proximité & Conseil
-                  </span>
-                  <h3 className="text-2xl sm:text-[1.75rem] font-extrabold text-ink leading-[1.15] tracking-[-0.01em] [word-spacing:0.04em]">
+                  <h3 className="text-[1.75rem] sm:text-[2.125rem] font-extrabold text-ink leading-[1.15] tracking-[-0.01em] [word-spacing:0.04em]">
                     Accompagnement dédié pas à pas
                   </h3>
-                  <p className="mt-3 text-base sm:text-[17px] text-ink-muted leading-relaxed font-medium">
+                  <p className="mt-4 text-lg sm:text-[19px] text-ink-muted leading-relaxed font-medium">
                     Un interlocuteur unique et disponible vous guide de l&apos;expression initiale de vos besoins jusqu&apos;à la livraison finale et la formation de vos équipes.
                   </p>
                 </div>
               </div>
-
-              <ProofCards
-                tone="blue"
-                items={[
-                  "Interlocuteur dédié à chaque étape",
-                  "Formation de vos équipes à la livraison",
-                ]}
-              />
+              <span aria-hidden="true" className="mt-8 block h-2 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:w-40" />
             </div>
           </StaggerCard>
 
@@ -208,7 +165,7 @@ export function WhyUsSection() {
             <div className="h-full group relative rounded-[1.75rem] bg-white p-8 border border-ink/10 shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="flex items-center justify-between pb-5 border-b border-ink/[0.08]">
-                  <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
+                  <div className="h-16 w-16 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <Sparkles strokeWidth={2} className="h-7 w-7" />
                   </div>
                   <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-primary-700 tracking-tighter select-none">
@@ -217,22 +174,15 @@ export function WhyUsSection() {
                 </div>
 
                 <div className="pt-5">
-                  <h3 className="text-[1.375rem] font-extrabold text-ink leading-[1.18] tracking-[-0.01em] [word-spacing:0.04em]">
+                  <h3 className="text-[1.625rem] sm:text-[1.75rem] font-extrabold text-ink leading-[1.15] tracking-[-0.01em] [word-spacing:0.04em]">
                     Créativité & Sens esthétique
                   </h3>
-                  <p className="mt-3 text-base text-ink-muted leading-relaxed font-medium">
+                  <p className="mt-4 text-lg text-ink-muted leading-relaxed font-medium">
                     Nous marions les tendances visuelles contemporaines aux technologies les plus fiables pour valoriser votre crédibilité auprès de vos partenaires.
                   </p>
                 </div>
               </div>
-
-              <ProofCards
-                tone="green"
-                items={[
-                  "Design unique et soigné",
-                  "Crédibilité valorisée auprès de vos partenaires",
-                ]}
-              />
+              <span aria-hidden="true" className="mt-8 block h-2 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:w-40" />
             </div>
           </StaggerCard>
 
@@ -241,7 +191,7 @@ export function WhyUsSection() {
             <div className="h-full group relative rounded-[1.75rem] bg-white p-8 border border-ink/10 shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="flex items-center justify-between pb-5 border-b border-ink/[0.08]">
-                  <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
+                  <div className="h-16 w-16 rounded-2xl bg-secondary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <TrendingUp strokeWidth={2} className="h-7 w-7" />
                   </div>
                   <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-secondary-700 tracking-tighter select-none">
@@ -250,22 +200,15 @@ export function WhyUsSection() {
                 </div>
 
                 <div className="pt-5">
-                  <h3 className="text-[1.375rem] font-extrabold text-ink leading-[1.18] tracking-[-0.01em] [word-spacing:0.04em]">
+                  <h3 className="text-[1.625rem] sm:text-[1.75rem] font-extrabold text-ink leading-[1.15] tracking-[-0.01em] [word-spacing:0.04em]">
                     Impact & Rentabilité réelle
                   </h3>
-                  <p className="mt-3 text-base text-ink-muted leading-relaxed font-medium">
+                  <p className="mt-4 text-lg text-ink-muted leading-relaxed font-medium">
                     Acquisition de prospects, clarté des messages, conversion client : chaque élément livré est pensé comme un investissement productif.
                   </p>
                 </div>
               </div>
-
-              <ProofCards
-                tone="blue"
-                items={[
-                  "Mesure de performance concrète",
-                  "Des messages clairs qui convertissent",
-                ]}
-              />
+              <span aria-hidden="true" className="mt-8 block h-2 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:w-40" />
             </div>
           </StaggerCard>
 
@@ -274,7 +217,7 @@ export function WhyUsSection() {
             <div className="h-full group relative rounded-[1.75rem] bg-white p-8 border border-ink/10 shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="flex items-center justify-between pb-5 border-b border-ink/[0.08]">
-                  <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
+                  <div className="h-16 w-16 rounded-2xl bg-primary flex items-center justify-center text-white shadow-card group-hover:scale-110 transition-transform duration-300">
                     <Headphones strokeWidth={2} className="h-7 w-7" />
                   </div>
                   <span aria-hidden="true" className="text-5xl sm:text-6xl font-extrabold text-primary-700 tracking-tighter select-none">
@@ -283,74 +226,45 @@ export function WhyUsSection() {
                 </div>
 
                 <div className="pt-5">
-                  <h3 className="text-[1.375rem] font-extrabold text-ink leading-[1.18] tracking-[-0.01em] [word-spacing:0.04em]">
+                  <h3 className="text-[1.625rem] sm:text-[1.75rem] font-extrabold text-ink leading-[1.15] tracking-[-0.01em] [word-spacing:0.04em]">
                     Écoute active & Réactivité
                   </h3>
-                  <p className="mt-3 text-base text-ink-muted leading-relaxed font-medium">
+                  <p className="mt-4 text-lg text-ink-muted leading-relaxed font-medium">
                     Nous prenons le temps de comprendre vos contraintes sectorielles avant de proposer quoi que ce soit.
                   </p>
                 </div>
               </div>
-
-              <ProofCards
-                tone="green"
-                items={[
-                  "Vos contraintes sectorielles comprises",
-                  "Une écoute réelle avant chaque proposition",
-                ]}
-              />
+              <span aria-hidden="true" className="mt-8 block h-2 w-24 rounded-full bg-gradient-to-r from-[#2E7D46] to-[#3D74AC] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:w-40" />
             </div>
           </StaggerCard>
 
           {/* CARTE 6 (Bannière Promesse PROJEKTA en noir doux #1A1A1A - span 12 cols pleine largeur) */}
           <StaggerCard className="lg:col-span-12">
-            <div className="rounded-[2rem] bg-[#07151C] text-white p-8 sm:p-12 lg:p-14 border border-white/10 shadow-card flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+            <div className="rounded-[2rem] bg-[#07151C] text-white p-8 sm:p-12 lg:p-14 border border-white/10 shadow-card relative overflow-hidden">
               {/* Liseré de filigrane discret */}
               <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
-              <div className="relative z-10 max-w-3xl">
+              <div className="relative z-10">
                 <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[#5EE089] tagline-label text-[13px] font-extrabold mb-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                   <span>La promesse PROJEKTA</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
                 </div>
-                <h3 className="text-3xl sm:text-[3.2rem] font-extrabold text-white leading-[1.12] tracking-[-0.01em] [word-spacing:0.04em]">
+                <h3 className="max-w-5xl text-4xl sm:text-[3.75rem] font-extrabold text-white leading-[1.08] tracking-[-0.01em] [word-spacing:0.04em]">
                   « Faire du numérique un levier de croissance accessible, élégant et crédible. »
                 </h3>
-                <p className="mt-4 text-base sm:text-lg text-white/85 leading-relaxed font-medium">
+                <p className="mt-6 max-w-3xl text-lg sm:text-xl text-white/85 leading-relaxed font-medium">
                   Que vous soyez un jeune créateur, une PME établie ou une institution, nous mettons le même niveau d&apos;exigence dans chacun de nos partenariats.
                 </p>
               </div>
 
-              <div className="relative z-10 flex w-full flex-col gap-3 md:w-[22rem] shrink-0">
-                <ul className="pole-pop-list grid gap-2.5">
-                  {[
-                    "Jeune créateur",
-                    "PME établie",
-                    "Institution",
-                  ].map((publicVise) => (
-                    <li
-                      key={publicVise}
-                      className="flex items-center gap-3 rounded-2xl bg-white/[0.08] px-5 py-3.5 text-base font-extrabold text-white ring-1 ring-white/15 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C]"
-                      >
-                        <Check className="h-4 w-4" strokeWidth={3} />
-                      </span>
-                      <span>{publicVise}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/a-propos"
-                  className="hero-cta-primary group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-9 py-4 text-base font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
-                >
-                  <span>Notre vision</span>
-                  <ArrowRight strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
-                </Link>
-              </div>
+              <Link
+                href="/a-propos"
+                className="hero-cta-primary group relative z-10 mt-9 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#5EE089] px-10 py-4 text-lg font-extrabold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97] sm:w-auto"
+              >
+                <span>Notre vision</span>
+                <ArrowRight strokeWidth={2.5} className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </Link>
             </div>
           </StaggerCard>
         </StaggerGrid>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, GraduationCap, Layers, Palette } from "lucide-react";
+import { ArrowRight, GraduationCap, Layers, Palette } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 import {
   ScrollReveal,
@@ -12,10 +12,6 @@ import { MaskedTitle } from "@/components/common/SectionHeader";
 const COMMITMENTS = [
   {
     title: "Conception sur mesure",
-    proofs: [
-      "Adapté à vos besoins réels",
-      "Sans complexité superflue",
-    ],
     description:
       "Des solutions techniques qui s'adaptent à vos besoins réels, sans complexité superflue.",
     icon: Layers,
@@ -26,10 +22,6 @@ const COMMITMENTS = [
   },
   {
     title: "Valorisation de marque",
-    proofs: [
-      "La confiance de vos partenaires",
-      "La confiance de vos clients",
-    ],
     description:
       "Une image de prestige pour gagner la confiance immédiate de vos partenaires et clients.",
     icon: Palette,
@@ -40,10 +32,6 @@ const COMMITMENTS = [
   },
   {
     title: "Montée en compétences",
-    proofs: [
-      "Des formations pragmatiques",
-      "Accessible à tous les profils",
-    ],
     description:
       "Des formations pragmatiques pour rendre le numérique accessible à tous les profils.",
     icon: GraduationCap,
@@ -55,6 +43,16 @@ const COMMITMENTS = [
 ];
 
 /**
+ * Cycle 90 (design, accueil sans répétition, directive de Sory du
+ * 23 décembre, références Active Theory, Lusion, Rive adaptées).
+ * Avant, vu en ligne le 30 décembre 2026 : chaque carte À propos
+ * redit sa description en deux pastilles pleine largeur à coche,
+ * même forme et même taille que le vrai bouton juste dessous, on
+ * lit trois boutons empilés dont deux non cliquables. Après :
+ * pastilles copiées retirées des trois cartes, place rendue aux
+ * écritures, icône 80 px, titre 34 px, description 20 px, bouton
+ * ancré en bas. État de repos visible, reduced-motion coupe tout,
+ * marges gauche droite inchangées, rien inventé.
  * Cycle 79 (animation, accueil, références de Sory : Active Theory,
  * Lusion, Rive, logiques adaptées, aucun design copié) : les trois
  * cartes Conception, Valorisation et Montée en compétences deviennent
@@ -167,43 +165,27 @@ export function IntroSection() {
         </div>
 
         <StaggerGrid as="ul" className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
-          {COMMITMENTS.map(({ title, description, proofs, icon: Icon, iconClassName, href, linkLabel, buttonClassName }, index) => (
+          {COMMITMENTS.map(({ title, description, icon: Icon, iconClassName, href, linkLabel, buttonClassName }) => (
             <StaggerCard
               as="li"
               key={title}
-              className="group flex h-full flex-col rounded-[1.75rem] border-2 border-ink/15 bg-white p-8 shadow-[0_18px_44px_-18px_rgba(7,21,28,0.35)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_32px_60px_-20px_rgba(7,21,28,0.45)] sm:p-9"
+              className="group flex h-full flex-col rounded-[1.75rem] border-2 border-ink/15 bg-white p-9 shadow-[0_18px_44px_-18px_rgba(7,21,28,0.35)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_32px_60px_-20px_rgba(7,21,28,0.45)] sm:p-10"
             >
               <span
-                className={`flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 ${iconClassName}`}
+                className={`flex h-20 w-20 items-center justify-center rounded-3xl text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 ${iconClassName}`}
               >
-                <Icon aria-hidden="true" className="h-8 w-8" strokeWidth={2} />
+                <Icon aria-hidden="true" className="h-10 w-10" strokeWidth={2} />
               </span>
-              <span className="mt-6 block text-2xl font-extrabold leading-snug tracking-tight text-ink sm:text-[1.75rem]">
+              <span className="mt-7 block text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-[2.125rem]">
                 {title}
               </span>
-              <span className="mt-3 block text-lg font-medium leading-relaxed text-ink/80">
+              <span className="mt-4 block text-xl font-medium leading-relaxed text-ink/80">
                 {description}
               </span>
               <div className="mt-auto pt-7">
-                <ul className="pole-pop-list grid gap-2.5">
-                  {proofs.map((proof) => (
-                    <li
-                      key={proof}
-                      className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-base font-extrabold leading-snug text-ink ring-1 ring-ink/10 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#DFF2E4]" : "bg-[#DCEAF6]"}`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
-                      >
-                        <Check className="h-4 w-4" strokeWidth={3} />
-                      </span>
-                      <span>{proof}</span>
-                    </li>
-                  ))}
-                </ul>
                 <Link
                   href={href}
-                  className={`group/btn mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 ${buttonClassName}`}
+                  className={`group/btn flex min-h-14 w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 ${buttonClassName}`}
                 >
                   <span>{linkLabel}</span>
                   <ArrowRight
