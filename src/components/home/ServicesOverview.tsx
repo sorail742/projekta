@@ -86,22 +86,63 @@ export function ServicesOverview() {
               layout="stack"
               className="mb-0"
             />
-            <nav aria-label="Sommaire des 5 pôles" className="mt-8">
-              <ul className="pole-pop-list grid gap-3 sm:grid-cols-2">
-                {SERVICES_DATA.slice(0, 5).map((pole) => (
-                  <li key={pole.id}>
+            <nav aria-label="Par où commencer selon votre besoin" className="mt-8">
+              {/* Cycle 85 (animation, directive anti repetition de
+                  Sory) : le sommaire recopiait les 5 titres juste au
+                  dessus des 5 memes cartes, apres le bandeau sous le
+                  hero. Il devient le guide propre a la section : le
+                  besoin du visiteur d'abord, en cascade elastique
+                  facon Rive, chaque ligne mene au pole concerne sur
+                  la page Services. Etat de repos visible,
+                  reduced-motion coupe tout, rien invente. */}
+              <p className="text-base font-extrabold uppercase tracking-[0.16em] text-primary-700">
+                Par où commencer ?
+              </p>
+              <ul className="pole-pop-list mt-4 grid gap-3">
+                {[
+                  {
+                    need: "Vendre ou présenter votre activité en ligne",
+                    detail: "Site, boutique ou application, on construit l'outil",
+                    href: "/services#dev-web-mobile",
+                    badge: "bg-[#2E7D46]",
+                  },
+                  {
+                    need: "Être reconnu et inspirer confiance",
+                    detail: "Logo, identité et présence qui vous ressemblent",
+                    href: "/services#graphisme-identite",
+                    badge: "bg-[#3D74AC]",
+                  },
+                  {
+                    need: "Faire grandir votre audience",
+                    detail: "Contenus et réseaux sociaux qui font rayonner la marque",
+                    href: "/services#reseaux-sociaux-comm",
+                    badge: "bg-[#2E7D46]",
+                  },
+                  {
+                    need: "Monter en compétences, vous ou votre équipe",
+                    detail: "Formations pratiques, du premier pas au code",
+                    href: "/formations",
+                    badge: "bg-[#3D74AC]",
+                  },
+                ].map(({ need, detail, href, badge }) => (
+                  <li key={need}>
                     <Link
-                      href={`/services#${pole.id}`}
-                      className="group flex min-h-14 items-center gap-3.5 rounded-2xl bg-white px-5 py-3.5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 active:scale-[0.98]"
+                      href={href}
+                      className="group flex min-h-14 items-center gap-4 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 active:scale-[0.98] motion-reduce:transition-none"
                     >
                       <span
                         aria-hidden="true"
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-[15px] font-extrabold text-white shadow-soft"
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 ${badge}`}
                       >
-                        {pole.number}
+                        <Check aria-hidden="true" strokeWidth={2.6} className="h-5 w-5" />
                       </span>
-                      <span className="text-base font-extrabold leading-snug text-ink">
-                        {pole.title}
+                      <span>
+                        <span className="block text-lg font-extrabold leading-snug text-ink">
+                          {need}
+                        </span>
+                        <span className="mt-0.5 block text-base font-medium leading-snug text-ink/80">
+                          {detail}
+                        </span>
                       </span>
                       <ArrowRight
                         aria-hidden="true"
@@ -111,22 +152,6 @@ export function ServicesOverview() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    href="/devis"
-                    className="group flex min-h-14 items-center gap-3.5 rounded-2xl bg-ink px-5 py-3.5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 active:scale-[0.98]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110"
-                    >
-                      <ArrowRight aria-hidden="true" strokeWidth={2.5} className="h-5 w-5" />
-                    </span>
-                    <span className="text-base font-extrabold leading-snug text-white">
-                      Un projet en tête ? Demander un devis
-                    </span>
-                  </Link>
-                </li>
               </ul>
             </nav>
           </div>

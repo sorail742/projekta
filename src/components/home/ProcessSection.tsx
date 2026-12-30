@@ -3,7 +3,9 @@ import {
   ArrowRight,
   Check,
   Code,
+  Eye,
   FileCheck,
+  GraduationCap,
   MessageSquare,
   Rocket,
   Search,
@@ -133,26 +135,55 @@ export function ProcessSection() {
                 className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl"
               />
               <p className="relative text-base font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
-                Votre parcours en un coup d&apos;œil
+                Vous gardez la main
               </p>
-              <ol className="pole-pop-list relative mt-5 flex flex-col gap-2.5">
-                {STEPS.map(({ step, title }, index) => (
+              {/* Cycle 85 (animation, directive anti repetition de
+                  Sory) : ce panneau listait les 5 etapes juste au
+                  dessus des 5 memes cartes. Il dit maintenant ce
+                  que le client valide lui meme, en cascade elastique
+                  facon Rive, contenu repris des etapes sans recopier
+                  leurs titres. Etat de repos visible,
+                  reduced-motion coupe tout, rien invente. */}
+              <ul className="pole-pop-list relative mt-5 flex flex-col gap-3">
+                {[
+                  {
+                    icon: FileCheck,
+                    title: "Un prix et un calendrier avant de réaliser",
+                    detail: "Proposition détaillée et devis transparent, rien ne démarre sans votre accord",
+                    badge: "bg-[#2E7D46]",
+                  },
+                  {
+                    icon: Eye,
+                    title: "Vous voyez, vous validez, on avance",
+                    detail: "Des points d'avancement réguliers, chaque étape validée par vous",
+                    badge: "bg-[#3D74AC]",
+                  },
+                  {
+                    icon: GraduationCap,
+                    title: "Vous repartez autonome",
+                    detail: "Formation pratique à la prise en main de vos outils à la livraison",
+                    badge: "bg-[#2E7D46]",
+                  },
+                ].map(({ icon: Icon, title, detail, badge }) => (
                   <li
-                    key={step}
-                    className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.12] px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+                    key={title}
+                    className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/[0.12] px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none"
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white shadow-soft ${
-                        index % 2 === 0 ? "bg-[#2E7D46]" : "bg-[#3D74AC]"
-                      }`}
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-soft ${badge}`}
                     >
-                      {step}
+                      <Icon aria-hidden="true" strokeWidth={2} className="h-6 w-6" />
                     </span>
-                    <span className="text-xl font-extrabold leading-snug">{title}</span>
+                    <span>
+                      <span className="block text-xl font-extrabold leading-snug">{title}</span>
+                      <span className="mt-1 block text-base font-medium leading-relaxed text-white/85">
+                        {detail}
+                      </span>
+                    </span>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
           </div>
         </ScrollReveal>
