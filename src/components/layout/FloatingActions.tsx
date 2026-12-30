@@ -44,7 +44,7 @@ export function FloatingActions() {
       href={COMPANY_INFO.whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-card ring-4 ring-white transition-colors hover:bg-primary-hover sm:bottom-6 sm:right-6"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-card ring-4 ring-white transition-colors hover:bg-primary-hover sm:bottom-6 sm:right-6"
       aria-label="Échangez directement avec notre équipe sur WhatsApp !"
       title="Échangez directement avec notre équipe sur WhatsApp !"
     >

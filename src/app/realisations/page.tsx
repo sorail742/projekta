@@ -308,7 +308,7 @@ export default function RealisationsPage() {
                 </Link>
                 <p className="mt-4 text-center text-base font-bold text-ink/80">
                   Vous préférez échanger d&apos;abord ?{" "}
-                  <Link href="/contact" className="font-extrabold text-primary-700 underline decoration-2 underline-offset-4 hover:text-primary-800">
+                  <Link href="/contact" className="inline-block py-2 font-extrabold text-primary-700 underline decoration-2 underline-offset-4 hover:text-primary-800">
                     Écrivez nous
                   </Link>
                 </p>

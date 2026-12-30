@@ -100,7 +100,7 @@ export default function DevisPage() {
                 Le cadrage de votre projet, avant l&apos;estimation
               </figcaption>
             </div>
-            <p className="mt-5 text-right text-sm font-semibold text-ink-muted">
+            <p className="mt-5 px-1 text-right text-sm font-semibold text-ink-muted">
               Illustration libre de droits (CC0), pas une photo d&apos;équipe PROJEKTA
             </p>
           </figure>

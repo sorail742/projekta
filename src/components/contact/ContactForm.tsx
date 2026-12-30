@@ -156,7 +156,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="name"
-                className="tagline-label text-[11px] text-ink block font-semibold"
+                className="tagline-label text-[13px] text-ink block font-semibold"
               >
                 Nom complet <span className="text-primary">*</span>
               </label>
@@ -177,7 +177,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="email"
-                className="tagline-label text-[11px] text-ink block font-semibold"
+                className="tagline-label text-[13px] text-ink block font-semibold"
               >
                 Adresse e-mail <span className="text-primary">*</span>
               </label>
@@ -200,7 +200,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="phone"
-                className="tagline-label text-[11px] text-ink block font-semibold"
+                className="tagline-label text-[13px] text-ink block font-semibold"
               >
                 Numéro de téléphone
               </label>
@@ -220,7 +220,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="service"
-                className="tagline-label text-[11px] text-ink block font-semibold"
+                className="tagline-label text-[13px] text-ink block font-semibold"
               >
                 Service recherché
               </label>
@@ -244,7 +244,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="subject"
-              className="tagline-label text-[11px] text-ink block font-semibold"
+              className="tagline-label text-[13px] text-ink block font-semibold"
             >
               Objet de la demande
             </label>
@@ -263,7 +263,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="message"
-              className="tagline-label text-[11px] text-ink block font-semibold"
+              className="tagline-label text-[13px] text-ink block font-semibold"
             >
               Description de votre projet ou question <span className="text-primary">*</span>
             </label>
