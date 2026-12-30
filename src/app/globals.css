@@ -39,6 +39,14 @@
     height: auto;
   }
 
+  /* Cycle 93 mobile complet : un enfant de grille ne doit jamais
+     imposer sa largeur de contenu minimum et pousser la page hors
+     de l'écran (vu à 320px sur accueil, Services, À propos, Devis
+     et pages légales : contenu coupé à droite, masqué par le clip). */
+  .grid > * {
+    min-width: 0;
+  }
+
   /* Cycle 56 responsivité : aucun mot long (e-mail, URL, nom de domaine)
      ne doit pousser la page hors de l'écran sur mobile. */
   p,
@@ -109,7 +117,9 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.22em;
-    font-size: 0.6875rem; /* 11px */
+    /* Pas de font-size ici : cycle 93 mobile, la taille 11px imposée
+       écrasait les tailles prévues (13 à 16px) de tous les surtitres
+       et badges, illisibles sur téléphone. Chaque usage déclare sa taille. */
   }
 
   /* Ligne fine de démarcation 1px */
@@ -922,7 +932,7 @@
 }
 .loader-baseline {
   margin-top: 0.9rem;
-  font-size: clamp(0.72rem, 2.6vw, 0.95rem);
+  font-size: clamp(0.8rem, 2.6vw, 0.95rem);
   font-weight: 800;
   letter-spacing: 0.32em;
   color: rgba(255, 255, 255, 0.82);

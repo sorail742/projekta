@@ -47,7 +47,7 @@ export function HeroSection() {
         <div className="flex max-w-[40rem] flex-col space-y-8 text-left sm:space-y-9 lg:col-span-6">
           <div className="hero-enter hero-enter-1 flex items-center gap-4">
             <span aria-hidden="true" className="hero-rule h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
-            <span className="tagline-label text-[13px] font-extrabold uppercase tracking-[0.22em] text-white sm:text-sm">
+            <span className="tagline-label text-xs font-extrabold uppercase tracking-[0.05em] text-white min-[400px]:text-[13px] min-[400px]:tracking-[0.22em] sm:text-sm">
               INNOVATION · TECHNOLOGY · PROJECTS
             </span>
           </div>

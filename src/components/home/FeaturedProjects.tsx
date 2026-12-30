@@ -115,7 +115,7 @@ export function FeaturedProjects() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 384px"
                       className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 rounded-full border border-ink/10 bg-white/95 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-ink shadow-soft">
+                    <span className="absolute left-4 top-4 rounded-full border border-ink/10 bg-white/95 px-3.5 py-2 text-[13px] font-bold uppercase tracking-wider text-ink shadow-soft">
                       {project.categoryLabel}
                     </span>
                   </div>

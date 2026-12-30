@@ -107,7 +107,7 @@ export function LegalPageShell({
 
       {/* Corps juridique inchangé, échelle typographique au niveau du site */}
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="space-y-6 text-[17px] font-medium leading-[1.75] text-ink/80 sm:text-lg [&_a]:font-extrabold [&_a]:text-primary-700 [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_h2]:mb-5 [&_h2]:text-[clamp(1.55rem,3vw,2rem)] [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] [&_h2]:text-ink [&_li]:pl-1 [&_section]:rounded-panel [&_section]:border [&_section]:border-ink/[0.08] [&_section]:bg-white [&_section]:p-7 [&_section]:shadow-card [&_section]:transition [&_section]:duration-300 hover:[&_section]:-translate-y-1 hover:[&_section]:shadow-card-hover sm:[&_section]:p-10 [&_strong]:font-extrabold [&_strong]:text-ink [&_ul]:mt-4">
+        <div className="space-y-6 text-[17px] font-medium leading-[1.75] text-ink/80 sm:text-lg [&_a]:font-extrabold [&_a]:text-primary-700 [&_a]:py-1.5 [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_h2]:mb-5 [&_h2]:text-[clamp(1.55rem,3vw,2rem)] [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] [&_h2]:text-ink [&_li]:pl-1 [&_section]:rounded-panel [&_section]:border [&_section]:border-ink/[0.08] [&_section]:bg-white [&_section]:p-7 [&_section]:shadow-card [&_section]:transition [&_section]:duration-300 hover:[&_section]:-translate-y-1 hover:[&_section]:shadow-card-hover sm:[&_section]:p-10 [&_strong]:font-extrabold [&_strong]:text-ink [&_ul]:mt-4">
           {children}
         </div>
       </div>

@@ -12,7 +12,7 @@ export default function NotFound() {
         {/* Carte 404 épurée */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-ink/[0.08] shadow-card flex flex-col items-center">
           {/* Badge officiel */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary tagline-label text-[10px] mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary tagline-label text-[13px] mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
             <span>Erreur 404 · Page introuvable</span>
           </div>
@@ -34,7 +34,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
             <Link
               href="/"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-primary hover:bg-primary-hover rounded-full shadow-soft hover:shadow-[0_0_24px_rgba(79,167,100,0.35)] transition-all duration-250 active:scale-[0.98]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white bg-primary hover:bg-primary-hover rounded-full shadow-soft hover:shadow-[0_0_24px_rgba(79,167,100,0.35)] transition-all duration-250 active:scale-[0.98]"
             >
               <Home strokeWidth={1.5} className="h-4 w-4" />
               <span>Retour à l&apos;accueil</span>
@@ -42,7 +42,7 @@ export default function NotFound() {
 
             <Link
               href="/devis"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-ink border border-ink/20 hover:border-ink rounded-full transition-all duration-250 active:scale-[0.98]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-bold uppercase tracking-wider text-ink border border-ink/20 hover:border-ink rounded-full transition-all duration-250 active:scale-[0.98]"
             >
               <span>Demander un devis</span>
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

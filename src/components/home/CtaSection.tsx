@@ -202,13 +202,13 @@ export function CtaSection() {
                 </p>
                 <a
                   href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
-                  className="mt-2 block text-2xl font-extrabold leading-tight tracking-tight text-white transition-colors hover:text-[#5EE089] sm:text-3xl"
+                  className="mt-1 block py-1.5 text-2xl font-extrabold leading-tight tracking-tight text-white transition-colors hover:text-[#5EE089] sm:text-3xl"
                 >
                   {COMPANY_INFO.phone}
                 </a>
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="mt-2 block break-all text-base font-bold text-white/90 transition-colors hover:text-[#5EE089] sm:text-lg"
+                  className="block break-all py-2 text-base font-bold text-white/90 transition-colors hover:text-[#5EE089] sm:text-lg"
                 >
                   {COMPANY_INFO.email}
                 </a>
