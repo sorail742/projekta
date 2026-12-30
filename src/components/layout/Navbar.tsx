@@ -19,6 +19,18 @@ const NAV_LINKS = [
 ];
 
 /**
+ * Cycle 92 (design, références de Sory : Active Theory, Lusion,
+ * Rive, logiques adaptées, aucun design copié) : la navigation
+ * bureau devient une seule barre unifiée. Avant, vu en ligne le
+ * 30 décembre 2026 : liens inactifs gris délavés qui semblaient
+ * désactivés, chaque lien sa propre pastille séparée, état actif
+ * réduit à un fin soulignement facile à manquer, survol plus fort
+ * que l'actif avec soulèvement qui cassait l'alignement. Après :
+ * une capsule unique bordée et ombrée, liens inactifs en pleine
+ * encre ou plein blanc, lien actif en pilule verte pleine qui
+ * glisse en ressort d'une page à l'autre, survol discret sous
+ * l'actif, aucun soulèvement. Textes et liens inchangés.
+ *
  * Cycle 52 (animation, références de Sory : Active Theory, Lusion,
  * Rive — logiques adaptées, aucun design copié) : l'en-tête passe
  * enfin à l'échelle du reste du site. Avant : logo fin peu lisible,
@@ -91,7 +103,15 @@ export function Navbar() {
           <Logo variant={isDarkHero ? "white" : "default"} size="lg" priority />
 
           {/* Navigation Desktop épurée avec trait animé sous le lien actif */}
-          <nav aria-label="Navigation principale" className="hidden xl:flex items-center space-x-0">
+          <nav
+            aria-label="Navigation principale"
+            className={cn(
+              "hidden items-center gap-1 rounded-full border p-1.5 shadow-[0_18px_44px_-18px_rgba(7,21,28,0.45)] backdrop-blur-md xl:flex",
+              isDarkHero
+                ? "border-white/25 bg-white/10"
+                : "border-ink/10 bg-white/85"
+            )}
+          >
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -104,26 +124,22 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "nav-link group relative inline-flex min-h-14 shrink-0 items-center whitespace-nowrap rounded-full px-4 py-3 text-base font-extrabold tracking-tight transition-colors duration-250",
+                    "nav-link group relative inline-flex min-h-12 shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2.5 text-[17px] font-extrabold tracking-tight transition-colors duration-250",
                     isDarkHero ? "nav-link-dark" : "nav-link-light",
-                    isDarkHero
-                      ? isActive
-                        ? "text-white"
-                        : "text-white/85 hover:text-white"
-                      : isActive
-                      ? "text-ink"
-                      : "text-ink/70 hover:text-ink"
+                    isActive
+                      ? "text-[#0E281C]"
+                      : isDarkHero
+                      ? "text-white"
+                      : "text-ink"
                   )}
                 >
-                  <span className="relative z-10 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5">
+                  <span className="relative z-10">
                     {link.label}
                   </span>
                   {isActive && (
                     <motion.span
                       layoutId={shouldReduceMotion ? undefined : "activeNavIndicator"}
-                      className={cn(
-                        "absolute bottom-1 left-4 right-4 z-0 h-[3px] rounded-full bg-gradient-to-r from-[#5EE089] to-[#7AB4E8]"
-                      )}
+                      className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-[#5EE089] to-[#7FE3A8] shadow-[0_10px_26px_-8px_rgba(94,224,137,0.8)]"
                       transition={
                         shouldReduceMotion
                           ? { duration: 0 }
