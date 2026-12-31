@@ -19,37 +19,17 @@ import { COMPANY_INFO, type CompanyValueIcon } from "@/data/company";
 import { Logo } from "@/components/common/Logo";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
-/* Cycle 65 (animation, références de Sory : Active Theory, Lusion,
-   Rive — logiques adaptées, aucun design copié) : les cartes de la
-   page À propos se ferment en bas. Avant (vu en ligne le
-   23 décembre 2026 à 1920 px) : environ 70 à 90 px de vide en bas
-   des 4 cartes de valeurs et 50 à 70 px dans Mission, Vision et
-   Ancrage, sans aucun élément d'ancrage. Après : deux preuves
-   concrètes reprises de chaque description, en cartes teintées à
-   coche verte ancrées en bas, qui pop en cascade élastique façon
-   Rive (pole-pop-list du cycle 61) ; le filet dégradé en haut des
-   cartes de valeurs disparaît, remplacé par le trio de pastilles
-   rondes, directive de Sory du 23 décembre : aucun tiret. État de
-   repos visible, reduced-motion coupe tout, rien d'inventé. */
-const VALUE_PROOFS: Record<string, string[]> = {
-  "Excellence & Rigueur": [
-    "Meilleures pratiques de développement",
-    "Des livrables robustes et soignés",
-  ],
-  "Proximité & Écoute": [
-    "Vos enjeux compris avant le code",
-    "Chaque client est unique",
-  ],
-  "Créativité & Innovation": [
-    "Une esthétique percutante",
-    "Des technologies de pointe",
-  ],
-  "Orientation Résultats": [
-    "Génération de prospects",
-    "Ergonomie soignée, marque valorisée",
-  ],
-};
-
+/* Cycle 101 (design, références de Sory : Active Theory, Lusion,
+   Rive, logiques adaptées, aucun design copié) : les valeurs
+   fondamentales deviennent de grandes rangées éditoriales pleine
+   largeur, titre massif à gauche et description à droite, fond
+   teinté vert ou bleu en alternance, halo de marque qui grandit
+   au survol et icône qui bascule en élastique façon Rive. Avant
+   (vu en ligne le 31 décembre 2026) : 4 petites cartes grises
+   identiques, chacune répétant sa description en deux pastilles
+   copiées. Après : chaque valeur dite une seule fois, en très
+   grandes écritures. État de repos visible, reduced-motion coupe
+   tout, rien d'inventé. */
 const VALUE_ICONS: Record<CompanyValueIcon, LucideIcon> = {
   ShieldCheck,
   HeartHandshake,
@@ -274,40 +254,38 @@ export default function AProposPage() {
             </div>
           </ScrollReveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGrid className="grid grid-cols-1 gap-4 sm:gap-5">
             {COMPANY_INFO.values.map((val, index) => {
               const ValueIcon = VALUE_ICONS[val.icon];
               return (
-                <StaggerCard key={val.title} className="h-full">
-                  <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/[0.06] bg-surface-muted p-8 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/50 hover:bg-white hover:shadow-card">
-                    <div>
-                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110">
-                        <ValueIcon aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
+                <StaggerCard key={val.title}>
+                  <div
+                    className={`group relative overflow-hidden rounded-panel border border-ink/[0.06] p-7 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-white hover:shadow-card motion-reduce:transition-none sm:p-9 lg:p-11 ${
+                      index % 2 === 0 ? "bg-[#EAF6EE]/80" : "bg-[#EAF1F8]/80"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-2xl transition-transform duration-500 ease-out group-hover:scale-150 motion-reduce:transition-none ${
+                        index % 2 === 0 ? "bg-primary" : "bg-secondary"
+                      }`}
+                    />
+                    <div className="relative grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
+                      <div className="flex items-center gap-5 sm:gap-7 lg:col-span-7">
+                        <span
+                          className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none lg:h-20 lg:w-20 ${
+                            index % 2 === 0 ? "text-primary" : "text-secondary"
+                          }`}
+                        >
+                          <ValueIcon aria-hidden="true" className="h-8 w-8 lg:h-10 lg:w-10" strokeWidth={2.2} />
+                        </span>
+                        <h3 className="text-[clamp(1.85rem,4.5vw,3.3rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
+                          {val.title}
+                        </h3>
                       </div>
-                      <h3 className="text-[22px] font-extrabold leading-snug tracking-tight text-ink">
-                        {val.title}
-                      </h3>
-                      <p className="mt-3 text-[17px] font-medium leading-relaxed text-ink/80">
+                      <p className="text-lg font-medium leading-relaxed text-ink/80 sm:text-xl lg:col-span-5">
                         {val.description}
                       </p>
-                    </div>
-                    <div className="mt-auto pt-7">
-                      <ul className="pole-pop-list grid gap-2.5">
-                        {(VALUE_PROOFS[val.title] ?? []).map((proof) => (
-                          <li
-                            key={proof}
-                            className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
-                            >
-                              <Check className="h-4 w-4" strokeWidth={3} />
-                            </span>
-                            <span>{proof}</span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
                 </StaggerCard>
