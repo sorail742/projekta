@@ -8,6 +8,19 @@ import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { MaskedTitle } from "@/components/common/SectionHeader";
 
 /**
+ * Cycle 100 (animation, accueil sans répétition, références de
+ * Sory : Active Theory, Lusion, Rive, logiques adaptées). Avant,
+ * vu en ligne le 31 décembre 2026 de 01h01 à 01h03 GMT : la
+ * baseline était dite une quatrième fois au dessus du titre de
+ * l'appel final, et la carte zone recopiait le slogan, déjà
+ * titre du hero et signature du pied de page juste en dessous.
+ * Après : le parcours propre à cette section en trois temps qui
+ * pop en cascade élastique façon Rive, les trois cartes montent
+ * en cascade à l'entrée à l'écran, la carte zone dit la zone
+ * d'intervention réelle du dépôt. Écritures massives façon
+ * Active Theory et Lusion, état de repos visible, reduced-motion
+ * coupe tout, marges gauche droite inchangées, rien inventé.
+ *
  * Cycle 62 (design, références de Sory : Active Theory, Lusion,
  * Rive — logiques adaptées, aucun design copié) : l'appel final
  * occupe enfin toute la largeur. Avant (vu en ligne le 23 décembre
@@ -104,13 +117,27 @@ export function CtaSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <ScrollReveal className="flex flex-col justify-center lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm shadow-soft">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
-              <span className="font-extrabold uppercase tracking-[0.22em] text-white">
-                INNOVATION · TECHNOLOGY · PROJECTS
-              </span>
-              <span className="h-2.5 w-2.5 rounded-full bg-[#7AB4E8]" />
-            </div>
+            {/* Cycle 100 : la baseline, déjà dite dans le hero et
+                au pied de page, laisse la place au parcours de
+                cette section, trois temps qui pop en cascade. */}
+            <ul className="pole-pop-list flex flex-wrap items-center gap-2.5 self-start">
+              {["Vous écrivez", "Nous répondons", "Nous construisons"].map(
+                (etape, index) => (
+                  <li
+                    key={etape}
+                    className="flex min-h-11 items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-base font-extrabold text-white shadow-soft"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                        index === 2 ? "bg-[#7AB4E8]" : "bg-[#5EE089]"
+                      }`}
+                    />
+                    {etape}
+                  </li>
+                )
+              )}
+            </ul>
 
             <MaskedTitle
               text="Vous avez un projet en tête ? Parlons-en !"
@@ -174,8 +201,11 @@ export function CtaSection() {
             </ul>
           </ScrollReveal>
 
-          <div className="grid content-stretch gap-4 lg:col-span-5">
-            <div className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
+          {/* Cycle 100 : les trois cartes montent en cascade
+              élastique façon Rive quand la section entre à
+              l'écran, état de repos visible. */}
+          <ul className="pole-pop-list grid content-stretch gap-4 lg:col-span-5">
+            <li className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#5EE089] text-[#0E281C] shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
                 <ShieldCheck aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
               </span>
@@ -190,9 +220,9 @@ export function CtaSection() {
                   Étude confidentielle de votre projet, devis gratuit.
                 </p>
               </div>
-            </div>
+            </li>
 
-            <div className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
+            <li className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-white shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
                 <Phone aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
               </span>
@@ -213,25 +243,27 @@ export function CtaSection() {
                   {COMPANY_INFO.email}
                 </a>
               </div>
-            </div>
+            </li>
 
-            <div className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
+            <li className="group flex items-start gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-7">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-ink shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-3 group-hover:scale-110">
                 <MapPin aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
               </span>
               <div>
                 <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
-                  Basés à Conakry
+                  Zone d&apos;intervention
                 </p>
-                <p className="mt-2 text-xl font-extrabold leading-snug text-white sm:text-2xl">
-                  {COMPANY_INFO.address.label}
+                <p className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+                  Guinée et international
                 </p>
                 <p className="mt-3 text-base font-semibold leading-relaxed text-white/85">
-                  {COMPANY_INFO.slogan}
+                  Basés à Conakry, nous accompagnons particuliers,
+                  entrepreneurs, organisations et entreprises, en
+                  Guinée et à l&apos;international.
                 </p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { COMPANY_INFO, RESPONSE_TIME_TEXT } from "@/data/company";
+import { COMPANY_INFO } from "@/data/company";
 
 /**
  * Cycle 38 (animation, références de Sory : Active Theory, Lusion,
@@ -186,7 +186,12 @@ export function HeroSection() {
                 <Clock aria-hidden="true" strokeWidth={2.2} className="relative h-7 w-7 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
               </span>
             </div>
-            <p className="text-lg font-extrabold leading-snug">{RESPONSE_TIME_TEXT}</p>
+            {/* Cycle 100 : le délai, déjà en très grand au dessus,
+                n'est plus répété en phrase dans la même carte. */}
+            <p className="text-lg font-extrabold leading-snug">
+              Première réponse à votre message ou votre demande de
+              devis, les jours ouvrés.
+            </p>
             {/* Cycle 85 (animation, directive anti repetition de
                 Sory) : ce bouton recopait le Demander un devis du
                 meme hero. La carte delai propose maintenant l'appel
