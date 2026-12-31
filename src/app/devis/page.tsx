@@ -54,7 +54,7 @@ export default function DevisPage() {
           <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-muted sm:text-xl">
             Prenez 2 minutes pour nous décrire vos besoins. Notre équipe
             analysera vos exigences et vous transmettra une proposition
-            adaptée. {RESPONSE_TIME_TEXT}
+            adaptée à votre projet.
           </p>
           <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4">
             <a
@@ -107,23 +107,56 @@ export default function DevisPage() {
         </ScrollReveal>
       </header>
 
-      {/* Atouts clés, à la même échelle lisible que le reste de la page */}
+      {/* Cycle 103 (design, références de Sory : Active Theory, Lusion,
+          Rive, logiques adaptées, aucun design copié) : les trois atouts
+          deviennent un grand panneau sombre de réassurance, titres
+          massifs, halo de marque, icônes élastiques façon Rive. Avant
+          (vu en ligne le 31 décembre 2026) : trois petites cartes
+          blanches identiques, et le délai de réponse dit deux fois,
+          dans l'introduction puis dans la première carte. Après : le
+          délai dit une seule fois, en très grandes écritures, chaque
+          atout dans sa propre rangée pleine largeur. État de repos
+          visible, reduced-motion coupe tout, rien d'inventé. */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <StaggerGrid className="mt-14 grid grid-cols-1 gap-4 border-t border-ink/10 pt-10 sm:grid-cols-3">
-          {ATOUTS.map((atout) => (
-            <StaggerCard key={atout.title}>
-              <div className="flex h-full items-center gap-4 rounded-3xl border-2 border-ink/10 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-card-hover">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink shadow-soft">
-                  <atout.icon aria-hidden="true" className="h-7 w-7 text-white" strokeWidth={2.25} />
-                </span>
-                <div>
-                  <p className="text-lg font-extrabold text-ink">{atout.title}</p>
-                  <p className="mt-0.5 text-base font-medium leading-snug text-ink-muted">{atout.text}</p>
-                </div>
-              </div>
-            </StaggerCard>
-          ))}
-        </StaggerGrid>
+        <ScrollReveal>
+          <section
+            aria-label="Ce que vous obtenez avec votre demande de devis"
+            className="group relative mt-14 overflow-hidden rounded-panel bg-ink p-7 text-white shadow-card sm:p-10 lg:p-12"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary opacity-25 blur-3xl transition-transform duration-500 ease-out group-hover:scale-125 motion-reduce:transition-none"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-secondary opacity-20 blur-3xl transition-transform duration-500 ease-out group-hover:scale-125 motion-reduce:transition-none"
+            />
+            <h2 className="relative max-w-3xl text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.02] tracking-[-0.025em]">
+              Trois engagements avant même de commencer.
+            </h2>
+            <StaggerGrid className="relative mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
+              {ATOUTS.map((atout) => (
+                <StaggerCard key={atout.title}>
+                  <div className="group/card flex h-full flex-col rounded-3xl border border-white/12 bg-white/[0.06] p-7 transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:bg-white/[0.1] motion-reduce:transition-none sm:p-8">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-white text-ink shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/card:-rotate-6 group-hover/card:scale-110 motion-reduce:transition-none">
+                      <atout.icon aria-hidden="true" className="h-8 w-8" strokeWidth={2.2} />
+                    </span>
+                    <p className="mt-6 text-[clamp(1.5rem,2.2vw,1.9rem)] font-extrabold leading-[1.08] tracking-[-0.02em]">
+                      {atout.title}
+                    </p>
+                    <span
+                      aria-hidden="true"
+                      className="mt-4 block h-1.5 w-12 origin-left rounded-full bg-[#5EE089] transition-transform duration-500 ease-out group-hover/card:scale-x-[2.2] motion-reduce:transition-none"
+                    />
+                    <p className="mt-4 text-lg font-semibold leading-relaxed text-white/85">
+                      {atout.text}
+                    </p>
+                  </div>
+                </StaggerCard>
+              ))}
+            </StaggerGrid>
+          </section>
+        </ScrollReveal>
       </div>
 
       {/* Conteneur principal du formulaire */}

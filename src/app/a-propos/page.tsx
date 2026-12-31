@@ -19,37 +19,17 @@ import { COMPANY_INFO, type CompanyValueIcon } from "@/data/company";
 import { Logo } from "@/components/common/Logo";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
-/* Cycle 65 (animation, références de Sory : Active Theory, Lusion,
-   Rive — logiques adaptées, aucun design copié) : les cartes de la
-   page À propos se ferment en bas. Avant (vu en ligne le
-   23 décembre 2026 à 1920 px) : environ 70 à 90 px de vide en bas
-   des 4 cartes de valeurs et 50 à 70 px dans Mission, Vision et
-   Ancrage, sans aucun élément d'ancrage. Après : deux preuves
-   concrètes reprises de chaque description, en cartes teintées à
-   coche verte ancrées en bas, qui pop en cascade élastique façon
-   Rive (pole-pop-list du cycle 61) ; le filet dégradé en haut des
-   cartes de valeurs disparaît, remplacé par le trio de pastilles
-   rondes, directive de Sory du 23 décembre : aucun tiret. État de
-   repos visible, reduced-motion coupe tout, rien d'inventé. */
-const VALUE_PROOFS: Record<string, string[]> = {
-  "Excellence & Rigueur": [
-    "Meilleures pratiques de développement",
-    "Des livrables robustes et soignés",
-  ],
-  "Proximité & Écoute": [
-    "Vos enjeux compris avant le code",
-    "Chaque client est unique",
-  ],
-  "Créativité & Innovation": [
-    "Une esthétique percutante",
-    "Des technologies de pointe",
-  ],
-  "Orientation Résultats": [
-    "Génération de prospects",
-    "Ergonomie soignée, marque valorisée",
-  ],
-};
-
+/* Cycle 101 (design, références de Sory : Active Theory, Lusion,
+   Rive, logiques adaptées, aucun design copié) : les valeurs
+   fondamentales deviennent de grandes rangées éditoriales pleine
+   largeur, titre massif à gauche et description à droite, fond
+   teinté vert ou bleu en alternance, halo de marque qui grandit
+   au survol et icône qui bascule en élastique façon Rive. Avant
+   (vu en ligne le 31 décembre 2026) : 4 petites cartes grises
+   identiques, chacune répétant sa description en deux pastilles
+   copiées. Après : chaque valeur dite une seule fois, en très
+   grandes écritures. État de repos visible, reduced-motion coupe
+   tout, rien d'inventé. */
 const VALUE_ICONS: Record<CompanyValueIcon, LucideIcon> = {
   ShieldCheck,
   HeartHandshake,
@@ -175,71 +155,78 @@ export default function AProposPage() {
             </ScrollReveal>
 
             <div className="lg:col-span-6">
-              <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Cycle 102 (animation, références de Sory : Active
+                  Theory, Lusion, Rive, logiques adaptées, aucun design
+                  copié) : Mission, Vision et Ancrage deviennent de
+                  grands panneaux déclaration. Le mot géant en fond
+                  glisse au survol, le filet de marque se déploie, les
+                  icônes basculent en élastique façon Rive. Avant (vu
+                  en ligne le 31 décembre 2026) : trois cartes sages,
+                  Mission et Vision répétant chacune leur dernière
+                  phrase dans un encadré copié. Après : chaque idée
+                  dite une seule fois, en très grandes écritures.
+                  État de repos visible, reduced-motion coupe tout,
+                  rien d'inventé. */}
+              <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <StaggerCard>
-                  <div className="flex h-full flex-col p-7 rounded-3xl bg-white border border-ink/[0.06] shadow-soft hover:shadow-card group transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary-50 text-primary transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110">
-                      <Target className="h-7 w-7" strokeWidth={2.2} />
+                  <div className="group relative flex h-full flex-col overflow-hidden p-8 rounded-panel bg-white border border-ink/[0.06] shadow-soft hover:shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 motion-reduce:transition-none sm:p-9">
+                    <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 right-2 select-none text-[5.2rem] font-extrabold leading-none tracking-tight text-primary/[0.08] transition-transform duration-500 ease-out group-hover:-translate-x-3 motion-reduce:transition-none">
+                      Mission
+                    </span>
+                    <div className="relative flex h-16 w-16 items-center justify-center rounded-3xl border border-primary/20 bg-primary-50 text-primary transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
+                      <Target aria-hidden="true" className="h-8 w-8" strokeWidth={2.2} />
                     </div>
-                    <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-ink">
+                    <h3 className="relative mt-6 text-[clamp(1.7rem,3vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
                       Notre Mission
                     </h3>
-                    <p className="mt-4 text-[17px] font-medium leading-relaxed text-ink/80">
+                    <span aria-hidden="true" className="relative mt-5 block h-1.5 w-14 origin-left rounded-full bg-primary transition-transform duration-500 ease-out group-hover:scale-x-[2.2] motion-reduce:transition-none" />
+                    <p className="relative mt-5 text-[clamp(1.15rem,1.6vw,1.35rem)] font-semibold leading-[1.55] text-ink/85">
                       Démocratiser l&apos;accès aux meilleures technologies et créer des outils numériques qui génèrent un impact économique tangible pour nos partenaires.
                     </p>
-                    <div className="mt-auto pt-6">
-                      <div className="rounded-2xl bg-[#EAF6EE] px-5 py-4 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5">
-                        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#2E7D46]">
-                          Le résultat visé
-                        </p>
-                        <p className="mt-1.5 text-base font-bold leading-relaxed text-ink">
-                          Un impact économique tangible pour nos partenaires.
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </StaggerCard>
 
                 <StaggerCard>
-                  <div className="flex h-full flex-col p-7 rounded-3xl bg-ink text-white border border-white/10 shadow-soft hover:shadow-card group transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-secondary-300 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110">
-                      <Compass className="h-7 w-7" strokeWidth={2.2} />
+                  <div className="group relative flex h-full flex-col overflow-hidden p-8 rounded-panel bg-ink text-white border border-white/10 shadow-soft hover:shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 motion-reduce:transition-none sm:p-9">
+                    <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 right-2 select-none text-[5.2rem] font-extrabold leading-none tracking-tight text-white/[0.07] transition-transform duration-500 ease-out group-hover:-translate-x-3 motion-reduce:transition-none">
+                      Vision
+                    </span>
+                    <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-secondary opacity-25 blur-2xl transition-transform duration-500 ease-out group-hover:scale-150 motion-reduce:transition-none" />
+                    <div className="relative flex h-16 w-16 items-center justify-center rounded-3xl border border-white/15 bg-white/10 text-secondary-300 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
+                      <Compass aria-hidden="true" className="h-8 w-8" strokeWidth={2.2} />
                     </div>
-                    <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-white">
+                    <h3 className="relative mt-6 text-[clamp(1.7rem,3vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">
                       Notre Vision
                     </h3>
-                    <p className="mt-4 text-[17px] font-medium leading-relaxed text-white/85">
+                    <span aria-hidden="true" className="relative mt-5 block h-1.5 w-14 origin-left rounded-full bg-[#5EE089] transition-transform duration-500 ease-out group-hover:scale-x-[2.2] motion-reduce:transition-none" />
+                    <p className="relative mt-5 text-[clamp(1.15rem,1.6vw,1.35rem)] font-semibold leading-[1.55] text-white/90">
                       Devenir une référence incontournable de l&apos;ingénierie logicielle, du design et de la formation numérique en Guinée et dans l&apos;espace francophone.
                     </p>
-                    <div className="mt-auto pt-6">
-                      <div className="rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/15 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5">
-                        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#5EE089]">
-                          Notre horizon
-                        </p>
-                        <p className="mt-1.5 text-base font-bold leading-relaxed text-white">
-                          La Guinée et l&apos;espace francophone.
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </StaggerCard>
 
                 <StaggerCard className="sm:col-span-2">
-                  <div className="flex h-full flex-col p-7 rounded-3xl bg-white border border-ink/[0.06] shadow-soft hover:shadow-card group transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-secondary/20 bg-secondary-50 text-secondary transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110">
-                      <Globe className="h-7 w-7" strokeWidth={2.2} />
+                  <div className="group relative flex h-full flex-col overflow-hidden p-8 rounded-panel bg-white border border-ink/[0.06] shadow-soft hover:shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 motion-reduce:transition-none sm:p-9">
+                    <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 right-2 select-none text-[5.2rem] font-extrabold leading-none tracking-tight text-secondary/[0.08] transition-transform duration-500 ease-out group-hover:-translate-x-3 motion-reduce:transition-none">
+                      Conakry
+                    </span>
+                    <div className="relative flex items-center gap-5">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl border border-secondary/20 bg-secondary-50 text-secondary transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
+                        <Globe aria-hidden="true" className="h-8 w-8" strokeWidth={2.2} />
+                      </div>
+                      <h3 className="text-[clamp(1.7rem,3vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                        Ancrage local, portée internationale
+                      </h3>
                     </div>
-                    <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-ink">
-                      Ancrage local, portée internationale
-                    </h3>
-                    <p className="mt-4 text-[17px] font-medium leading-relaxed text-ink/80">
+                    <span aria-hidden="true" className="relative mt-6 block h-1.5 w-14 origin-left rounded-full bg-secondary transition-transform duration-500 ease-out group-hover:scale-x-[2.2] motion-reduce:transition-none" />
+                    <p className="relative mt-5 max-w-2xl text-[clamp(1.15rem,1.6vw,1.35rem)] font-semibold leading-[1.55] text-ink/85">
                       Nous combinons une connaissance intime des réalités du terrain guinéen (connexions mobiles, WhatsApp commerce, ergonomie intuitive) avec les standards d&apos;ingénierie les plus exigeants de la scène tech mondiale.
                     </p>
-                    <ul className="pole-pop-list mt-auto flex flex-wrap gap-2.5 pt-6">
+                    <ul className="pole-pop-list relative mt-7 flex flex-wrap gap-2.5">
                       {["Connexions mobiles", "WhatsApp commerce", "Ergonomie intuitive"].map((item) => (
                         <li
                           key={item}
-                          className="inline-flex items-center gap-2.5 rounded-full bg-[#EAF1F8] px-4 py-2.5 text-[15px] font-bold text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+                          className="inline-flex items-center gap-2.5 rounded-full bg-[#EAF1F8] px-4 py-2.5 text-[15px] font-bold text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none"
                         >
                           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#3D74AC]" />
                           {item}
@@ -274,40 +261,38 @@ export default function AProposPage() {
             </div>
           </ScrollReveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGrid className="grid grid-cols-1 gap-4 sm:gap-5">
             {COMPANY_INFO.values.map((val, index) => {
               const ValueIcon = VALUE_ICONS[val.icon];
               return (
-                <StaggerCard key={val.title} className="h-full">
-                  <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/[0.06] bg-surface-muted p-8 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/50 hover:bg-white hover:shadow-card">
-                    <div>
-                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/[0.06] bg-white text-primary shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110">
-                        <ValueIcon aria-hidden="true" className="h-7 w-7" strokeWidth={2.2} />
+                <StaggerCard key={val.title}>
+                  <div
+                    className={`group relative overflow-hidden rounded-panel border border-ink/[0.06] p-7 shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:bg-white hover:shadow-card motion-reduce:transition-none sm:p-9 lg:p-11 ${
+                      index % 2 === 0 ? "bg-[#EAF6EE]/80" : "bg-[#EAF1F8]/80"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-2xl transition-transform duration-500 ease-out group-hover:scale-150 motion-reduce:transition-none ${
+                        index % 2 === 0 ? "bg-primary" : "bg-secondary"
+                      }`}
+                    />
+                    <div className="relative grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
+                      <div className="flex items-center gap-5 sm:gap-7 lg:col-span-7">
+                        <span
+                          className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none lg:h-20 lg:w-20 ${
+                            index % 2 === 0 ? "text-primary" : "text-secondary"
+                          }`}
+                        >
+                          <ValueIcon aria-hidden="true" className="h-8 w-8 lg:h-10 lg:w-10" strokeWidth={2.2} />
+                        </span>
+                        <h3 className="text-[clamp(1.85rem,4.5vw,3.3rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
+                          {val.title}
+                        </h3>
                       </div>
-                      <h3 className="text-[22px] font-extrabold leading-snug tracking-tight text-ink">
-                        {val.title}
-                      </h3>
-                      <p className="mt-3 text-[17px] font-medium leading-relaxed text-ink/80">
+                      <p className="text-lg font-medium leading-relaxed text-ink/80 sm:text-xl lg:col-span-5">
                         {val.description}
                       </p>
-                    </div>
-                    <div className="mt-auto pt-7">
-                      <ul className="pole-pop-list grid gap-2.5">
-                        {(VALUE_PROOFS[val.title] ?? []).map((proof) => (
-                          <li
-                            key={proof}
-                            className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-bold leading-snug text-ink transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${index % 2 === 0 ? "bg-[#EAF6EE]" : "bg-[#EAF1F8]"}`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2E7D46] text-white"
-                            >
-                              <Check className="h-4 w-4" strokeWidth={3} />
-                            </span>
-                            <span>{proof}</span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
                 </StaggerCard>
