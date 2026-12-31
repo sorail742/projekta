@@ -69,55 +69,73 @@ export default function RealisationsPage() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.1} className="lg:col-span-7">
-            <figure>
-              <div className="grid gap-4">
-                <div className="group relative aspect-[16/10] overflow-hidden rounded-panel bg-ink shadow-card lg:aspect-[16/9]">
+            {/* Cycle 104 (animation, references de Sory : Active Theory,
+                Lusion, Rive, logiques adaptees, aucun design copie).
+                Avant, vu en ligne le 31 decembre 2026 : trois images
+                sages en grille, etiquettes figees, seul un zoom au
+                survol. Apres : composition en eventail, la grande
+                image porte la scene avec un halo de marque qui
+                respire, les deux petites images chevauchent en bas,
+                inclinees, et se redressent en elasticite facon Rive
+                au survol et a l'appui, etiquettes qui glissent.
+                Transform et opacity seulement, etat de repos visible,
+                reduced-motion coupe tout, rien invente, les visuels
+                restent des illustrations du domaine. */}
+            <figure className="relative">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 right-0 h-56 w-56 rounded-full bg-primary opacity-25 blur-3xl"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-16 left-0 h-48 w-48 rounded-full bg-secondary opacity-20 blur-3xl"
+              />
+              <div className="group relative aspect-[16/10] overflow-hidden rounded-panel bg-ink shadow-card lg:aspect-[16/9]">
+                <Image
+                  src="/images/ia-main-robot-reseau.svg"
+                  alt="Main de robot devant un réseau lumineux, illustration de l’intelligence artificielle"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent" />
+                <p className="absolute bottom-5 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1.5 motion-reduce:transition-none sm:left-6 sm:text-lg">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />
+                  Développement web et mobile
+                </p>
+              </div>
+              <div className="relative z-10 -mt-10 grid grid-cols-2 gap-3 px-2 sm:-mt-16 sm:gap-5 sm:px-6">
+                <div className="group/card relative aspect-[4/3] -rotate-2 overflow-hidden rounded-panel bg-ink shadow-card ring-4 ring-white transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:z-20 hover:rotate-0 hover:scale-[1.04] active:rotate-0 motion-reduce:transition-none">
                   <Image
-                    src="/images/ia-main-robot-reseau.svg"
-                    alt="Développeuse africaine écrivant du code devant ses écrans, illustration du domaine"
+                    src="/images/eleves-ordinateurs-classe.svg"
+                    alt="Élèves travaillant sur des ordinateurs dans une salle informatique lumineuse"
                     fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    sizes="(max-width: 1024px) 50vw, 29vw"
+                    className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover/card:scale-105 motion-reduce:transition-none"
                   />
-                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
-                  <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
-                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
-                    Développement web et mobile
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent" />
+                  <p className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-full bg-black/70 px-4 py-2 text-sm font-extrabold text-white backdrop-blur-sm transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/card:-translate-y-1 motion-reduce:transition-none sm:bottom-4 sm:left-4 sm:text-base">
+                    <span aria-hidden="true" className="hidden h-2.5 w-2.5 shrink-0 rounded-full bg-primary sm:block" />
+                    Formation &amp; mentoring
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="group relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
-                    <Image
-                      src="/images/eleves-ordinateurs-classe.svg"
-                      alt="Élèves travaillant sur des ordinateurs dans une salle informatique lumineuse"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 29vw"
-                      className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
-                    <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
-                      <span aria-hidden="true" className="hidden h-2.5 w-2.5 rounded-full bg-primary sm:block" />
-                      Formation &amp; mentoring
-                    </p>
-                  </div>
-                  <div className="group relative aspect-[4/3] overflow-hidden rounded-panel bg-ink shadow-card">
-                    <Image
-                      src="/images/cadrage-carnet-laptop.svg"
-                      alt="Deux professionnels africains en réunion devant leurs ordinateurs, pendant le cadrage d'un projet"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 29vw"
-                      className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
-                    <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-black/70 px-5 py-2.5 text-base font-extrabold text-white backdrop-blur-sm sm:left-5 sm:text-lg">
-                      <span aria-hidden="true" className="hidden h-2.5 w-2.5 rounded-full bg-primary sm:block" />
-                      Cadrage et suivi de projet
-                    </p>
-                  </div>
+                <div className="group/card relative aspect-[4/3] rotate-2 overflow-hidden rounded-panel bg-ink shadow-card ring-4 ring-white transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:z-20 hover:rotate-0 hover:scale-[1.04] active:rotate-0 motion-reduce:transition-none">
+                  <Image
+                    src="/images/cadrage-carnet-laptop.svg"
+                    alt="Deux professionnels africains en réunion devant leurs ordinateurs, pendant le cadrage d'un projet"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 29vw"
+                    className="photo-reveal object-cover transition-transform duration-700 ease-out group-hover/card:scale-105 motion-reduce:transition-none"
+                  />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent" />
+                  <p className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-full bg-black/70 px-4 py-2 text-sm font-extrabold text-white backdrop-blur-sm transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover/card:-translate-y-1 motion-reduce:transition-none sm:bottom-4 sm:left-4 sm:text-base">
+                    <span aria-hidden="true" className="hidden h-2.5 w-2.5 shrink-0 rounded-full bg-primary sm:block" />
+                    Cadrage et suivi de projet
+                  </p>
                 </div>
               </div>
-              <figcaption className="mt-5 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 text-[17px] font-bold leading-relaxed text-ink shadow-card">
+              <figcaption className="relative mt-6 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 text-[17px] font-bold leading-relaxed text-ink shadow-card">
                 Ces visuels illustrent nos domaines. Seules les
                 réalisations réelles validées pour publication seront
                 présentées ici.
