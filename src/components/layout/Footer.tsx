@@ -203,11 +203,16 @@ export function Footer() {
                 aria-hidden="true"
                 className="block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary"
               />
+              {/* Cycle 100 : cette carte recopiait le délai du
+                  hero et l'étude confidentielle de l'appel final
+                  juste au dessus. Elle oriente maintenant le
+                  visiteur qui ne sait pas par où commencer. */}
               <p className="mt-3 text-lg font-extrabold leading-snug text-white">
-                Réponse sous 24h à 48h ouvrées.
+                Vous ne savez pas par où commencer ?
               </p>
               <p className="mt-1.5 text-[15px] font-semibold leading-relaxed text-white/80">
-                Étude confidentielle sans engagement.
+                Écrivez nous depuis la page Contact, nous vous
+                orientons vers le bon pôle.
               </p>
             </div>
           </div>
