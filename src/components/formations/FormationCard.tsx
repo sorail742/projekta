@@ -55,35 +55,85 @@ const FORMATION_IMAGES: Record<
 export function FormationCard({ formation, index }: FormationCardProps) {
   const image = FORMATION_IMAGES[formation.id];
   const number = String(index + 1).padStart(2, "0");
+  /* Cycle 106 (animation, references de Sory : Active Theory,
+     Lusion, Rive, logiques adaptees, aucun design copie). Avant,
+     vu en ligne le 31 decembre 2026 : les quatre cartes du
+     catalogue etaient identiques, image toujours a gauche, meme
+     zoom sage partout. Apres : zigzag editorial, une carte sur
+     deux inverse image et texte sur bureau, accent vert puis
+     bleu en alternance, numero geant en fond qui glisse au
+     survol, image qui se redresse en elasticite facon Rive dans
+     le sens de sa carte. Mobile inchange dans l'ordre, image en
+     haut, etat de repos visible, reduced-motion coupe tout. */
+  const reversed = index % 2 === 1;
 
   return (
     <article
       id={formation.id}
-      className="group scroll-mt-32 overflow-hidden rounded-panel border-2 border-ink/[0.08] bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-card"
+      className="group relative scroll-mt-32 overflow-hidden rounded-panel border-2 border-ink/[0.08] bg-white shadow-soft transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-ink/20 hover:shadow-card motion-reduce:transition-none"
     >
-      <div className="grid lg:grid-cols-[minmax(300px,380px)_1fr]">
+      <span
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 z-10 h-1.5 ${
+          reversed ? "bg-secondary" : "bg-primary"
+        }`}
+      />
+      <div
+        className={`grid ${
+          reversed
+            ? "lg:grid-cols-[1fr_minmax(300px,380px)]"
+            : "lg:grid-cols-[minmax(300px,380px)_1fr]"
+        }`}
+      >
         {image && (
-          <figure className="relative min-h-64 overflow-hidden lg:min-h-full">
+          <figure
+            className={`relative min-h-64 overflow-hidden lg:min-h-full ${
+              reversed ? "lg:order-2" : ""
+            }`}
+          >
             <Image
               src={image.src}
               alt={image.alt}
               fill
               sizes="(min-width: 1024px) 380px, 100vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              className={`object-cover transition-transform duration-700 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none ${
+                reversed
+                  ? "group-hover:-rotate-1 group-hover:scale-[1.07]"
+                  : "group-hover:rotate-1 group-hover:scale-[1.07]"
+              }`}
             />
             <span
               aria-hidden="true"
-              className="absolute left-5 top-5 rounded-full bg-ink/85 px-4 py-2 text-2xl font-extrabold tracking-tight text-white backdrop-blur-sm"
+              className={`absolute left-5 top-5 rounded-full px-4 py-2 text-2xl font-extrabold tracking-tight text-white shadow-card backdrop-blur-sm transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none ${
+                reversed
+                  ? "bg-secondary/90 group-hover:-rotate-6 group-hover:scale-110"
+                  : "bg-primary/90 group-hover:rotate-6 group-hover:scale-110"
+              }`}
             >
               {number}
             </span>
-            <figcaption className="caption-pop absolute bottom-5 left-5 max-w-[calc(100%-2.5rem)] rounded-3xl bg-ink/85 px-4 py-2 text-sm font-bold leading-snug text-white backdrop-blur-sm sm:rounded-full">
+            <figcaption className="caption-pop absolute bottom-5 left-5 max-w-[calc(100%-2.5rem)] rounded-3xl bg-ink/85 px-4 py-2 text-sm font-bold leading-snug text-white backdrop-blur-sm transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 motion-reduce:transition-none sm:rounded-full">
               {image.caption}
             </figcaption>
           </figure>
         )}
 
-        <div className="p-6 sm:p-9">
+        <div
+          className={`relative overflow-hidden p-6 sm:p-9 ${
+            reversed ? "lg:order-1" : ""
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute -top-8 select-none text-[9rem] font-extrabold leading-none tracking-tight transition-transform duration-700 ease-out motion-reduce:transition-none ${
+              reversed
+                ? "-left-3 text-secondary/[0.07] group-hover:translate-x-3"
+                : "-right-3 text-primary/[0.07] group-hover:-translate-x-3"
+            }`}
+          >
+            {number}
+          </span>
+          <div className="relative">
           <header>
             <div className="flex flex-wrap gap-2.5">
               <Badge variant="primary">{formation.level}</Badge>
@@ -99,7 +149,11 @@ export function FormationCard({ formation, index }: FormationCardProps) {
 
           <dl className="mt-6 grid gap-4 border-y-2 border-ink/[0.08] py-5 sm:grid-cols-2">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none ${
+                  reversed ? "bg-secondary" : "bg-primary"
+                }`}
+              >
                 <Clock aria-hidden="true" className="h-6 w-6" strokeWidth={2.5} />
               </span>
               <div>
@@ -112,7 +166,11 @@ export function FormationCard({ formation, index }: FormationCardProps) {
               </div>
             </div>
             <div className="flex items-center gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-6 group-hover:scale-110 motion-reduce:transition-none ${
+                  reversed ? "bg-primary" : "bg-secondary"
+                }`}
+              >
                 <MapPin aria-hidden="true" className="h-6 w-6" strokeWidth={2.5} />
               </span>
               <div>
@@ -237,6 +295,7 @@ export function FormationCard({ formation, index }: FormationCardProps) {
               className="h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1.5"
             />
           </Link>
+          </div>
         </div>
       </div>
     </article>
