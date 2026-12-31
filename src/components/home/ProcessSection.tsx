@@ -58,7 +58,7 @@ const STEPS = [
 export function ProcessSection() {
   return (
     <section className="border-b border-ink/10 bg-[#EEF5F0] py-section">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[94rem] px-4 sm:px-6 lg:px-8">
         {/* Cycle 64 (design, références de Sory : Active Theory,
             Lusion, Rive — logiques adaptées, aucun design copié) :
             le bas des cartes Méthode se ferme. Avant (vu en ligne
@@ -116,6 +116,25 @@ export function ProcessSection() {
             cascade elastique facon Rive au survol, segment par
             segment. Etat de repos visible, reduced-motion coupe
             tout, rien invente. */}
+        {/* Cycle 97 (design, références de Sory : Active Theory,
+            Lusion, Rive, logiques adaptées, aucun design copié).
+            Avant (vu en ligne le 31 décembre 2026 à 00h00 GMT,
+            bureau 1920 px, cycle 96 déployé) : le titre de
+            l'étape 05 se coupait en plein mot, « Accompagneme »
+            puis « nt » sur la ligne suivante sans trait d'union,
+            les titres 02 et 05 prenaient trois lignes contre deux
+            pour les autres et les descriptions ne démarraient pas
+            au même niveau, vides internes inégaux avant les
+            encadrés résultat. Cause : cinq colonnes dès 1024 px
+            avec des titres de 26 px dans des cartes trop étroites
+            pour les mots longs du français. Après : la grille
+            passe en trois colonnes aux largeurs intermédiaires et
+            cinq seulement quand la place le permet vraiment, la
+            dernière carte remplit la deuxième rangée, titres
+            équilibrés qui ne coupent jamais un mot, hauteur de
+            titre réservée identique pour les cinq cartes,
+            descriptions et encadrés alignés. Textes inchangés,
+            état de repos visible, rien inventé. */}
         <ScrollReveal>
           <div className="mb-10 grid items-stretch gap-8 lg:mb-14 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col justify-center lg:col-span-7">
@@ -203,14 +222,16 @@ export function ProcessSection() {
           <StaggerGrid
             as="ol"
             staggerDelay={0.12}
-            className="grid gap-5 pt-2 md:grid-cols-2 lg:grid-cols-5 lg:pt-10"
+            className="grid gap-5 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:pt-10 xl:grid-cols-5"
           >
             {STEPS.map(({ step, title, icon: Icon, description, outcome }, index) => (
               <StaggerCard
                 as="li"
                 key={step}
                 className={`group relative flex flex-col rounded-3xl border-2 border-ink/15 bg-white p-7 shadow-[0_18px_40px_-18px_rgba(18,40,28,0.45)] transition-all duration-300 hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_28px_52px_-20px_rgba(18,40,28,0.5)] sm:p-7 ${
-                  index === STEPS.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+                  index === STEPS.length - 1
+                    ? "md:col-span-2 lg:col-span-2 xl:col-span-1"
+                    : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -237,7 +258,7 @@ export function ProcessSection() {
                 >
                   Étape {step} sur 05
                 </span>
-                <h3 className="mt-5 text-[26px] font-extrabold leading-tight tracking-tight text-ink lg:min-h-[4rem]">
+                <h3 className="mt-5 text-balance break-normal text-[26px] font-extrabold leading-tight tracking-tight text-ink [hyphens:none] md:min-h-[6.5rem] xl:min-h-[5.75rem] xl:text-[23px]">
                   {title}
                 </h3>
                 <p className="mt-4 text-lg font-medium leading-relaxed text-ink/85">
@@ -259,7 +280,7 @@ export function ProcessSection() {
                       />
                     ))}
                   </div>
-                  <div className={`rounded-2xl px-5 py-5 text-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 lg:min-h-[11.5rem] ${index % 2 === 0 ? "bg-[#1E5B34]" : "bg-[#2C5A86]"}`}>
+                  <div className={`rounded-2xl px-5 py-5 text-white shadow-soft transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 xl:min-h-[11.5rem] ${index % 2 === 0 ? "bg-[#1E5B34]" : "bg-[#2C5A86]"}`}>
                     <p className={`text-sm font-extrabold uppercase tracking-[0.14em] ${index % 2 === 0 ? "text-[#BFF0CE]" : "text-[#CFE6F7]"}`}>
                       À la fin de cette étape
                     </p>

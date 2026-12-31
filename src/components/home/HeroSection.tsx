@@ -152,8 +152,7 @@ export function HeroSection() {
             {/* Ancrage local, informations déjà présentes dans le dépôt */}
             <p className="hero-mosaic-badge absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#07151C]/90 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/25 sm:right-5 sm:top-5">
               <MapPin aria-hidden="true" className="h-4 w-4 text-[#5EE089]" />
-              {COMPANY_INFO.address.city},{" "}
-              {COMPANY_INFO.address.country}
+              {`${COMPANY_INFO.address.city}, ${COMPANY_INFO.address.country}`}
             </p>
           </figure>
 
