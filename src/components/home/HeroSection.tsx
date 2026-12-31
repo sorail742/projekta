@@ -201,9 +201,9 @@ export function HeroSection() {
           </div>
           </div>
 
-          <p className="caption-pop mt-5 text-right text-base font-bold text-white/90">
-            Illustrations : intelligence artificielle et formation
-          </p>
+          {/* Cycle 99 : ligne « Illustrations : … » retirée, elle
+              répétait les deux légendes de la mosaïque juste au
+              dessus. Chaque visuel garde sa propre légende. */}
         </div>
       </div>
     </section>

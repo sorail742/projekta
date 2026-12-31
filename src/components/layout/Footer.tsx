@@ -12,6 +12,25 @@ import { COMPANY_INFO } from "@/data/company";
 import { SERVICES_DATA } from "@/data/services";
 
 /**
+ * Cycle 98 (animation, références de Sory : Active Theory, Lusion,
+ * Rive, logiques adaptées, aucun design copié). Avant (vu en ligne
+ * le 31 décembre 2026 à 00h31 GMT, bureau 1920 px, cycle 97 fusionné
+ * mais pas encore déployé) : quatre panneaux de même hauteur aux
+ * ventres vides très inégaux, environ 110 px de vide noir dans le
+ * panneau marque et environ 250 px, près de la moitié du panneau,
+ * dans le panneau contact, boutons plaqués en bas comme si du
+ * contenu manquait au centre. Après : le vide est absorbé par des
+ * cartes pleines qui grandissent à hauteur égale et centrent leur
+ * contenu, zone d'intervention en carte pleine dans le panneau
+ * marque, adresse téléphone et e-mail en trois grandes cartes
+ * tactiles de même hauteur dans le panneau contact, encadrés des
+ * panneaux centraux étirés et centrés, slogan agrandi, pilules
+ * sociales plus hautes. Au survol, chaque carte se soulève de façon
+ * élastique façon Rive et son icône pivote, ombre de marque dessous.
+ * Textes et liens inchangés, rien inventé, aucun tiret décoratif,
+ * état de repos visible, reduced-motion coupe tout, mobile vérifié
+ * en code de 320 à 1920 px.
+ *
  * Cycle 95 (design, références de Sory : Active Theory, Lusion, Rive,
  * logiques adaptées, aucun design copié). Avant (vu en ligne le
  * 30 décembre 2026 au soir, bureau large) : quatre colonnes nues de
@@ -87,7 +106,7 @@ export function Footer() {
               <Logo variant="footer" size="lg" />
             </div>
 
-            <p className="font-heading text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl">
+            <p className="font-heading text-[2.15rem] font-extrabold leading-[1.05] tracking-tight text-white sm:text-[2.55rem]">
               <span className="footer-line-mask">
                 <span className="footer-line">Donnons vie à vos idées</span>
               </span>
@@ -98,7 +117,7 @@ export function Footer() {
               </span>
             </p>
 
-            <p className="max-w-sm text-[17px] font-medium leading-relaxed text-white/85">
+            <p className="max-w-sm text-lg font-medium leading-relaxed text-white/85">
               {COMPANY_INFO.description}
             </p>
 
@@ -106,11 +125,13 @@ export function Footer() {
               {COMPANY_INFO.baseline}
             </p>
 
-            <div className="flex flex-col space-y-1 text-base text-white/85">
-              <span className="font-extrabold uppercase tracking-wider text-white">
+            <div className="flex flex-1 flex-col justify-center rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-6">
+              <span className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#5EE089]">
                 Zone d&apos;intervention :
               </span>
-              <span className="font-semibold">{COMPANY_INFO.address.label}</span>
+              <span className="mt-2 text-lg font-bold leading-snug text-white">
+                {COMPANY_INFO.address.label}
+              </span>
             </div>
 
             <div className="mt-auto grid grid-cols-1 gap-3 pt-2 min-[480px]:grid-cols-2">
@@ -120,7 +141,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Page Facebook officielle PROJEKTA"
-                  className="group flex min-h-[56px] items-center justify-center gap-2.5 rounded-full border-2 border-white/25 bg-white/5 px-4 text-base font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:shadow-[0_16px_32px_-12px_rgba(61,116,172,0.8)] active:translate-y-0 active:scale-95"
+                  className="group flex min-h-[64px] items-center justify-center gap-2.5 rounded-full border-2 border-white/25 bg-white/5 px-4 text-[17px] font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:shadow-[0_16px_32px_-12px_rgba(61,116,172,0.8)] active:translate-y-0 active:scale-95"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 shrink-0">
                     <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
@@ -133,7 +154,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discussion WhatsApp officielle PROJEKTA"
-                className="group flex min-h-[56px] items-center justify-center gap-2.5 rounded-full border-2 border-[#5EE089]/60 bg-white/5 px-4 text-base font-extrabold text-[#5EE089] transition-all duration-300 hover:-translate-y-1 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_16px_32px_-12px_rgba(94,224,137,0.8)] active:translate-y-0 active:scale-95"
+                className="group flex min-h-[64px] items-center justify-center gap-2.5 rounded-full border-2 border-[#5EE089]/60 bg-white/5 px-4 text-[17px] font-extrabold text-[#5EE089] transition-all duration-300 hover:-translate-y-1 hover:bg-[#5EE089] hover:text-[#0E281C] hover:shadow-[0_16px_32px_-12px_rgba(94,224,137,0.8)] active:translate-y-0 active:scale-95"
               >
                 <MessageCircle
                   strokeWidth={2.25}
@@ -177,12 +198,12 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="mt-auto rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+            <div className="flex flex-1 flex-col justify-center rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-6">
               <span
                 aria-hidden="true"
                 className="block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary"
               />
-              <p className="mt-3 text-[17px] font-extrabold leading-snug text-white">
+              <p className="mt-3 text-lg font-extrabold leading-snug text-white">
                 Réponse sous 24h à 48h ouvrées.
               </p>
               <p className="mt-1.5 text-[15px] font-semibold leading-relaxed text-white/80">
@@ -214,12 +235,12 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="mt-auto rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+            <div className="flex flex-1 flex-col justify-center rounded-3xl border border-white/12 bg-white/[0.06] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-6">
               <span
                 aria-hidden="true"
                 className="block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#5EE089] to-secondary"
               />
-              <p className="mt-3 text-[17px] font-extrabold leading-snug text-white">
+              <p className="mt-3 text-lg font-extrabold leading-snug text-white">
                 Un seul interlocuteur dédié.
               </p>
               <p className="mt-1.5 text-[15px] font-semibold leading-relaxed text-white/80">
@@ -237,33 +258,42 @@ export function Footer() {
               />
               Contact Direct
             </h3>
-            <ul className="flex flex-col space-y-2 text-[17px] font-bold text-white/90">
-              <li className="flex items-center gap-3 py-1">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
-                  <MapPin strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
+            <ul className="flex flex-1 flex-col gap-3 text-lg font-bold text-white/90">
+              <li className="group flex flex-1 items-center gap-4 rounded-3xl border border-white/12 bg-white/[0.06] p-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-5">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <MapPin
+                    strokeWidth={2}
+                    className="h-7 w-7 text-[#5EE089] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                  />
                 </span>
-                <span>
+                <span className="leading-snug">
                   {`${COMPANY_INFO.address.city}, ${COMPANY_INFO.address.country}`}
                 </span>
               </li>
-              <li className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
-                  <Phone strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
+              <li className="group flex flex-1 items-center gap-4 rounded-3xl border border-white/12 bg-white/[0.06] p-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-5">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <Phone
+                    strokeWidth={2}
+                    className="h-7 w-7 text-[#5EE089] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                  />
                 </span>
                 <a
                   href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-                  className="footer-link flex min-h-[48px] items-center px-1 py-2 transition-colors duration-200 hover:text-white"
+                  className="footer-link flex min-h-[48px] items-center px-1 py-2 leading-snug transition-colors duration-200 hover:text-white"
                 >
                   {COMPANY_INFO.phone}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
-                  <Mail strokeWidth={2} className="h-6 w-6 text-[#5EE089]" />
+              <li className="group flex flex-1 items-center gap-4 rounded-3xl border border-white/12 bg-white/[0.06] p-4 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 sm:p-5">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <Mail
+                    strokeWidth={2}
+                    className="h-7 w-7 text-[#5EE089] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                  />
                 </span>
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="footer-link flex min-h-[48px] items-center break-all px-1 py-2 transition-colors duration-200 hover:text-white"
+                  className="footer-link flex min-h-[48px] items-center break-all px-1 py-2 leading-snug transition-colors duration-200 hover:text-white"
                 >
                   {COMPANY_INFO.email}
                 </a>

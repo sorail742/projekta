@@ -146,9 +146,8 @@ export function IntroSection() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#07151C]/70 via-transparent to-transparent"
                 />
-                <span className="absolute left-5 top-5 inline-flex items-center gap-2.5 rounded-full bg-[#07151C]/90 px-4 py-2 text-[13px] font-extrabold tracking-[0.14em] text-white ring-1 ring-white/25 sm:left-6 sm:top-6 sm:text-sm">
-                  INNOVATION • TECHNOLOGY • PROJECTS
-                </span>
+                {/* Cycle 99 : baseline retirée de la photo, déjà
+                    portée par le hero et l'appel final. */}
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                   <span className="caption-pop inline-flex max-w-full flex-col gap-0.5 rounded-3xl bg-[#07151C]/90 px-5 py-3.5 text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:rounded-full sm:px-6">
                     <span className="text-base font-extrabold leading-snug sm:text-lg">

@@ -15,6 +15,17 @@ import { SectionHeader } from "@/components/common/SectionHeader";
 import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/ScrollReveal";
 
 /**
+ * Cycle 99 (design, accueil sans répétition, références de Sory :
+ * Active Theory, Lusion, Rive, logiques adaptées). Avant, vu en
+ * ligne le 31 décembre 2026 vers 00h54 GMT : la légende de la
+ * grande photo Engagement recopiait la triade de l'introduction
+ * juste au dessus, puis décrivait la photo comme un espace de
+ * travail soigné alors qu'elle montre une personne près d'un
+ * tableau de notes. Après : légende éditoriale grande et propre
+ * à la scène, barre de marque, mention honnête en petit, pop
+ * élastique façon Rive déjà en place. Marges gauche droite
+ * inchangées, rien inventé, reduced-motion coupe tout.
+ *
  * Cycle 90 (design, accueil sans répétition, directive de Sory du
  * 23 décembre, références Active Theory, Lusion, Rive adaptées).
  * Avant, vu en ligne le 30 décembre 2026 : les cinq cartes
@@ -92,13 +103,19 @@ export function WhyUsSection() {
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[#07151C]/45 via-transparent to-transparent"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-              <span className="caption-pop inline-flex max-w-full flex-col gap-0.5 rounded-3xl bg-[#07151C]/90 px-5 py-3.5 text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:rounded-full sm:px-6">
-                <span className="text-base font-extrabold leading-snug sm:text-lg">
-                  Rigueur technique, sensibilité artistique, accompagnement de proximité
-                </span>
-                <span className="text-[13px] font-semibold text-white/80 sm:text-sm">
-                  Illustration : un espace de travail soigné
+            <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+              <span className="caption-pop flex max-w-2xl items-stretch gap-4 rounded-[1.75rem] bg-[#07151C]/92 px-5 py-4 text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:px-7 sm:py-5">
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#5EE089] to-[#3D74AC]"
+                />
+                <span className="flex min-w-0 flex-col justify-center gap-1">
+                  <span className="text-xl font-extrabold leading-tight sm:text-3xl">
+                    Des idées posées, discutées, puis construites
+                  </span>
+                  <span className="text-sm font-semibold text-white/80 sm:text-base">
+                    Image libre de droits du travail en équipe, pas notre équipe
+                  </span>
                 </span>
               </span>
             </figcaption>
