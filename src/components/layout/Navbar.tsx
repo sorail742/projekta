@@ -114,18 +114,17 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Plaque de marque pleine : logo officiel blanc sur encre
-              profonde, lisible sur hero sombre comme sur barre claire */}
-          <div className="group relative shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-[#07151C] px-2.5 py-1.5 shadow-[0_18px_44px_-14px_rgba(7,21,28,0.75)] transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_24px_52px_-14px_rgba(7,21,28,0.85)] active:scale-[0.97]">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[160%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out motion-safe:group-hover:translate-x-[260%]"
-            />
+          {/* Correction demandée par Sory le 31 décembre 2026 sur
+              capture : aucun fond noir derrière le logo. Le logo
+              officiel se pose directement sur l'en-tête, version
+              blanche seulement sur le hero sombre de l'accueil,
+              version officielle sur fond clair. */}
+          <div className="shrink-0">
             <Logo
-              variant="white"
+              variant={isDarkHero ? "white" : "default"}
               size="lg"
               priority
-              className="relative [&_img]:h-[40px] sm:[&_img]:h-[52px]"
+              className="[&_img]:h-[40px] sm:[&_img]:h-[52px]"
             />
           </div>
 
