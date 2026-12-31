@@ -106,31 +106,31 @@ const POLE_VISUALS: Record<
     src: "/images/code-ecran-sombre.svg",
     alt: "Mains d'un développeur africain écrivant du code sur un ordinateur portable",
     position: "object-center",
-    caption: "Illustration : code en cours d'écriture",
+    caption: "Le code en cours d'écriture",
   },
   "graphisme-identite": {
     src: "/images/espace-travail-design.svg",
     alt: "Espace de travail soigné avec un grand écran, une tablette graphique, une lampe et une plante sur un bureau en bois",
     position: "object-center",
-    caption: "Illustration : création graphique",
+    caption: "Un espace de travail de designer",
   },
   "portfolio-presence": {
     src: "/images/design-site-ecran.svg",
             alt: "Maquettes de pages web affichées sur un grand écran de bureau",
     position: "object-[center_35%]",
-    caption: "Illustration : maquettes de pages web",
+    caption: "Des maquettes de pages web",
   },
   "reseaux-sociaux-comm": {
     src: "/images/reseaux-sociaux-mobile.svg",
             alt: "Jeune professionnel africain souriant avec son téléphone, illustration des réseaux sociaux",
     position: "object-[center_40%]",
-    caption: "Illustration : réseaux sociaux",
+    caption: "Le mobile au cœur de la communication",
   },
   "formations-informatique": {
     src: "/images/formation-apprentissage.svg",
             alt: "Jeunes apprenants concentrés devant un ordinateur, en train d'apprendre l'informatique ensemble",
     position: "object-[center_15%]",
-    caption: "Illustration : apprendre ensemble",
+    caption: "Apprendre l'informatique ensemble",
   },
 };
 
@@ -168,8 +168,8 @@ export function ServicePoleCard({
             <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#5EE089]" />
             Pôle {service.number}
           </span>
-          <span className="caption-pop absolute bottom-5 left-5 inline-flex max-w-[calc(100%-2.5rem)] items-center gap-2 rounded-3xl bg-white/95 px-4 py-2 text-sm font-extrabold leading-snug text-ink shadow-card sm:rounded-full">
-            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 [&>svg]:h-5 [&>svg]:w-5">
+          <span className="caption-pop absolute bottom-5 left-5 inline-flex max-w-[calc(100%-2.5rem)] items-center gap-2.5 rounded-3xl bg-[#07151C]/92 px-4 py-2.5 text-[15px] font-extrabold leading-snug text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:rounded-full sm:text-base">
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 [&>svg]:h-5 [&>svg]:w-5">
               {getServiceIcon(service.iconName)}
             </span>
             {visual.caption}

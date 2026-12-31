@@ -95,9 +95,9 @@ export function FeaturedProjects() {
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 to-transparent"
                 />
-                <figcaption className="caption-pop absolute bottom-5 left-5 right-5 flex w-fit max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-3xl bg-black/70 px-5 py-2.5 text-[15px] font-semibold leading-snug text-white sm:left-6 sm:right-auto sm:rounded-full">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
-                  Illustration : réseau de neurones, intelligence artificielle
+                <figcaption className="caption-pop absolute bottom-5 left-5 right-5 flex w-fit max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-3xl bg-[#07151C]/92 px-5 py-3 text-base font-extrabold leading-snug text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:left-6 sm:right-auto sm:rounded-full sm:text-lg">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
+                  Un réseau de neurones, l&apos;intelligence artificielle en image
                 </figcaption>
               </figure>
             </div>
