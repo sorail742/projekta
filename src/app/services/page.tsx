@@ -4,25 +4,47 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { SERVICES_DATA, type ServiceItem } from "@/data/services";
 
+/* Cycle 107 (design, page Services, references de Sory : Active
+   Theory, Lusion, Rive, logiques adaptees, aucun design copie).
+   Avant, vu en ligne le 31 decembre 2026 : les poles 02 a 05
+   etaient quatre compositions identiques sur fond blanc, meme
+   liste a coches, meme bouton, seul le cote de l'image changeait.
+   Apres : chaque pole devient un grand chapitre teinte vert ou
+   bleu en alternance, numero geant en fond qui glisse au survol,
+   prestations en cartes blanches pleines, detail en cartes
+   blanches aussi, accent propre a chaque chapitre. Etat de repos
+   visible, reduced-motion coupe tout, mobile empile image en haut
+   puis texte, aucun debordement. */
 function PrestationsList({
   items,
   dark = false,
+  accentClass = "text-primary",
+  cards = false,
 }: {
   items: string[];
   dark?: boolean;
+  accentClass?: string;
+  cards?: boolean;
 }) {
   return (
     <ul
-      className={`grid gap-x-8 gap-y-3 text-[17px] font-medium leading-relaxed sm:grid-cols-2 ${
-        dark ? "text-white/85" : "text-ink-muted"
-      }`}
+      className={`grid text-[17px] font-medium leading-relaxed sm:grid-cols-2 ${
+        cards ? "gap-3" : "gap-x-8 gap-y-3"
+      } ${dark ? "text-white/85" : "text-ink-muted"}`}
     >
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2.5">
+        <li
+          key={item}
+          className={
+            cards
+              ? "flex items-start gap-2.5 rounded-2xl border border-ink/[0.06] bg-white/90 px-4 py-3.5 font-semibold text-ink shadow-[0_6px_20px_rgba(24,24,24,0.06)] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 motion-reduce:transition-none"
+              : "flex items-start gap-2.5"
+          }
+        >
           <Check
             aria-hidden="true"
             strokeWidth={2.4}
-            className="mt-1 h-5 w-5 shrink-0 text-primary"
+            className={`mt-1 h-5 w-5 shrink-0 ${accentClass}`}
           />
           <span>{item}</span>
         </li>
@@ -31,16 +53,24 @@ function PrestationsList({
   );
 }
 
-function DetailBlock({ title, items }: { title: string; items: string[] }) {
+function DetailBlock({
+  title,
+  items,
+  dotClass = "bg-primary",
+}: {
+  title: string;
+  items: string[];
+  dotClass?: string;
+}) {
   return (
-    <section>
+    <section className="rounded-card border border-ink/[0.06] bg-white/90 p-5 shadow-[0_6px_20px_rgba(24,24,24,0.06)]">
       <h3 className="mb-3 text-[17px] font-extrabold text-ink">{title}</h3>
       <ul className="space-y-2.5 text-base font-medium leading-relaxed text-ink/80">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2">
             <span
               aria-hidden="true"
-              className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary"
+              className={`mt-2.5 h-2 w-2 shrink-0 rounded-full ${dotClass}`}
             />
             <span>{item}</span>
           </li>
@@ -50,7 +80,15 @@ function DetailBlock({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function PoleDetails({ service }: { service: ServiceItem }) {
+function PoleDetails({
+  service,
+  dotClass = "bg-primary",
+  chevronClass = "bg-[#5EE089] text-[#0E281C]",
+}: {
+  service: ServiceItem;
+  dotClass?: string;
+  chevronClass?: string;
+}) {
   return (
     <details className="smooth-details group mt-7">
       {/* Cycle 73 (animation, references de Sory : Active Theory, Lusion,
@@ -61,15 +99,15 @@ function PoleDetails({ service }: { service: ServiceItem }) {
           coupe les transitions via les regles globales. */}
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-full bg-ink py-2 pl-7 pr-2 text-base font-extrabold text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-primary-800 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary/50 motion-reduce:transition-none">
         <span>{POLE_DETAIL[service.id]}</span>
-        <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#5EE089] text-[#0E281C] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-open:rotate-180 motion-reduce:transition-none">
+        <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-open:rotate-180 motion-reduce:transition-none ${chevronClass}`}>
           <ChevronDown className="h-5 w-5" strokeWidth={2.6} />
         </span>
       </summary>
-      <div className="grid gap-6 pb-2 pt-4 sm:grid-cols-2">
-        <DetailBlock title="Autres prestations" items={service.prestations.slice(4)} />
-        <DetailBlock title="Public concerné" items={service.targetAudience} />
-        <DetailBlock title="Atouts clés" items={service.benefits} />
-        <DetailBlock title="Livrables inclus" items={service.deliverables} />
+      <div className="grid gap-4 pb-2 pt-4 sm:grid-cols-2">
+        <DetailBlock title="Autres prestations" items={service.prestations.slice(4)} dotClass={dotClass} />
+        <DetailBlock title="Public concerné" items={service.targetAudience} dotClass={dotClass} />
+        <DetailBlock title="Atouts clés" items={service.benefits} dotClass={dotClass} />
+        <DetailBlock title="Livrables inclus" items={service.deliverables} dotClass={dotClass} />
       </div>
     </details>
   );
@@ -285,18 +323,31 @@ export default function ServicesPage() {
 
         {/* Pôles 02 à 05 : compositions éditoriales alternées, grande image
             dominante d'un côté, contenu de l'autre, comme le pôle vedette. */}
-        <div>
+        <div className="mt-10 space-y-10">
           {poles.map((service, index) => {
             const visual = POLE_VISUALS[service.id];
             const imageFirst = index % 2 === 0;
+            const blue = index % 2 === 1;
             return (
               <ScrollReveal key={service.id}>
                 <article
                   id={service.id}
-                  className="group grid scroll-mt-32 items-start gap-8 border-b border-ink/10 py-8 last:border-b-0 lg:grid-cols-12 lg:gap-14 lg:py-10"
+                  className={`group relative grid scroll-mt-32 items-start gap-8 overflow-hidden rounded-panel border-2 p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10 ${
+                    blue
+                      ? "border-secondary/25 bg-gradient-to-br from-secondary-100/80 via-white to-secondary-50"
+                      : "border-primary/25 bg-gradient-to-br from-primary-100/80 via-white to-primary-50"
+                  }`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-8 right-2 select-none text-[9rem] font-extrabold leading-none tracking-[-0.04em] transition-transform duration-700 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-x-3 motion-reduce:transition-none sm:text-[12rem] lg:-top-12 ${
+                      blue ? "text-secondary/[0.13]" : "text-primary/[0.15]"
+                    }`}
+                  >
+                    {service.number}
+                  </span>
                   <figure
-                    className={`relative aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:sticky lg:top-32 lg:col-span-5 lg:aspect-auto lg:h-[540px] ${
+                    className={`relative z-10 aspect-[4/3] overflow-hidden rounded-panel shadow-card lg:sticky lg:top-32 lg:col-span-5 lg:aspect-auto lg:h-[540px] ${
                       imageFirst ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
@@ -325,12 +376,21 @@ export default function ServicesPage() {
                     </figcaption>
                   </figure>
                   <div
-                    className={`lg:col-span-7 lg:pt-2 ${
+                    className={`relative z-10 lg:col-span-7 lg:pt-2 ${
                       imageFirst ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <p className="flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.14em] text-primary-700">
-                      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
+                    <p
+                      className={`flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.14em] ${
+                        blue ? "text-secondary-700" : "text-primary-700"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-2.5 w-2.5 rounded-full ${
+                          blue ? "bg-secondary" : "bg-primary"
+                        }`}
+                      />
                       Pôle {service.number}
                     </p>
                     <h2 className="mt-5 max-w-2xl text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
@@ -340,13 +400,25 @@ export default function ServicesPage() {
                       {service.fullDescription}
                     </p>
                     <div className="mt-7">
-                      <PrestationsList items={service.prestations.slice(0, 4)} />
+                      <PrestationsList
+                        items={service.prestations.slice(0, 4)}
+                        cards
+                        accentClass={blue ? "text-secondary" : "text-primary"}
+                      />
                     </div>
-                    <PoleDetails service={service} />
+                    <PoleDetails
+                      service={service}
+                      dotClass={blue ? "bg-secondary" : "bg-primary"}
+                      chevronClass={
+                        blue
+                          ? "bg-[#A0C4E6] text-[#132336]"
+                          : "bg-[#5EE089] text-[#0E281C]"
+                      }
+                    />
                     <Link
                       href={`/devis?service=${service.id}`}
                       aria-label={`Demander un accompagnement pour ${service.title}`}
-                      className="cta-fill cta-fill-ink group/link mt-9 inline-flex min-h-14 items-center justify-center gap-3 max-w-full text-center rounded-full border-2 border-ink bg-white px-6 sm:px-9 py-4 text-base font-extrabold text-ink transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.97]"
+                      className="cta-fill cta-fill-ink group/link mt-9 inline-flex min-h-14 items-center justify-center gap-3 max-w-full text-center rounded-full border-2 border-ink bg-white px-6 sm:px-9 py-4 text-base font-extrabold text-ink shadow-card transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-white active:scale-[0.97]"
                     >
                       <span>{POLE_CTA[service.id]}</span>
                       <ArrowUpRight

@@ -152,96 +152,106 @@ export default function ContactPage() {
             </StaggerCard>
 
           <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <Mail aria-hidden="true" className="h-6 w-6" />
-            </span>
-            <div className="min-w-0">
-              <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">Adresse e-mail</h2>
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="mt-1 inline-flex min-h-11 items-center break-all text-lg font-extrabold text-ink underline-offset-4 transition hover:text-primary hover:underline sm:text-xl"
+            {/* Cycle 105 (design, references de Sory : Active Theory,
+                Lusion, Rive, logiques adaptees, aucun design copie).
+                Avant, vu en ligne le 31 decembre 2026 : quatre
+                petites cartes blanches identiques empilees sous le
+                guide des canaux, chacune repetant en petit ce que
+                le guide vient de dire. Apres : un seul grand panneau
+                Coordonnees directes, mot geant en fond qui glisse au
+                survol, les quatre coordonnees en grille deux par
+                deux, valeurs en tres grandes ecritures touchables,
+                phrases repetees retirees, icones elastiques facon
+                Rive. Etat de repos visible, reduced-motion coupe
+                tout, rien invente, aucun tiret decoratif. */}
+            <article className="group relative overflow-hidden rounded-panel border-2 border-ink/15 bg-white p-6 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 -top-6 select-none text-[5.5rem] font-extrabold leading-none tracking-tight text-ink/[0.05] transition-transform duration-700 ease-out group-hover:-translate-x-3 motion-reduce:transition-none"
               >
-                {COMPANY_INFO.email}
-              </a>
-              <p className="mt-1 text-base font-medium text-ink/85">Pour les demandes écrites détaillées.</p>
-            </div>
-          </article>
-            </StaggerCard>
-
-          <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <Phone aria-hidden="true" className="h-6 w-6" />
-            </span>
-            <div>
-              <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
-                Téléphone professionnel
-              </h2>
-              <a
-                href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-                className="mt-1 inline-flex min-h-11 items-center text-lg font-extrabold text-ink underline-offset-4 transition hover:text-primary hover:underline sm:text-xl"
-              >
-                {COMPANY_INFO.phone}
-              </a>
-              <p className="mt-1 text-base font-medium text-ink/85">
-                Échanges directs et prise en charge rapide.
-              </p>
-            </div>
-          </article>
-            </StaggerCard>
-
-          <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <MapPin aria-hidden="true" className="h-6 w-6" />
-            </span>
-            <div>
-              <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
-                Localisation & Siège
-              </h2>
-              <p className="mt-1 text-lg font-extrabold text-ink sm:text-xl">
-                {COMPANY_INFO.address.city},{' '}{COMPANY_INFO.address.country}
-              </p>
-              <p className="mt-1 text-base font-medium leading-relaxed text-ink/85">
-                Interventions en Guinée, dans la sous-région et à distance avec l&apos;international.
-              </p>
-            </div>
-          </article>
-            </StaggerCard>
-
-          {COMPANY_INFO.socialLinks.facebook && (
-            <StaggerCard>
-            <article className="group flex items-start gap-4 rounded-card border-2 border-ink/15 bg-white p-5 shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-6 w-6"
-                >
-                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
-                </svg>
+                Direct
               </span>
-              <div>
-                <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
-                  Réseaux Sociaux
-                </h2>
-                <a
-                  href={COMPANY_INFO.socialLinks.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-lg font-extrabold text-ink underline-offset-4 transition hover:text-secondary hover:underline sm:text-xl"
-                >
-                  Page Facebook officielle <span aria-hidden="true">↗</span>
-                </a>
-                <p className="mt-1 text-base font-medium text-ink/85">
-                  Suivez nos actualités, publications et projets récents.
-                </p>
+              <p className="relative flex items-center gap-3 text-base font-extrabold uppercase tracking-[0.18em] text-primary-700">
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                Coordonnées directes
+              </p>
+              <h2 className="relative mt-3 text-[1.9rem] font-extrabold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
+                Écrivez, appelez, suivez
+              </h2>
+              <div className="relative mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="group/cell rounded-2xl border-2 border-primary/40 bg-[#EAF6EE] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover/cell:-rotate-6 group-hover/cell:scale-110 motion-reduce:transition-none">
+                    <Mail aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
+                    Adresse e-mail
+                  </h3>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="mt-1 inline-flex min-h-11 items-center break-all text-lg font-extrabold leading-snug text-ink underline-offset-4 transition hover:text-primary hover:underline"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
+                </div>
+                <div className="group/cell rounded-2xl border-2 border-secondary/40 bg-[#EAF2FA] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)] transition-transform duration-300 group-hover/cell:-rotate-6 group-hover/cell:scale-110 motion-reduce:transition-none">
+                    <Phone aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
+                    Téléphone professionnel
+                  </h3>
+                  <a
+                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+                    className="mt-1 inline-flex min-h-11 items-center text-xl font-extrabold leading-snug text-ink underline-offset-4 transition hover:text-primary hover:underline"
+                  >
+                    {COMPANY_INFO.phone}
+                  </a>
+                </div>
+                <div className="group/cell rounded-2xl border-2 border-secondary/40 bg-[#EAF2FA] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-white shadow-[0_10px_28px_rgba(61,116,172,0.4)] transition-transform duration-300 group-hover/cell:-rotate-6 group-hover/cell:scale-110 motion-reduce:transition-none">
+                    <MapPin aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
+                    Localisation &amp; Siège
+                  </h3>
+                  <p className="mt-1 flex min-h-11 items-center text-xl font-extrabold leading-snug text-ink">
+                    {COMPANY_INFO.address.city},{' '}{COMPANY_INFO.address.country}
+                  </p>
+                  <p className="text-base font-medium leading-relaxed text-ink/85">
+                    Interventions en Guinée, dans la sous-région et à distance avec l&apos;international.
+                  </p>
+                </div>
+                {COMPANY_INFO.socialLinks.facebook && (
+                  <div className="group/cell rounded-2xl border-2 border-primary/40 bg-[#EAF6EE] p-5 shadow-card transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:transition-none">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_10px_28px_rgba(79,167,100,0.4)] transition-transform duration-300 group-hover/cell:-rotate-6 group-hover/cell:scale-110 motion-reduce:transition-none">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="h-6 w-6"
+                      >
+                        <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                      </svg>
+                    </span>
+                    <h3 className="mt-4 text-sm font-extrabold uppercase tracking-[0.14em] text-primary-700">
+                      Réseaux Sociaux
+                    </h3>
+                    <a
+                      href={COMPANY_INFO.socialLinks.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-lg font-extrabold leading-snug text-ink underline-offset-4 transition hover:text-secondary hover:underline"
+                    >
+                      Page Facebook officielle <span aria-hidden="true">↗</span>
+                    </a>
+                    <p className="text-base font-medium leading-relaxed text-ink/85">
+                      Suivez nos actualités, publications et projets récents.
+                    </p>
+                  </div>
+                )}
               </div>
             </article>
-            </StaggerCard>
-          )}
+          </StaggerCard>
 
           <StaggerCard>
             <article className="group space-y-4 rounded-panel border-2 border-ink bg-ink p-6 text-white shadow-card transition duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transition-none sm:p-8">
