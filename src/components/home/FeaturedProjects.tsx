@@ -5,6 +5,16 @@ import { ScrollReveal, StaggerGrid, StaggerCard } from "@/components/common/Scro
 import { PROJECTS_DATA } from "@/data/projects";
 
 /*
+ * Cycle 109 (design, accueil, références de Sory : Active Theory,
+ * Lusion, Rive, logiques adaptées). Avant, vu en ligne le
+ * 1er janvier 2027 : l'attente des réalisations était un panneau
+ * sombre coupé en deux, texte à gauche, image à droite, deux
+ * boutons empilés comme ailleurs. Après : l'image IA occupe tout
+ * le panneau en pleine largeur, le texte vit dans une grande
+ * carte encre posée dessus, mot géant BIENTÔT en fond, boutons
+ * côte à côte sur écran large et empilés au doigt sur mobile.
+ * Rien inventé, aucune réalisation présentée, marges inchangées.
+ *
  * Cycle 29 (design) — section « Aperçu de nos projets » au niveau des
  * références de Sory : écritures très grandes et grasses, boutons 56 px
  * bien visibles. Correction du défaut vu en ligne le 22 décembre 2026 :
@@ -49,57 +59,46 @@ export function FeaturedProjects() {
           <ScrollReveal delay={0.08}>
             <div
               data-hide-floating-actions
-              className="group grid overflow-hidden rounded-panel bg-ink text-white shadow-card lg:grid-cols-12"
+              className="group relative overflow-hidden rounded-panel bg-ink text-white shadow-card"
             >
-              <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6 lg:p-16">
-                <p className="flex items-center gap-3 text-base font-bold text-primary-300">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
-                  Transparence &amp; Rigueur
-                </p>
-                <h3 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.01em] [word-spacing:0.06em] sm:text-5xl">
-                  Nos premières réalisations arrivent bientôt
-                </h3>
-                <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85">
-                  Seules les réalisations réelles validées pour publication seront présentées ici.
-                </p>
-                <div className="mt-10 flex w-full max-w-md flex-col gap-3.5">
-                  <Link
-                    href="/devis"
-                    className="hero-cta-primary group/bouton inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-8 text-base font-bold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]"
-                  >
-                    <span>Démarrer un projet</span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      strokeWidth={1.5}
-                      className="h-5 w-5 transition-transform duration-200 group-hover/bouton:translate-x-1"
-                    />
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-white px-8 text-base font-extrabold text-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-primary-100 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
-                  >
-                    Échanger sur votre besoin
-                  </Link>
-                </div>
-              </div>
-
-              <figure className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] lg:col-span-6 lg:min-h-[560px]">
+              <figure className="absolute inset-0">
                 <Image
                   src="/images/ia-reseau-neurones.svg"
                   alt="Réseau de neurones artificiels en lignes fines sur fond clair, illustration de l'intelligence artificielle"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1280px) 100vw, 1216px"
                   className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 to-transparent"
-                />
-                <figcaption className="caption-pop absolute bottom-5 left-5 right-5 flex w-fit max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-3xl bg-[#07151C]/92 px-5 py-3 text-base font-extrabold leading-snug text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:left-6 sm:right-auto sm:rounded-full sm:text-lg">
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#07151C]/55 via-transparent to-transparent" />
+                <figcaption className="caption-pop absolute right-5 top-5 hidden items-center gap-3 rounded-full bg-[#07151C]/92 px-5 py-3 text-base font-extrabold leading-snug text-white shadow-card ring-1 ring-white/25 backdrop-blur-sm sm:flex">
                   <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EE089]" />
                   Un réseau de neurones, l&apos;intelligence artificielle en image
                 </figcaption>
               </figure>
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 bottom-0 select-none text-[clamp(4rem,12vw,10rem)] font-extrabold leading-none tracking-tight text-white/25">BIENTÔT</span>
+              <div className="relative flex min-h-[560px] flex-col justify-end p-4 sm:p-8 lg:p-12">
+                <div className="max-w-2xl rounded-[2rem] bg-[#07151C]/94 p-7 shadow-card ring-1 ring-white/20 backdrop-blur-sm sm:p-10">
+                  <p className="flex items-center gap-3 text-base font-bold text-primary-300">
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
+                    Transparence &amp; Rigueur
+                  </p>
+                  <h3 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.01em] [word-spacing:0.06em] sm:text-6xl">
+                    Nos premières réalisations arrivent bientôt
+                  </h3>
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85 sm:text-xl">
+                    Seules les réalisations réelles validées pour publication seront présentées ici.
+                  </p>
+                  <div className="mt-8 flex w-full flex-col gap-3.5 sm:flex-row">
+                    <Link href="/devis" className="hero-cta-primary group/bouton inline-flex min-h-14 flex-1 items-center justify-center gap-2.5 rounded-full bg-[#5EE089] px-6 text-base font-bold text-[#0E281C] shadow-[0_12px_36px_rgba(94,224,137,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6EE799] active:translate-y-0 active:scale-[0.97]">
+                      <span>Démarrer un projet</span>
+                      <ArrowRight aria-hidden="true" strokeWidth={1.5} className="h-5 w-5 transition-transform duration-200 group-hover/bouton:translate-x-1" />
+                    </Link>
+                    <Link href="/contact" className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full bg-white px-6 text-base font-extrabold text-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-primary-100 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50">
+                      Échanger sur votre besoin
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           </ScrollReveal>
         ) : (
