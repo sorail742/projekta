@@ -34,8 +34,16 @@ export default function PolitiqueConfidentialitePage() {
       imageCaption="Illustration : protection des données"
       otherPageHref="/mentions-legales"
       otherPageLabel="Mentions légales"
+      accent="bleu"
+      sommaire={[
+        { id: "responsable", label: "Responsable du traitement" },
+        { id: "donnees-collectees", label: "Données collectées" },
+        { id: "finalites", label: "Finalité des traitements" },
+        { id: "conservation", label: "Conservation et sécurité" },
+        { id: "vos-droits", label: "Vos droits" },
+      ]}
     >
-          <section>
+          <section id="responsable">
             <h2>
               1. Responsable du traitement des données
             </h2>
@@ -57,7 +65,7 @@ export default function PolitiqueConfidentialitePage() {
             </ul>
           </section>
 
-          <section>
+          <section id="donnees-collectees">
             <h2>
               2. Données collectées et modalités de recueil
             </h2>
@@ -71,7 +79,7 @@ export default function PolitiqueConfidentialitePage() {
             </ul>
           </section>
 
-          <section>
+          <section id="finalites">
             <h2>
               3. Finalité et base légale des traitements
             </h2>
@@ -86,7 +94,7 @@ export default function PolitiqueConfidentialitePage() {
             </p>
           </section>
 
-          <section>
+          <section id="conservation">
             <h2>
               4. Durée de conservation et sécurité
             </h2>
@@ -98,7 +106,7 @@ export default function PolitiqueConfidentialitePage() {
             </p>
           </section>
 
-          <section>
+          <section id="vos-droits">
             <h2>
               5. Droits des utilisateurs et modalités d&apos;exercice
             </h2>

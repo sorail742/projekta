@@ -38,8 +38,16 @@ export default function MentionsLegalesPage() {
       imageCaption="Illustration : sécurité numérique"
       otherPageHref="/politique-de-confidentialite"
       otherPageLabel="Politique de confidentialité"
+      accent="vert"
+      sommaire={[
+        { id: "editeur", label: "Éditeur de la plateforme" },
+        { id: "hebergement", label: "Hébergement" },
+        { id: "propriete-intellectuelle", label: "Propriété intellectuelle" },
+        { id: "responsabilite", label: "Responsabilité et liens" },
+        { id: "droit-applicable", label: "Droit applicable" },
+      ]}
     >
-          <section>
+          <section id="editeur">
             <h2>
               1. Éditeur de la plateforme
             </h2>
@@ -72,7 +80,7 @@ export default function MentionsLegalesPage() {
             </ul>
           </section>
 
-          <section>
+          <section id="hebergement">
             <h2>
               2. Hébergement
             </h2>
@@ -95,7 +103,7 @@ export default function MentionsLegalesPage() {
             </ul>
           </section>
 
-          <section>
+          <section id="propriete-intellectuelle">
             <h2>
               3. Propriété intellectuelle
             </h2>
@@ -107,7 +115,7 @@ export default function MentionsLegalesPage() {
             </p>
           </section>
 
-          <section>
+          <section id="responsabilite">
             <h2>
               4. Responsabilité & Liens hypertextes
             </h2>
@@ -119,7 +127,7 @@ export default function MentionsLegalesPage() {
             </p>
           </section>
 
-          <section>
+          <section id="droit-applicable">
             <h2>
               5. Droit applicable et juridiction compétente
             </h2>
